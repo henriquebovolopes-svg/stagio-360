@@ -37,7 +37,7 @@
 
 | Verificação | Confirmado | Pendente |
 | --- | ---: | ---: |
-| Vínculos de planejamento/identidade | 19 | 13 |
+| Vínculos de planejamento/identidade | 22 | 10 |
 | Novas autoavaliações completas integradas | 0 de 8 | 8 |
 | Blocos de docente nas pesquisas FII/EM homologados com identidade canônica | 0 de 38 | 38 |
 | Reclassificação curricular derivada dos planos de 1º ano | 51 | 0 casos do 1º ano sem classificação derivada |
@@ -68,3 +68,17 @@ Rastreabilidade e segurança: cada decisão consta em `private.stg_360_chat_homo
 **Saldo atualizado:** 19/32 vínculos de planejamento confirmados e 13 pendentes (10 da etapa Infantil no formulário de origem e 3 no Ensino Médio). O vínculo curricular derivado do 1º ano continua separado da etapa declarada na fonte. Permanecem pendentes a incorporação de 8 autoavaliações completas e a homologação de 38 blocos das pesquisas de alunos. Nenhuma dessas notas ou respostas foi importada ou reatribuída por esta confirmação.
 
 **Próximo lote (decisão institucional ainda pendente):** Karina (plano Física × ficha funcional Matemática), Rozy (identificação abreviada × nome funcional Rozanny Maria Lima de Sena) e Juan (plano Filosofia × ficha funcional História). É necessária confirmação individual antes da alteração de vínculo.
+
+## Complemento da auditoria — 01/12/2026 (segundo lote de decisões)
+
+Nova confirmação expressa do responsável pela plataforma, recebida neste chat, homologou **três vínculos remanescentes do Ensino Médio**, preservando a origem e as ressalvas de divergência entre papel funcional e componente curricular:
+
+- **Karina dos Santos Greco**: autoria confirmada do planejamento de **Física, 1º EM**, apesar de a ficha funcional de 2026, `Karina dos Santos Greco.xlsx` (Drive `1SHxtUgW7hUQ5PkKu_b28_ooH5hu3WfGq`), trazer Matemática. Nova identidade canônica validada, restrita à autoria comprovada.
+- **Rozy Senna = Rozanny Maria Lima de Sena**: equivalência explicitamente confirmada; o plano é de **Geografia, 1º EM**. Ficha funcional `Rozanny Maria Lima de Sena.xlsx` (Drive `1dEdPkfRCzVHFP-h2BSNy1WfhSyPgowH4`). Nova identidade canônica pelo nome completo funcional, mantendo Rozy como alias da origem.
+- **Juan Góes = Juan Diego Cavalcanti Goes**: autoria do plano de **Filosofia, 3º EM** confirmada apesar de a ficha funcional `Juan Diego Cavalcanti Goes.xlsx` (Drive `1a8CEQGz4R7K2OnuLL4KC7dFVWnb1WHSU`) registrar História. Foi reutilizado o registro canônico legado **Juan Góes**, já associado à autoavaliação M1, sem duplicar docente nem suas notas.
+
+As três alterações foram executadas em **uma transação atômica**, com pré-condições de etapa, turma, disciplina, quantidade original de planejamentos, existência da identidade de Juan e ausência de associação prévia. Novos eventos privados na tabela `private.stg_360_chat_homologation_audit` registram a confirmação e referências. Campos `reviewed_by` permaneceram nulos porque o revisor não autenticou sua identidade no painel: **não atribuir assinatura eletrônica de terceiro**.
+
+**Ponto de controle após o segundo lote:** `22/32` vínculos confirmados, **10 pendentes, todos na origem Infantil**. O relatório de prontidão `stg_360_m1_gate` permanece em `requires_institutional_review`: há oito autoavaliações completas não integradas, 38 blocos de docentes das pesquisas de estudantes sem correspondência nominal homologada e a necessidade de avaliar os registros de 1º ano cuja origem declarou Infantil. Nenhuma nota ou bloco de estudantes foi alterado por estas duas confirmações.
+
+**Próximo lote:** validar individualmente os nomes da Educação Infantil, observando colisões com o cadastro de Fundamental I (Aline, Amanda, Gabriela) e o fato de que Ilci/Roseli possuem planejamentos de 1º ano do Ensino Fundamental, embora preenchidos no formulário categorizado como Infantil. Não promover por semelhança nominal.
