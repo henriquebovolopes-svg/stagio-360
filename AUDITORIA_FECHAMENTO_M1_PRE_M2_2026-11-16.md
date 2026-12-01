@@ -147,3 +147,15 @@ Foram implementados controles separados para:
 A página administrativa foi atualizada para apresentar um fluxo visível de exceção nominal, revisões de fontes e botão final condicionado. A SQL, as permissões RLS e a leitura do gate foram verificadas. As novas RPCs não possuem permissão de execução para `anon`; o histórico de decisões só pode ser assinado por pessoa autenticada.
 
 **Estado real:** a infraestrutura está preparada, porém **o encerramento ainda não foi executado**, pois não houve sessão master real para assinar aprovações e integrar dados. Não atribuir status `validated` antecipadamente. As planilhas do M2 serão tratadas em etapa independente, sem sobrescrever M1.
+
+## Homologação nominal concluída — 01/12/2026
+
+A direção confirmou explicitamente o **nome civil completo** da última docente cujos nove planejamentos estavam associados somente a um nome abreviado. A descrição anterior que misturava nome e disciplina foi descartada como sobrenome. O cadastro canônico foi criado e o vínculo confirmado, com um evento individual em `private.stg_360_chat_homologation_audit`; a lista de conferência nominal antiga foi arquivada. Nenhum outro professor com nome semelhante foi fundido nem tiveram respostas ou notas atribuídas.
+
+A leitura SQL após a transação confirmou: **32/32 vínculos de planejamento `confirmed`**, zero vínculos `pending_review`, zero `confirmed` sem identidade, e **336 planejamentos originais inalterados**. Entre os nove planos desse vínculo, quatro se referem curricularmente ao 1º ano do Fundamental I, preservando a etapa informada no formulário da fonte.
+
+A exceção nominal antes preparada **não foi utilizada** (zero registros) porque houve confirmação do nome completo. A tabela de exceções e a ação do painel permanecem disponíveis apenas para outros cenários legitimamente não solucionáveis, mas o gate automaticamente esconde a etapa quando não existe vínculo pendente.
+
+**Estado atual, distinto da conclusão da homologação de identidades:** `stg_360_m1_gate`: `links_confirmed=32`, `links_total=32`, `planning_links_pending=0`, `completed_autoevals_pending=8`, `survey_blocks_pending_identity_decision=38`, `gate_status=requires_institutional_review`. Não há notas novas integradas e o ciclo M1 continua `partial`; M2 continua `not_imported`.
+
+Para concluir M1, direção master/admin deve integrar as oito autoavaliações completas em transação assinada (168 critérios), homologar ou encerrar com exceção documentada os 38 blocos por coorte e executar `stg_360_finalize_m1_2026` após verificação final. Não antecipar `validated`.
