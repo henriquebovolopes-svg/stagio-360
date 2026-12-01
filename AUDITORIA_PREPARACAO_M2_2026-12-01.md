@@ -63,3 +63,36 @@ A leitura do PDF com metadados de posição permitiu **contar 171 registros por 
 **Limite formal:** PDF não é fonte tabular confiável neste caso: a extração deixou células misturadas e respostas truncadas. Os 171 registros **foram identificados por timestamps**, mas **não estão convertidos em 171 respostas estruturadas e homologadas**. O material textual preservado serve de evidência parcial e apoio à conciliação; não deve produzir notas pessoais, NPS consolidado, pontuação por critério nem mapeamento docente sem conferência individual contra a planilha XLSX/CSV original.
 
 **Estado ao final da carga documental:** 7 PDFs recebidos; 171 envios detectados; zero linhas em `stg_360_m2_raw_responses` (upload XLSX), zero formulários M2 em `stg_360_survey_forms`; `M1=validated` permanece intacto e `M2=not_imported`. Nenhum `auth.uid` de direção foi simulado. O campo de aprovador permanece vazio e nenhum status de homologação foi antecipado. 
+
+## CARGA DAS FONTES ORIGINAIS XLSX — CHECKPOINT DE 01/12/2026
+
+A partir da autorização do usuário para enviar os dados diretamente nesta conversa, foram recebidos os **sete arquivos originais XLSX** da avaliação estudantil M2. Eles foram arquivados em uma pasta privada do Google Drive sob a mesma conta conectada, separados dos PDF de referência. As fontes binárias originais foram verificadas localmente por tamanho e SHA-256 e seus identificadores são guardados **apenas na tabela protegida**, não no repositório público.
+
+### Estado do banco após integração técnica, não homologação institucional
+
+| Fonte | Respostas originais em staging | Blocos docentes identificados estruturalmente | Itens fechados previstos |
+| --- | ---: | ---: | ---: |
+| 6º A | 18 | 12 | 1.296 |
+| 7º A | 21 | 15 | 1.890 |
+| 7º B | 21 | 10 | 1.260 |
+| 8º A | 16 | 12 | 1.152 |
+| 8º B | 24 | 11 | 1.584 |
+| 9º ano | 41 | 11 | 2.706 |
+| Ensino Médio | 30 | 12 | 2.160 |
+| **TOTAL** | **171** | **83** | **12.048** |
+
+A auditoria SQL encontrou **11.545 itens efetivamente respondidos**, 503 posições sem resposta e **zero códigos fora dos formatos observados**. Esses totais reconciliam exatamente a contagem anterior (171 formulários, 83 blocos, 12.048 itens e 11.545 respondidos). O CSV de transporte gerado pelo Google Drive a partir do XLSX acrescentou índice de linhas e sufixos para diferenciar cabeçalhos repetidos; o índice de transporte foi descartado no banco, os cabeçalhos foram alinhados, a posição original da linha Excel foi preservada e a planilha binária original foi mantida como evidência. A carga executou transações individuais por arquivo, cada uma com verificação de quantidade e largura, além de trilha técnica de importação.
+
+**Modelagem e acessos:**
+
+- `public.stg_360_m2_upload_manifest`: sete registros `ingest_status='staged'`, cada qual com contagens, hash, nome de aba, canal `chat_attachment`, URL/ID de origem privados e distinção entre operador técnico e conta master.
+- `public.stg_360_m2_raw_responses`: **171 respostas**, por `source_code + source_row`, contendo o vetor de valores fonte e `import_channel='chat_attachment'`; nenhum `uploaded_by` fictício foi cadastrado.
+- `private.stg_360_m2_chat_ingest_audit`: sete eventos de procedência, preservando origem e integridade sem declarar `institutional_approval_claimed`.
+- `public.stg_360_m2_teacher_block_catalog`: 83 blocos de avaliação de docentes, cada qual formado por seis questões fechadas e uma questão aberta; status `not_identified` e nenhum ID pessoal associado.
+- `public.stg_360_m2_teacher_criterion_staging`: 12.048 observações fechadas, **11.545 válidas preenchidas**.
+- `public.stg_360_m2_teacher_criterion_normalized`: valores derivados em codificação numérica de 0 a 4, **sem substituir o texto bruto**. Do 6º ao 8º ano foram encontradas cinco categorias de frequência; no 9º ano e no EM, códigos 0–4 já numéricos. Esse alinhamento é **provisório**: a equivalência semântica entre diferentes instrumentos e entre M1 e M2 permanece em revisão.
+- RLS ativa em todos os dados individuais; `anon` não tem leitura das respostas nem dos blocos; as visões de critérios exigem escopo institucional.
+
+**Situação final deste checkpoint:** **importação técnica do M2 concluída em staging, 7/7 fontes, 171/171 respostas e 83/83 blocos, sem ambiguidades estruturais.** O ciclo `2026-M1` continua `validated`; `2026-M2` permanece `not_imported` no núcleo analítico porque faltam a conciliação docente, a validação de equivalência de escalas e a promoção/autorização institucional. Isso é uma separação deliberada de governança, não falha no upload.
+
+**Não criar médias atribuídas a professores, nem homologar M2, apenas porque a carga técnica está completa.** O próximo checkpoint trata de comparar os instrumentos M1/M2, subcoortes e identidade dos 83 blocos antes de promover as respostas ao núcleo analítico.
