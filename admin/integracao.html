@@ -139,7 +139,8 @@ function drawM1ClosureControls(){
  const exceptionCount=surveyBlockReview.filter(x=>x.review_status==='needs_review'&&!x.candidate_identity_id).length;
  const surveysReady=surveyBlockReview.length===38&&candidateCount===27&&exceptionCount===11;
  const readyForOneShot=!isValidated&&sourceReady&&autosReady&&surveysReady;
- $('m1-one-shot-review').hidden=isValidated;
+ $('m1-one-shot-review').hidden=false;
+ if(isValidated)$('m1-one-shot-readiness').textContent='M1 já homologado em sessão institucional. O controle de prontidão pode ser consultado acima; esta operação não será executada novamente.';
  $('m1-one-shot-readiness').textContent=readyForOneShot?
   'Elegibilidade verificada: 32/32 vínculos, oito autoavaliações completas, 27 candidatos de bloco e 11 casos sem identificação segura. Necessária aprovação expressa da conta conectada.':
   'A operação única está bloqueada: confira se foram carregadas as oito respostas e os 38 blocos, se as fontes permanecem sem aprovação prévia e se o ciclo continua parcial. Se você já aprovou parte dos dados, utilize os controles individuais de finalização.';
