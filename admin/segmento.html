@@ -236,16 +236,16 @@ async function load(){
   notice('indicator-note',rows.length?'Resultados agregados de coordenação da etapa. São médias da rubrica; não atribuem respostas a professores específicos.':'Sem dados de rubrica para esta etapa e módulo.');
   rows.forEach(x=>addBar(x.axis,x.mean_score,x.answer_count));
   addAction('pesquisas','Rubrica da coordenação','Indicadores protegidos por etapa e dimensão.','./governanca.html?etapa='+encodeURIComponent(scope),'Abrir análise da rubrica');
-  addAction('pesquisas','Vínculo nominal das pesquisas','A associação das respostas a perfis docentes canônicos ainda está em homologação. Isso não impede a leitura da fonte original.',null,null);
+  addAction('pesquisas','Evolução M1 × M2','Comparação dos seis critérios da escuta discente por turma e vínculos docentes homologados.','./evolucao.html?etapa='+encodeURIComponent(scope),'Consultar evolução');
   if(institutionalView){
    addAction('pesquisas','Respostas escritas · Fonte original','Consulte as respostas de alunos e famílias preservadas na fonte de 2026. O código do professor na origem não equivale a vínculo nominal homologado.','./pesquisas-2026.html','Abrir respostas originais');
    addAction('pesquisas','Comentários da coordenação · FII e Médio','Acesse os registros qualitativos da coordenação, incluindo a categoria de atuação compartilhada sem duplicar respostas.','./coord-fii-em.html','Consultar comentários');
   }else{
-   addAction('pesquisas','Textos por professor','A vinculação nominal das respostas ainda depende de homologação institucional.',null,null);
+   addAction('pesquisas','Textos por professor','A comparação nominal está disponível para notas dos vínculos confirmados. Comentários não são publicados nesta análise.',null,null);
   }
-  addAction('professores','Resultados por professor','As médias desta rubrica representam a etapa; não há vinculação individual validada por docente.',null,null);
+  addAction('professores','Evolução por professor','Escuta discente M1 × M2, somente nos vínculos equivalentes confirmados. Não equivale à rubrica de coordenação.','./evolucao.html?etapa='+encodeURIComponent(scope),'Abrir comparação docente');
   addAction('pdis','PDI por professor','Sem vinculação docente e PDI individual homologado para esta etapa.',null,null);
-  notice('availability-note',stage.label+': a rubrica agregada do M1 está disponível. '+(institutionalView?'A Direção pode consultar os textos originais em Pesquisas 2026 e Coordenação FII/EM; somente a atribuição nominal a professores permanece em homologação.':'A atribuição nominal de comentários a professores e os PDIs dependem de homologação.'));
+  notice('availability-note',stage.label+': M1 e M2 homologados para as bases disponíveis. A evolução da escuta discente compara apenas vínculos e critérios equivalentes; a rubrica agregada de coordenação continua restrita ao M1. Comentários sem vínculo e PDIs não são convertidos em notas nominais.');
  }
  activateTab(new URLSearchParams(location.search).get('aba')||'visao');
  show('app')
