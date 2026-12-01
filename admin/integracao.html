@@ -28,7 +28,7 @@
 </div>
 <div class="card" id="readiness-box" hidden><h2>Prontidão operacional · Dados diretamente do banco</h2><p class="muted">Esta leitura é atualizada a cada abertura após autenticação master/admin. A data de referência do inventário histórico é distinta da consulta ao vivo. Dados não importados não são equivalentes a zero desempenho.</p><div class="kpis"><div class="kpi"><span>Planos individuais</span><strong id="live-plans">—</strong><small>Registros de aula em 2026</small></div><div class="kpi"><span>Vínculos homologados</span><strong id="live-links">—</strong><small>Entre registros de professor/etapa</small></div><div class="kpi"><span>Autoavaliações a incorporar</span><strong id="live-autos">—</strong><small>Respostas M1 completas sem integração</small></div><div class="kpi"><span>Cadastros prontos para promoção</span><strong id="live-ready">—</strong><small>Exigem validação documental</small></div></div><p id="live-cycle-state" class="muted"></p><p id="live-source-state" class="muted"></p><p id="live-readiness-status" class="muted" role="status"></p><h3>Fechamento do M1 antes do M2</h3><p id="m1-gate-status" class="muted" role="status">Verificando cruzamentos pendentes…</p><p id="m1-grade-correction" class="muted"></p><p class="muted">A classificação curricular do 1º ano é derivada da turma informada, sem sobrescrever a etapa declarada originalmente. Homologação de identidade docente e publicação das respostas são operações distintas.</p></div>
 <div class="card" id="autoeval-reconciliation" hidden><h2>Conciliação da autoavaliação M1 · Typeform_PROFS</h2><p class="muted">Conferência das respostas da fonte original contra os 21 critérios por docente já existentes. Sem importação duplicada de pontuações.</p><div class="kpis"><div class="kpi"><span>Já integradas sem divergência</span><strong id="autoeval-reused">—</strong><small>21 de 21 notas iguais por docente</small></div><div class="kpi"><span>Completas não integradas</span><strong id="autoeval-pending">—</strong><small>Aguardam identidade conferida</small></div><div class="kpi"><span>Incompletas excluídas</span><strong id="autoeval-invalid">—</strong><small>Sem notas suficientes</small></div><div class="kpi"><span>Novas notas isoladas</span><strong id="autoeval-staged">—</strong><small>Não somadas à avaliação oficial</small></div></div><h3>Respostas completas aguardando integração</h3><div class="tablewrap"><table><thead><tr><th>Docente autodeclarado</th><th>Segmento autodeclarado</th><th>Critérios preservados</th><th>Situação / Integração</th></tr></thead><tbody id="autoeval-pending-rows"></tbody></table></div><div class="notice warn">Essas respostas não foram somadas aos indicadores M1, nem associadas a um professor canônico sem confirmação. O arquivo também contém seis linhas incompletas, excluídas dos cálculos.</div></div>
-<div class="card" id="survey-block-review" hidden><h2>Identificação docente nas pesquisas de estudantes · FII e Ensino Médio</h2><p class="muted">São 38 blocos de perguntas da fonte original, identificados por <strong>coorte e número do bloco</strong>. Códigos como P058 não representam uma identidade global. Esta é uma lista de revisão; uma proposta nominal não atribui nota ou comentário a um professor.</p><div class="kpis"><div class="kpi"><span>Candidatos propostos</span><strong id="survey-candidate-count">—</strong><small>Aguardam homologação do bloco</small></div><div class="kpi"><span>Casos sem vínculo seguro</span><strong id="survey-unresolved-count">—</strong><small>Homonímia, sigla ou registro ausente</small></div><div class="kpi"><span>Blocos homologados</span><strong id="survey-confirmed-count">—</strong><small>Somente decisão expressa documentada</small></div><div class="kpi"><span>Blocos originais</span><strong id="survey-total-count">—</strong><small>Fontes preservadas integralmente</small></div></div><details><summary><strong>Conferir os 38 blocos e as propostas</strong></summary><div class="tablewrap"><table><thead><tr><th>Origem</th><th>Bloco / código fonte</th><th>Nome na pergunta</th><th>Identidade candidata</th><th>Situação</th></tr></thead><tbody id="survey-block-rows"></tbody></table></div></details><div class="notice warn">Não associar automaticamente o identificador da pergunta a cadastros de outra coorte. Propostas estão guardadas com status não homologado; respostas e resultados continuam em sua fonte original até decisão institucional verificável.</div></div>
+<div class="card" id="survey-block-review" hidden><h2>Identificação docente nas pesquisas de estudantes · FII e Ensino Médio</h2><p class="muted">São 38 blocos de perguntas da fonte original, identificados por <strong>coorte e número do bloco</strong>. Códigos como P058 não representam uma identidade global. Esta é uma lista de revisão; uma proposta nominal não atribui nota ou comentário a um professor.</p><div class="kpis"><div class="kpi"><span>Candidatos propostos</span><strong id="survey-candidate-count">—</strong><small>Aguardam homologação do bloco</small></div><div class="kpi"><span>Casos sem vínculo seguro</span><strong id="survey-unresolved-count">—</strong><small>Homonímia, sigla ou registro ausente</small></div><div class="kpi"><span>Blocos homologados</span><strong id="survey-confirmed-count">—</strong><small>Somente decisão expressa documentada</small></div><div class="kpi"><span>Blocos originais</span><strong id="survey-total-count">—</strong><small>Fontes preservadas integralmente</small></div></div><details><summary><strong>Conferir os 38 blocos e as propostas</strong></summary><div class="tablewrap"><table><thead><tr><th>Origem</th><th>Bloco / código fonte</th><th>Nome na pergunta</th><th>Identidade candidata</th><th>Situação</th><th>Decisão da direção</th></tr></thead><tbody id="survey-block-rows"></tbody></table></div></details><div class="notice warn">Não associar automaticamente o identificador da pergunta a cadastros de outra coorte. Propostas estão guardadas com status não homologado; respostas e resultados continuam em sua fonte original até decisão institucional verificável.</div></div>
 <div class="card" id="profiles-box" hidden><h2>Perfis docentes · fontes realmente relacionadas</h2><p class="muted">Disponível somente para administração geral e direção master. Autoavaliação e coordenação referem-se a M1, enquanto planejamento é consolidado por ano. Não há nota 360 composta e não são aplicadas ponderações artificiais.</p><div class="tablewrap"><table><thead><tr><th>Identidade canônica</th><th>Origem</th><th>Auto · itens</th><th>Coord. · itens</th><th>Evidências vinculadas</th><th>PDI</th><th>Planejamentos com identidade confirmada</th></tr></thead><tbody id="profiles-rows"></tbody></table></div><div class="notice warn">Somente evidências ligadas a um docente são incluídas neste quadro. Registros sem vínculo nominal continuam na base, mas não são atribuídos a pessoas por aproximação.</div></div>
 <div class="card" id="missing-box" hidden><h2>Docentes ainda sem cadastro canônico</h2><p class="muted">Preencha o nome completo com base em documento institucional e descreva como foi verificado. Marcar como “Nome conferido” não cria automaticamente vínculo com avaliações anteriores nem insere a pessoa no cadastro FI/M1.</p><div class="tablewrap"><table><thead><tr><th>Etapa</th><th>Nome na origem e turma</th><th>Nome completo conferido</th><th>Situação</th><th>Fonte da conferência</th><th>Ação</th></tr></thead><tbody id="missing-rows"></tbody></table></div><p class="muted" id="missing-status" role="status"></p></div>
 <div class="card" id="review-box" hidden><h2>Homologação de identidades · direção e administração</h2><p class="muted">Os nomes abreviados nos planejamentos ainda não estão associados a cadastros completos de docentes. Confira nome completo, atuação, turmas e documentos antes de confirmar. Nenhuma associação é automática.</p><div class="tablewrap"><table><thead><tr><th>Etapa</th><th>Nome no planejamento</th><th>Nome do cadastro 360</th><th>Decisão</th><th>Justificativa</th><th></th></tr></thead><tbody id="review-rows"></tbody></table></div><p id="review-status" role="status" class="muted"></p></div>
@@ -79,7 +79,7 @@ function drawReadiness(){
  if(!readiness)return;
  if(qualityGate){
   const ready=qualityGate.gate_status==='ready_for_m2';
-  $('m1-gate-status').textContent=(ready?'M1 tecnicamente liberado para preparar M2.':'M1 ainda exige homologação institucional: ')+qualityGate.planning_links_pending+' vínculos de planejamento pendentes; '+qualityGate.completed_autoevals_pending+' autoavaliações completas não integradas; '+qualityGate.survey_blocks_without_canonical_link+' blocos docentes identificados apenas na origem. Formulários protegidos: '+qualityGate.survey_forms+'; itens: '+qualityGate.survey_answers+'.';
+  $('m1-gate-status').textContent=(ready?'M1 tecnicamente liberado para preparar M2.':'M1 ainda exige homologação institucional: ')+qualityGate.planning_links_pending+' vínculos de planejamento pendentes; '+qualityGate.completed_autoevals_pending+' autoavaliações completas não integradas; '+qualityGate.survey_blocks_without_canonical_link+' blocos documentados na fonte original; '+(qualityGate.survey_blocks_pending_identity_decision??qualityGate.survey_blocks_without_canonical_link)+' blocos ainda aguardam decisão autenticada; '+(qualityGate.survey_blocks_identity_confirmed??0)+' homologados; '+(qualityGate.survey_blocks_exception_closed??0)+' exceções encerradas sem atribuição pessoal. Formulários protegidos: '+qualityGate.survey_forms+'; itens: '+qualityGate.survey_answers+'.';
   $('m1-grade-correction').textContent='Planejamentos classificados como Infantil no formulário, mas relativos ao 1º ano do Fundamental I: '+qualityGate.first_year_stage_reclassified+'. É uma leitura normalizada, sem alteração dos registros originais.';
  }else{
   $('m1-gate-status').textContent='A verificação detalhada do M1 está indisponível; os dados originais não foram alterados.';
@@ -144,7 +144,7 @@ function drawAutoReconciliation(){
      if(!imp.error)autoevalImports=imp.data||[];
      if(!pro.error)profiles=pro.data||[];
      const [refreshedGate,refreshedReadiness]=await Promise.all([
-       api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_without_canonical_link,first_year_stage_reclassified,survey_forms,survey_answers').eq('school_year',2026).maybeSingle(),
+       api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_without_canonical_link,survey_blocks_pending_identity_decision,survey_blocks_identity_confirmed,survey_blocks_exception_closed,first_year_stage_reclassified,survey_forms,survey_answers').eq('school_year',2026).maybeSingle(),
        api.from('stg_360_operational_readiness').select('*').eq('school_year',2026).maybeSingle()
      ]);
      if(!refreshedGate.error)qualityGate=refreshedGate.data;
@@ -159,19 +159,62 @@ function drawAutoReconciliation(){
 }
 function drawSurveyBlockReview(){
  const root=$('survey-block-rows');root.replaceChildren();
- const statusNames={proposed:'Proposta · não homologada',needs_review:'Identidade ainda não definida',confirmed:'Homologado',unresolvable:'Sem identificação segura'};
+ const statusNames={proposed:'Candidato · sem homologação',needs_review:'Identidade por conferir',confirmed:'Vínculo homologado',unresolvable:'Exceção documentada · sem pessoa atribuída'};
  const totals={proposed:0,needs_review:0,confirmed:0,unresolvable:0};
  for(const record of surveyBlockReview){
    totals[record.review_status]=(totals[record.review_status]||0)+1;
    const tr=elem('tr'),identity=identities.find(person=>person.identity_id===record.candidate_identity_id);
    const source=record.cohort==='em'?'Ensino Médio':record.cohort==='fii_9ano'?'9º ano':'6º–8º';
    for(const value of [source,'Bloco '+record.block_number+' · '+record.source_teacher_id,record.source_teacher_label,identity?.legacy_name||'—',statusNames[record.review_status]||record.review_status])tr.append(elem('td',value));
-   tr.title=record.review_note||record.mapping_basis||'';root.append(tr);
+   tr.title=record.mapping_basis||'';
+   const actions=elem('td');
+   if(record.review_status==='proposed'||record.review_status==='needs_review'){
+     const instruction=elem('div',record.review_status==='proposed'?'Confirmar apenas após conferir o nome no questionário original.':'Sem identidade inequívoca: aceitar explicitamente como exceção sem atribuição nominal.');
+     instruction.className='muted';actions.append(instruction);
+     const note=document.createElement('textarea');note.rows=2;note.maxLength=1100;note.placeholder='Fonte consultada e justificativa (mínimo 25 caracteres)';note.style.cssText='padding:7px;max-width:100%;width:205px;min-width:175px';
+     note.setAttribute('aria-label','Justificativa do bloco '+record.block_number+' de '+source);
+     const label=elem('label');label.style.cssText='display:block;font-size:11px;margin:7px 0;max-width:220px';
+     const check=document.createElement('input');check.type='checkbox';
+     label.append(check,document.createTextNode(' Verifiquei a origem e assumo esta decisão institucional.'));
+     const btn=elem('button',record.review_status==='proposed'?'Homologar candidato':'Encerrar como exceção');
+     btn.className='btn';btn.type='button';btn.disabled=true;btn.style.cssText='padding:7px 10px;font-size:11px;max-width:220px';
+     check.addEventListener('change',()=>{btn.disabled=!check.checked});
+     btn.addEventListener('click',async()=>{
+       if(!check.checked||note.value.trim().length<25){note.focus();return}
+       const approving=record.review_status==='proposed';
+       if(!window.confirm(approving?'Confirmar a identidade candidata deste bloco, desta coorte, sem confundir os códigos de outras turmas?':'Registrar que este bloco não possui identificação segura, preservando as respostas somente na fonte original?'))return;
+       btn.disabled=true;
+       const payload={
+         candidate_identity_id:approving?record.candidate_identity_id:null,
+         review_status:approving?'confirmed':'unresolvable',
+         review_note:(record.review_note||'')+'\nDecisão autenticada: '+note.value.trim(),
+         decision_source:'revisao_autenticada_master_m1_2026',
+         reviewed_by:sessionUserId,
+         reviewed_at:new Date().toISOString()
+       };
+       const response=await api.from('stg_360_survey_block_review').update(payload)
+         .eq('cohort',record.cohort).eq('block_number',record.block_number)
+         .eq('review_status',record.review_status).select('cohort,block_number,review_status,candidate_identity_id,review_note,reviewed_by,reviewed_at,decision_source').maybeSingle();
+       if(response.error||!response.data){actions.append(elem('p','Não foi possível homologar: revise sua permissão e justificativa.'));btn.disabled=false;return}
+       Object.assign(record,response.data);drawSurveyBlockReview();await refreshM1Gate();
+     });
+     actions.append(note,label,btn);
+   }else{
+     actions.append(elem('strong',record.review_status==='confirmed'?'Aprovado por sessão autenticada':'Exceção registrada, sem atribuição de docente'));
+   }
+   tr.append(actions);root.append(tr);
  }
  $('survey-candidate-count').textContent=totals.proposed;
- $('survey-unresolved-count').textContent=totals.needs_review+totals.unresolvable;
+ $('survey-unresolved-count').textContent=totals.needs_review;
  $('survey-confirmed-count').textContent=totals.confirmed;
  $('survey-total-count').textContent=surveyBlockReview.length;
+ const closed=totals.unresolvable;
+ const card=$('survey-block-review');
+ card.title=closed?closed+' blocos concluídos com exceção documentada (sem docente atribuído).':'Candidatos e revisão de identidades por bloco.';
+}
+async function refreshM1Gate(){
+ const response=await api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_without_canonical_link,survey_blocks_pending_identity_decision,survey_blocks_identity_confirmed,survey_blocks_exception_closed,first_year_stage_reclassified,survey_forms,survey_answers').eq('school_year',2026).maybeSingle();
+ if(!response.error){qualityGate=response.data;drawReadiness();}
 }
 function drawProfiles(){
 const root=$('profiles-rows');root.replaceChildren();
@@ -316,7 +359,7 @@ if(c.error||m.error||i.error||p.error||z.error||l.error||k.error||pr.error||ne.e
 cycles=c.data||[];mapping=m.data||[];identities=i.data||[];profiles=p.data||[];candidates=z.data||[];planningClasses=l.data||[];missingStaff=k.data||[];promotions=pr.data||[];nameEvidence=ne.data||[];autoevalRows=ar.data||[];autoevalImports=ai.data||[];pendingScoresCount=pc.count||0;readiness=rd.data;
 const blockReviewResponse=await api.from('stg_360_survey_block_review').select('cohort,block_number,source_teacher_id,source_teacher_label,candidate_identity_id,review_status,mapping_basis,review_note').order('cohort').order('block_number');
 if(!blockReviewResponse.error){surveyBlockReview=blockReviewResponse.data||[];$('survey-block-review').hidden=false;drawSurveyBlockReview();}
-const gateResponse=await api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_without_canonical_link,first_year_stage_reclassified,survey_forms,survey_answers').eq('school_year',2026).maybeSingle();
+const gateResponse=await api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_without_canonical_link,survey_blocks_pending_identity_decision,survey_blocks_identity_confirmed,survey_blocks_exception_closed,first_year_stage_reclassified,survey_forms,survey_answers').eq('school_year',2026).maybeSingle();
 qualityGate=gateResponse.error?null:gateResponse.data;
 audienceCoverage=ac.data||[];fiClassContext=fc.data||[];fiGradeContext=fg.data||[];sessionUserId=user.id;
 $('cycles-box').hidden=false;$('mapping-box').hidden=false;$('review-box').hidden=false;$('missing-box').hidden=false;$('profiles-box').hidden=false;$('autoeval-reconciliation').hidden=false;$('readiness-box').hidden=false;$('cross-audience-box').hidden=false;drawCrossAudience();drawReadiness();drawAutoReconciliation();drawProfiles();drawMissingStaff();
