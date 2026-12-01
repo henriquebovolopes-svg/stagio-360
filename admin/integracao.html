@@ -28,6 +28,16 @@
 </div>
 <div class="card" id="readiness-box" hidden><h2>Prontidão operacional · Dados diretamente do banco</h2><p class="muted">Esta leitura é atualizada a cada abertura após autenticação master/admin. A data de referência do inventário histórico é distinta da consulta ao vivo. Dados não importados não são equivalentes a zero desempenho.</p><div class="kpis"><div class="kpi"><span>Planos individuais</span><strong id="live-plans">—</strong><small>Registros de aula em 2026</small></div><div class="kpi"><span>Vínculos homologados</span><strong id="live-links">—</strong><small>Entre registros de professor/etapa</small></div><div class="kpi"><span>Autoavaliações a incorporar</span><strong id="live-autos">—</strong><small>Respostas M1 completas sem integração</small></div><div class="kpi"><span>Cadastros prontos para promoção</span><strong id="live-ready">—</strong><small>Exigem validação documental</small></div></div><p id="live-cycle-state" class="muted"></p><p id="live-source-state" class="muted"></p><p id="live-readiness-status" class="muted" role="status"></p><h3>Fechamento do M1 antes do M2</h3><p id="m1-gate-status" class="muted" role="status">Verificando cruzamentos pendentes…</p><p id="m1-grade-correction" class="muted"></p><p class="muted">A classificação curricular do 1º ano é derivada da turma informada, sem sobrescrever a etapa declarada originalmente. Homologação de identidade docente e publicação das respostas são operações distintas.</p></div>
 <div class="card" id="m1-closeout-panel" hidden><h2>Encerramento definitivo do M1 · Direção Master</h2><p class="muted">Este procedimento é institucional e auditado. Não presume a identidade de professoras com nome incompleto, não integra notas sem sua aprovação e não altera o M2.</p><div class="notice warn" id="m1-close-blockers" role="status">Verificando bloqueios de encerramento…</div>
+<div id="m1-one-shot-review" class="notice">
+ <h3>Homologação consolidada em uma única operação</h3>
+ <p>Somente para direção master/admin autenticada. Após conferir os nomes e as fontes na tabela abaixo, este botão incorpora oito autoavaliações (168 critérios), homologa as 27 propostas nominais revisadas, encerra os 11 casos sem identificação segura como exceções <strong>sem atribuir notas pessoais</strong> e valida o M1. Se qualquer verificação falhar, <strong>toda a operação será revertida</strong> e o M2 continuará sem alterações.</p>
+ <p class="muted" id="m1-one-shot-readiness">Conferindo elegibilidade da operação única…</p>
+ <textarea id="m1-one-shot-justification" rows="4" maxlength="2200" style="width:100%;padding:9px;border:1px solid #bdd0e4;border-radius:8px" aria-label="Justificativa para homologação conjunta de M1">Após conferência dos registros do M1, autorizo integrar as oito autoavaliações completas e os respectivos 168 critérios, com os enquadramentos curriculares homologados. Conferi os 27 candidatos de identidade na tabela por coorte e número de bloco e autorizo registrar os 11 blocos ainda ambíguos apenas como exceções sem vínculo pessoal ou nota atribuída. Preservar as fontes originais e não alterar o M2.</textarea>
+ <label style="display:block;font-size:12px;margin:10px 0"><input id="m1-one-shot-reviewed" type="checkbox"> Conferi individualmente os 27 candidatos no quadro de pesquisas e as oito autoavaliações do M1.</label>
+ <label style="display:block;font-size:12px;margin:10px 0"><input id="m1-one-shot-exceptions" type="checkbox"> Autorizo os 11 blocos sem identidade comprovada a permanecerem como exceções documentadas, sem atribuição pessoal.</label>
+ <button type="button" class="btn" id="m1-one-shot-submit" disabled>Integrar, aprovar e homologar M1 em uma transação</button>
+ <p class="muted" id="m1-one-shot-status" role="status"></p>
+ </div>
 <details id="m1-planning-exception-exception-box"><summary><strong>1. Encerrar o vínculo com nome incompleto como exceção</strong></summary><p>Na origem aparecem nove planejamentos de uma docente de Música identificada apenas pelo primeiro nome. A referência funcional não comprova sobrenome. Você pode encerrar a análise preservando os planos sem professora canônica associada, ou confirmar o nome completo posteriormente na fila de identidades.</p><textarea id="m1-planning-exception-reason" rows="3" maxlength="1400" style="width:100%;border:1px solid #bdd0e4;border-radius:8px;padding:9px" placeholder="Descreva por que o nome civil não pôde ser comprovado e autorize a preservação dos nove planos sem associação pessoal (mínimo 80 caracteres)"></textarea><label style="display:block;margin:9px 0;font-size:12px"><input type="checkbox" id="m1-planning-exception-confirm"> Conferi a fonte. Autorizo encerrar como exceção, sem inventar identidade e sem atribuir avaliações.</label><button type="button" id="m1-planning-exception-submit" class="btn alt" disabled>Registrar exceção nominal</button><p class="muted" id="m1-planning-exception-status" role="status"></p></details>
 <hr style="border:0;border-top:1px solid #e3edf7;margin:18px 0">
 <h3>2. Homologação final — somente após zerar bloqueios</h3><p class="muted">O encerramento executa uma auditoria transacional: 336 planos preservados, 32 casos de vínculo decididos (confirmados ou exceção), oito autoavaliações completas com 168 itens, 38 blocos de pesquisas conferidos ou encerrados por exceção e separação entre M1 e M2.</p><textarea id="m1-final-reason" rows="3" maxlength="1600" style="width:100%;border:1px solid #bdd0e4;border-radius:8px;padding:9px" placeholder="Síntese institucional da auditoria, verificações, exceções e autorização para homologar M1 (mínimo 100 caracteres)"></textarea><label style="display:block;margin:9px 0;font-size:12px"><input type="checkbox" id="m1-final-confirm"> Conferi os resultados, as exceções, as respostas completas e os controles. Autorizo homologar o ciclo M1 como validated.</label><button type="button" id="m1-final-submit" class="btn" disabled>Homologar M1 após todas as conferências</button><p class="muted" id="m1-final-status" role="status"></p></div>
@@ -118,6 +128,25 @@ function drawM1ClosureControls(){
  const hasCloseReason=$('m1-final-reason').value.trim().length>=100;
  $('m1-final-submit').disabled=isValidated||blockers.length!==0||!$('m1-final-confirm').checked||!hasCloseReason||readiness.m1_status!=='partial';
  $('m1-planning-exception-submit').disabled=isValidated||pendingIdentity!==1||!$('m1-planning-exception-confirm').checked||$('m1-planning-exception-reason').value.trim().length<80;
+
+ const sourceReady=readiness.m1_status==='partial'&&Number(readiness.links_confirmed)===32
+   &&Number(readiness.links_total)===32&&pendingIdentity===0&&pendingAuto===8
+   &&Number(readiness.individual_plans)===336;
+ const autosReady=autoevalPreflight.length===8
+   &&autoevalPreflight.every(x=>x.preflight_status==='eligible_for_authenticated_master_import')
+   &&autoevalImports.length===0;
+ const candidateCount=surveyBlockReview.filter(x=>x.review_status==='proposed'&&x.candidate_identity_id).length;
+ const exceptionCount=surveyBlockReview.filter(x=>x.review_status==='needs_review'&&!x.candidate_identity_id).length;
+ const surveysReady=surveyBlockReview.length===38&&candidateCount===27&&exceptionCount===11;
+ const readyForOneShot=!isValidated&&sourceReady&&autosReady&&surveysReady;
+ $('m1-one-shot-review').hidden=isValidated;
+ $('m1-one-shot-readiness').textContent=readyForOneShot?
+  'Elegibilidade verificada: 32/32 vínculos, oito autoavaliações completas, 27 candidatos de bloco e 11 casos sem identificação segura. Necessária aprovação expressa da conta conectada.':
+  'A operação única está bloqueada: confira se foram carregadas as oito respostas e os 38 blocos, se as fontes permanecem sem aprovação prévia e se o ciclo continua parcial. Se você já aprovou parte dos dados, utilize os controles individuais de finalização.';
+ $('m1-one-shot-submit').disabled=!readyForOneShot
+  ||!$('m1-one-shot-reviewed').checked
+  ||!$('m1-one-shot-exceptions').checked
+  ||$('m1-one-shot-justification').value.trim().length<160;
 }
 async function refreshM1Closeout(){
  const [m,rd,c]=await Promise.all([
@@ -139,6 +168,53 @@ async function refreshM1Closeout(){
  }
  await refreshM1Gate();drawReadiness();
 }
+
+$('m1-one-shot-reviewed').addEventListener('change',drawM1ClosureControls);
+$('m1-one-shot-exceptions').addEventListener('change',drawM1ClosureControls);
+$('m1-one-shot-justification').addEventListener('input',drawM1ClosureControls);
+$('m1-one-shot-submit').addEventListener('click',async()=>{
+ drawM1ClosureControls();
+ const btn=$('m1-one-shot-submit');
+ if(btn.disabled)return;
+ const justification=$('m1-one-shot-justification').value.trim();
+ if(!window.confirm('CONFIRMAR A HOMOLOGAÇÃO INSTITUCIONAL DO M1 2026? Serão integradas oito autoavaliações (168 notas), homologados os 27 vínculos revisados e encerrados os 11 blocos sem identificação segura como exceções, sem atribuição pessoal. A operação é atômica e registrada com a conta master/admin conectada.'))return;
+ btn.disabled=true;
+ $('m1-one-shot-status').textContent='Realizando a auditoria e a integração conjunta. Nenhum resultado será considerado homologado até a leitura de verificação.';
+ const response=await api.rpc('stg_360_approve_and_finalize_m1_2026',{
+  p_expected_autoevaluations:8,
+  p_expected_identity_candidates:27,
+  p_expected_unidentified_blocks:11,
+  p_justification:justification,
+  p_verified_candidate_list:true,
+  p_authorized_unidentified_exceptions:true
+ });
+ if(response.error){
+  $('m1-one-shot-status').textContent='Nenhum fechamento conjunto confirmado: '+response.error.message+'. Corrija o bloqueio indicado antes de uma nova aprovação.';
+  drawM1ClosureControls();
+  return;
+ }
+ const [im,pr,au,br]=await Promise.all([
+  api.from('stg_360_identity_autoeval_imports').select('source_file_id,source_row'),
+  api.from('stg_360_m1_autoeval_preflight').select('source_file_id,source_row,candidate_identity_id,preflight_status,source_name_match_basis,stage_for_analysis'),
+  api.from('stg_360_teacher_profile').select('legacy_name,assessment_identity_exists,auto_answers_m1,coordination_answers_m1,evidence_m1,pdi_count,planning_submissions_2026'),
+  api.from('stg_360_survey_block_review').select('cohort,block_number,source_teacher_id,source_teacher_label,candidate_identity_id,review_status,mapping_basis,review_note').order('cohort').order('block_number')
+ ]);
+ if(!im.error)autoevalImports=im.data||[];
+ if(!pr.error)autoevalPreflight=pr.data||[];
+ if(!au.error)profiles=au.data||[];
+ if(!br.error)surveyBlockReview=br.data||[];
+ drawAutoReconciliation();drawSurveyBlockReview();drawProfiles();
+ await refreshM1Closeout();
+ const [c,g]=await Promise.all([
+  api.from('stg_360_cycles').select('data_status').eq('school_year',2026).eq('module','M1').maybeSingle(),
+  api.from('stg_360_m1_gate').select('gate_status,planning_links_pending,completed_autoevals_pending,survey_blocks_pending_identity_decision').eq('school_year',2026).maybeSingle()
+ ]);
+ if(!c.error&&!g.error&&c.data?.data_status==='validated'&&g.data?.gate_status==='ready_for_m2'){
+  $('m1-one-shot-status').textContent='Homologação confirmada no banco. M1 validated, gate ready_for_m2. O M2 continua isolado.';
+ }else{
+  $('m1-one-shot-status').textContent='A operação retornou, porém não foi possível confirmar ambos os estados por nova leitura. Não considere homologado até a auditoria do banco.';
+ }
+});
 $('m1-planning-exception-reason').addEventListener('input',drawM1ClosureControls);
 $('m1-planning-exception-confirm').addEventListener('change',drawM1ClosureControls);
 $('m1-final-reason').addEventListener('input',drawM1ClosureControls);
