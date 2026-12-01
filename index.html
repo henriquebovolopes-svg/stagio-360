@@ -103,6 +103,7 @@ nav .nav-main.active,nav .nav-secondary.active{background:linear-gradient(110deg
 <a class="nav-main active" href="#segmentos" aria-current="page"><span class="navicon">◎</span>Avaliação 360</a>
 <a class="nav-main admin-private" href="./admin/planejamento.html"><span class="navicon">▥</span>Planejamento docente</a>
 <a class="nav-main admin-private" href="./admin/funcionarios.html"><span class="navicon">♧</span>Colaboradores · Privado</a>
+<a class="nav-main" href="./admin/evolucao.html"><span class="navicon">↗</span>Evolução M1 × M2</a>
 <a class="nav-main admin-private" href="./admin/integracao.html"><span class="navicon">◫</span>Painel Administrativo</a>
 </nav><div class="aside-foot"><strong>Inteligência pedagógica</strong>Gestão por evidências · Colégio Stagio<br>Plataforma institucional 2026</div></aside>
 <div class="workspace"><header class="hero"><div class="hero-content"><div class="kicker">PLATAFORMA INSTITUCIONAL</div><img class="hero-logo" src="./assets/stagio360-logo-oficial.svg" alt="STAGIO 360 — logotipo oficial"><p>Governança, avaliação e desenvolvimento institucional</p><div class="hero-label">Colégio Stagio · Educação Infantil ao Ensino Médio</div></div>
@@ -122,7 +123,7 @@ nav .nav-main.active,nav .nav-secondary.active{background:linear-gradient(110deg
 <div class="columns"><section class="card" id="pesquisas-agregadas"><h2 id="recorte-titulo">Resultados por público</h2><p class="muted" id="recorte-info">Selecione uma etapa para consultar o recorte.</p><div id="loading" class="muted" role="status">Carregando dados agregados…</div><div id="empty" hidden class="empty"></div><div id="results" hidden><table><thead><tr><th>Público / Recorte</th><th>Respondentes</th><th>NPS</th></tr></thead><tbody id="rows"></tbody></table></div><p class="info" id="scope-note">Cada indicador mantém seu público e denominador próprios. NPS não é a nota de desempenho individual dos professores.</p></section>
 <section class="card" id="historico"><h2>Histórico institucional</h2><p class="muted" id="history-note">NPS de famílias por ano, quando comparável.</p><div id="hist"></div><div class="info" id="hist-caution">O NPS de 2026 por etapa pode ter escopo diferente do histórico. Comparações são indicativas.</div><h3 style="margin-top:20px">Consulta institucional</h3><p class="muted">O histórico apresenta indicadores agregados. Para consultas individuais, utilize o acesso da coordenação na área Avaliação 360, selecionando sua etapa de ensino.</p></section></div>
 <section id="s360-v9-insights" class="s360-v9-insights" aria-label="Visualizações complementares do M1" hidden><h2>Indicadores em gráficos</h2><p>2026 · M1 · Composição NPS, comparação entre etapas e evolução histórica. Gráficos calculados a partir dos dados agregados já publicados.</p><div class="s360-v9-charts"></div></section>
-<section class="card" id="fontes" style="margin-top:16px"><h2>O que está disponível nesta versão?</h2><p>Os resultados gerais de satisfação e as séries históricas podem ser consultados neste endereço, sem login. Dados individualizados e respostas sensíveis não são publicados aqui.</p><p class="muted">M1 é o único ciclo da Avaliação 360 com bases parciais importadas em 2026. M2 e M3 permanecem sem importação validada. Para 2023–2025, o histórico disponível é principalmente o NPS de famílias, e não uma avaliação 360 por ciclo.</p><p class="muted">A área administrativa possui pesquisa de funcionários e avaliações docentes. Por serem informações internas, elas não são expostas neste painel compartilhável.</p></section>
+<section class="card" id="fontes" style="margin-top:16px"><h2>O que está disponível nesta versão?</h2><p>Os resultados gerais de satisfação e as séries históricas podem ser consultados neste endereço, sem login. Dados individualizados e respostas sensíveis não são publicados aqui.</p><p class="muted">M1 e M2 de 2026 estão homologados para as bases disponíveis. O M2 inclui a escuta discente de Fundamental II e Ensino Médio. A comparação longitudinal está na área protegida. M3 aguarda importação. Para 2023–2025, o histórico disponível é principalmente o NPS de famílias, e não uma avaliação 360 por ciclo.</p><p class="muted">A área administrativa possui pesquisa de funcionários e avaliações docentes. Por serem informações internas, elas não são expostas neste painel compartilhável.</p></section>
 </main><footer>STAGIO 360 · Painel de consulta geral · Dados agregados · Referência 2026 · Atualização por publicação revisada</footer></div></div>
 <script>
 (async function(){
@@ -152,8 +153,8 @@ function updateContextualAccess(stage){
   institutional:{href:null,title:'Escolha uma etapa de ensino',info:'Selecione Educação Infantil, Fundamental I, Fundamental II ou Ensino Médio para acessar a área de coordenação da etapa autorizada.'},
   infantil:{href:'./admin/segmento.html?etapa=infantil',title:'Educação Infantil · área da coordenação',info:'Acesso autenticado aos indicadores e ao planejamento disponíveis na etapa. Dados individuais somente quando homologados.'},
   fundamental1:{href:'./admin/segmento.html?etapa=fundamental1',title:'Fundamental I · área da coordenação',info:'Acesso autenticado aos perfis docentes, às pesquisas abertas, às turmas e aos PDIs existentes.'},
-  fundamental2:{href:'./admin/segmento.html?etapa=fundamental2',title:'Fundamental II · área da coordenação',info:'Área autenticada com a rubrica por eixo do M1 e indicação dos dados individuais ainda não homologados.'},
-  medio:{href:'./admin/segmento.html?etapa=medio',title:'Ensino Médio · área da coordenação',info:'Área autenticada com a rubrica por eixo do M1 e indicação dos dados individuais ainda não homologados.'},
+  fundamental2:{href:'./admin/segmento.html?etapa=fundamental2',title:'Fundamental II · área da coordenação',info:'Área autenticada com a rubrica por eixo do M1 e evolução da escuta discente M1 × M2 nos vínculos comparáveis.'},
+  medio:{href:'./admin/segmento.html?etapa=medio',title:'Ensino Médio · área da coordenação',info:'Área autenticada com a rubrica por eixo do M1 e evolução da escuta discente M1 × M2 nos vínculos comparáveis.'},
   administrativo:{href:'./admin/funcionarios.html',title:'Funcionários · pesquisa interna protegida',info:'Os dados da pesquisa institucional de funcionários são anônimos e não equivalem a avaliações individuais.'}
  };
  const entry=paths[stage]||paths.institutional;
@@ -163,6 +164,7 @@ function updateContextualAccess(stage){
  const link=$('stage-access-link');
  link.hidden=!entry.href;
  if(entry.href){link.href=entry.href;link.textContent=stage==='administrativo'?'Entrar na pesquisa de funcionários':'Acessar área restrita da coordenação'}
+ if($('ano').value==='2026'&&$('ciclo').value==='M2'&&['institutional','fundamental2','medio'].includes(stage)){link.hidden=false;link.href='./admin/evolucao.html'+(stage==='institutional'?'':'?etapa='+encodeURIComponent(stage));link.textContent='Consultar evolução M1 × M2';$('stage-access-description').textContent='M1 e M2 homologados nos recortes disponíveis. A comparação da escuta discente requer autenticação e autorização para o segmento.';}
  const eligible=['infantil','fundamental1','fundamental2','medio'].includes(stage);
  for(const section of ['professores','pdis']){
   const anchor=$('eval-'+section);
@@ -190,7 +192,8 @@ function render(){
  const stageRows=rows.filter(r=>r.year===year&&r.stage===stage);
  const parents=stageRows.find(r=>r.audience==='familias'), pupils=stageRows.filter(r=>r.audience==='alunos');
  if(stage==='administrativo')showEmpty('Os dados da pesquisa administrativa e dos funcionários estão no painel restrito. Não são publicados no acesso geral.');
- else if(year===2026&&cycle!=='M1')showEmpty('O '+cycle+' de 2026 ainda não foi importado e homologado. Nenhum resultado foi gerado artificialmente para este ciclo.');
+ else if(year===2026&&cycle==='M2')showEmpty(['institutional','fundamental2','medio'].includes(stage)?'M2 homologado para a escuta discente de Fundamental II e Ensino Médio. Consulte a evolução M1 × M2 na área protegida; os resultados públicos de satisfação não são equivalentes a estas avaliações.':'M2 homologado apenas para os formulários discentes de Fundamental II e Ensino Médio; não há base comparável para este recorte.');
+ else if(year===2026&&cycle==='M3')showEmpty('M3 de 2026 aguarda importação.');
  else if(year<2026&&cycle!=='M1')showEmpty('Os anos históricos disponíveis contêm NPS de famílias, sem divisão validada por módulos M1, M2 ou M3. Selecione M1 para ver o histórico geral; ele não representa um M1 histórico.');
  else if(!stageRows.length)showEmpty('Não há resultados agregados para este recorte.');
  else {
