@@ -37,7 +37,7 @@
 
 | Verificação | Confirmado | Pendente |
 | --- | ---: | ---: |
-| Vínculos de planejamento/identidade | 22 | 10 |
+| Vínculos de planejamento/identidade | 26 | 6 |
 | Novas autoavaliações completas integradas | 0 de 8 | 8 |
 | Blocos de docente nas pesquisas FII/EM homologados com identidade canônica | 0 de 38 | 38 |
 | Reclassificação curricular derivada dos planos de 1º ano | 51 | 0 casos do 1º ano sem classificação derivada |
@@ -82,3 +82,20 @@ As três alterações foram executadas em **uma transação atômica**, com pré
 **Ponto de controle após o segundo lote:** `22/32` vínculos confirmados, **10 pendentes, todos na origem Infantil**. O relatório de prontidão `stg_360_m1_gate` permanece em `requires_institutional_review`: há oito autoavaliações completas não integradas, 38 blocos de docentes das pesquisas de estudantes sem correspondência nominal homologada e a necessidade de avaliar os registros de 1º ano cuja origem declarou Infantil. Nenhuma nota ou bloco de estudantes foi alterado por estas duas confirmações.
 
 **Próximo lote:** validar individualmente os nomes da Educação Infantil, observando colisões com o cadastro de Fundamental I (Aline, Amanda, Gabriela) e o fato de que Ilci/Roseli possuem planejamentos de 1º ano do Ensino Fundamental, embora preenchidos no formulário categorizado como Infantil. Não promover por semelhança nominal.
+
+## Complemento da auditoria — 01/12/2026 (terceiro lote, Educação Infantil)
+
+O responsável pelo Stagio 360 confirmou nominalmente a autoria dos planejamentos da fonte de Educação Infantil, preservando a etapa informada originalmente e registrando a decisão em `private.stg_360_chat_homologation_audit`:
+
+| Nome canônico confirmado | Nome abreviado no formulário | Registros de planejamento 2026 | Turmas declaradas |
+| --- | --- | ---: | --- |
+| Ana Paula de Mesquita Pontes | Ana Paula | 22 | 2 e 3 anos |
+| Carla Bueno | Carla | 1 | 4 e 5 anos |
+| Daniela Xavier Sabariego Alves | Daniela | 24 | 4 e 5 anos |
+| Ligia Tamião Cazetta da Silva | Ligia | 28 | 4 e 5 anos |
+
+**Resultado persistido e reconsultado:** quatro identidades canônicas de origem de planejamento confirmadas, quatro `stg_360_planning_crosswalk` associados e quatro pendências nominais antigas arquivadas. Um total de 75 planos preexistentes passou a ter identidade canônica de origem homologada. Confirmação no chat em 01/12/2026, sem assinatura imputada a usuário autenticado do painel (`reviewed_by=NULL`), sem importação de notas ou vínculo arbitrário de respostas de terceiros.
+
+**Saldo atualizado:** 26 de 32 vínculos confirmados; seis pendências da fonte Infantil: Aline, Amanda, Gabriela, Ilci, Letícia e Roseli. O controle protegido `stg_360_m1_gate` ainda retorna `requires_institutional_review`: oito novas autoavaliações completas aguardam integração e 38 blocos de docentes dos questionários de estudantes permanecem sem associação nominal homologada. Os 336 registros brutos de planejamento foram preservados e não houve integração de notas adicional.
+
+**Cautelas do próximo lote:** dois cadastros canônicos diferentes usam o prenome Aline; Amanda e Gabriela possuem registros canônicos de outra etapa que não devem ser duplicados sem confirmação. Ilci e Roseli possuem planos de 1º ano, cujo enquadramento curricular é Fundamental I apesar da etapa Infantil na origem. Letícia tem planos tanto de Educação Infantil como de 1º ano e carece de nome completo confirmado; não presumir identidade.
