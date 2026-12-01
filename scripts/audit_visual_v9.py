@@ -13,7 +13,8 @@ PAGES=(
  "admin/integracao.html","admin/coord-fii-em.html",
  "admin/pesquisas-2026.html","admin/academico.html",
  "admin/funcionarios.html","admin/sintese.html",
- "admin/pdi.html","admin/revisao.html","admin/import.html","admin/reset.html"
+ "admin/pdi.html","admin/revisao.html","admin/import.html","admin/reset.html",
+ "admin/evolucao.html","admin/importacao-m2.html"
 )
 errors=[]
 warnings=[]
@@ -30,11 +31,12 @@ for route in PAGES:
     css=f'<link rel="stylesheet" href="{prefix}stagio360-visual-v9.css?v=9">'
     pastel=f'<link rel="stylesheet" href="{prefix}stagio360-pastel-v10.css?v=10">'
     white=f'<link rel="stylesheet" href="{prefix}stagio360-white-panels-v11.css?v=11">' 
-    js=f'<script defer src="{prefix}stagio360-visual-v10.js?v=10"></script>'
+    versions=[f'<script defer src="{prefix}stagio360-visual-v10.js?v={v}"></script>' for v in (10,12)]
+    js=next((v for v in versions if v in html),versions[0])
     if html.count(css)!=1:errors.append(f"{route}: CSS v9 ausente ou duplicado")
     if html.count(pastel)!=1:errors.append(f"{route}: preenchimento pastel v10 ausente ou duplicado")
     if html.count(white)!=1:errors.append(f"{route}: refinamento branco v11 ausente ou duplicado")
-    if html.count(js)!=1:errors.append(f"{route}: visual JavaScript v10 ausente ou duplicado")
+    if sum(html.count(v) for v in versions)!=1:errors.append(f"{route}: visual JavaScript v10 ausente ou duplicado")
     if css in html and pastel in html and html.index(css)>html.index(pastel):
         errors.append(f"{route}: a camada pastel deve ser carregada depois do design system")
     if pastel in html and white in html and html.index(pastel)>html.index(white):
@@ -65,7 +67,7 @@ for route in PAGES:
         else:
             if 'Governança</a>' in nav.group(1):errors.append(f"{route}: Governança duplicada no menu")
             if nav.group(1).count('Avaliação 360</a>')!=1:errors.append(f"{route}: Avaliação 360 não é o único acesso")
-            if 'Colaboradores · Privado</a>' not in nav.group(1):errors.append(f"{route}: colaboradores não renomeados")
+            if 'Colaboradores</a>' not in nav.group(1):errors.append(f"{route}: colaboradores não renomeados")
         if 'NPS das famílias · Fundamental I</small>' in html:errors.append(f"{route}: quarto KPI não foi generalizado")
     # Segurança: não mudar autenticação ou nomes das tabelas nesta etapa visual
     if route.startswith("admin/") and route not in ("admin/reset.html",):

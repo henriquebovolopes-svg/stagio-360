@@ -72,7 +72,8 @@ def check_navigation_step3():
     expected = [
         ('#segmentos', 'Avaliação 360'),
         ('./admin/planejamento.html', 'Planejamento docente'),
-        ('./admin/funcionarios.html', 'Colaboradores · Privado'),
+        ('./admin/funcionarios.html', 'Colaboradores'),
+        ('./admin/evolucao.html', 'Evolução M1 × M2'),
         ('./admin/integracao.html', 'Painel Administrativo')
     ]
     for rel in ("index.html", "painel.html"):
@@ -83,9 +84,9 @@ def check_navigation_step3():
             continue
         nav = nav_match.group(1)
         entries = re.findall(r'<a\s+[^>]*href="([^"]+)"[^>]*>(.*?)</a>', nav, re.S)
-        actual = [(href, re.sub(r'<[^>]+>', '', label).strip().lstrip('◫◎▥♧').strip()) for href, label in entries]
+        actual = [(href, re.sub(r'<[^>]+>', '', label).strip().lstrip('◫◎▥♧↗').strip()) for href, label in entries]
         if actual != expected:
-            ERRORS.append(f"{rel}: barra lateral não possui exatamente os quatro acessos principais")
+            ERRORS.append(f"{rel}: barra lateral não possui exatamente os cinco acessos principais")
         if "Gestão restrita" in nav or "Educação Infantil · restrito" in nav or "Acessos complementares" in nav:
             ERRORS.append(f"{rel}: barra lateral contém itens redundantes")
         for token in ('id="historico"', 'id="fontes"', 'id="stage-access-link"', "updateContextualAccess(stage)", "fundamental1:{href:'./admin/segmento.html?etapa=fundamental1'", "infantil:{href:'./admin/segmento.html?etapa=infantil'"):
@@ -400,6 +401,7 @@ def check_shared_dashboard():
 def check_integration_routes():
     """Preflight: authenticated modules must ship together with config and integrations."""
     routes = {
+        "admin/evolucao.html": ("stg_360_longitudinal_2026", "stg_scope_access", "stg_members", "signInWithPassword"),
         "admin/integracao.html": (
             "stg_360_integrate_autoeval",
             "stg_360_teacher_registry_pending",

@@ -75,6 +75,7 @@ function paletteBars(){
  var fills=document.querySelectorAll('.score .fill,.row-score .fill,.track .fill,.bar > .fill,.progress-fill');
  for(var i=0;i<fills.length;i++){
   var f=fills[i];
+  if(f.classList.contains('m1')||f.classList.contains('m2'))continue;
   var context=f.closest('.score,.row-score,.barrow,.bar,.detail,.card')||f.parentElement;
   if(!context)continue;
   var lower=String(context.textContent||'').toLowerCase();
