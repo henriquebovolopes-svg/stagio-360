@@ -31,12 +31,13 @@ function buildSidebar(){
  var links=[
   {label:'Avaliação 360',href:root+'painel.html#segmentos',icon:'◎',page:'painel.html'},
   {label:'Planejamento docente',href:root+'admin/planejamento.html',icon:'▥',page:'planejamento.html'},
-  {label:'Colaboradores · Privado',href:root+'admin/funcionarios.html',icon:'♧',page:'funcionarios.html'},
+  {label:'Colaboradores',href:root+'admin/funcionarios.html',icon:'♧',page:'funcionarios.html'},
   {label:'Minha área',href:root+'admin/minha-area.html',icon:'⌂',page:'minha-area.html'},
-  {label:'Painel administrativo',href:root+'admin/index.html',icon:'▣',page:'admin-index.html'},
-  {label:'Pesquisas 2026',href:root+'admin/pesquisas-2026.html',icon:'◉',page:'pesquisas-2026.html'},
+  {label:'Evolução M1 × M2',href:root+'admin/evolucao.html',icon:'↗',page:'evolucao.html'},
+  {label:'Fundamental I · detalhes',href:root+'admin/index.html',icon:'▣',page:'admin-index.html'},
+  {label:'Pesquisas M1 · fontes',href:root+'admin/pesquisas-2026.html',icon:'◉',page:'pesquisas-2026.html'},
   {label:'Resultados acadêmicos',href:root+'admin/academico.html',icon:'▤',page:'academico.html'},
-  {label:'Integração de dados',href:root+'admin/integracao.html',icon:'◇',page:'integracao.html'}
+  {label:'Painel Administrativo',href:root+'admin/integracao.html',icon:'◇',page:'integracao.html'}
  ];
  var current=location.pathname.split('/').pop()||'';
  var inAdmin=location.pathname.indexOf('/admin/')!==-1;
@@ -50,7 +51,7 @@ function buildSidebar(){
  });
  sidebar.appendChild(nav);
  var foot=node('div',null,'s360-global-footer');
- appendChildren(foot,[node('strong','Inteligência pedagógica'),node('span','Stagio 360 · Governança e avaliação institucional')]);
+ appendChildren(foot,[node('strong','Inteligência pedagógica'),node('span','Stagio 360 · Avaliação institucional')]);
  sidebar.appendChild(foot);
  var toggle=node('button','☰','s360-menu-toggle');toggle.type='button';toggle.setAttribute('aria-label','Abrir menu institucional');toggle.setAttribute('aria-controls',sidebar.id);toggle.setAttribute('aria-expanded','false');
  function close(){
