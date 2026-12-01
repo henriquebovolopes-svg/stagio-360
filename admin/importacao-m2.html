@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>STAGIO 360 · Recebimento protegido M2 2026</title>
+<style>
+:root{--navy:#082d60;--blue:#166bc5;--ink:#183b60;--muted:#667f99;--line:#dae6f4;--bg:#f1f6fd}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.52 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(115deg,#05244e,#0962ad);padding:19px max(18px,calc((100% - 1150px)/2));color:white;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{width:195px;max-width:48vw;max-height:70px}
+main{max-width:1150px;margin:auto;padding:24px 18px 70px}
+h1{font-size:clamp(25px,4vw,35px);line-height:1.14;margin:3px 0 12px}
+h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:8px 0}
+p{margin:8px 0 13px}.muted{color:var(--muted);font-size:12px}
+.card{background:white;padding:20px;border:1px solid var(--line);border-radius:15px;margin:14px 0;box-shadow:0 4px 14px #153f6612}
+.notice{border-left:4px solid #1970c9;background:#eff6fe;border-radius:0 9px 9px 0;padding:12px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:#f3f8ff;padding:12px;border:1px solid #dceafb;border-radius:12px}
+.kpi strong{display:block;font-size:25px;color:#0968c7}.kpi span{font-size:12px;color:#587fa5}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3edf7;vertical-align:top}th{background:#f5f9ff;color:#3a648d}
+.wrap{overflow-x:auto}a{color:#1267ba}nav{padding:10px max(18px,calc((100% - 1150px)/2));background:#e8f1fd;display:flex;gap:18px;flex-wrap:wrap;font-size:12px;font-weight:750}
+.auth{max-width:440px;margin:35px auto}
+label{display:block;font-size:12px;font-weight:700;margin:8px 0}
+input,textarea,select{font:inherit;border:1px solid #b9cee6;border-radius:8px;padding:10px;width:100%;background:white;color:#214365}
+input[type=checkbox]{width:auto;margin-right:7px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid #1266ba;padding:10px 15px;background:#176dc6;color:white;font-weight:800}
+button:disabled{opacity:.46;cursor:not-allowed}.alt{background:white;color:#125cab}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #38aecb;outline-offset:2px}
+select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
+.file-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.status{font-weight:700;color:#915e1c}.ok{color:#16764c}
+[hidden]{display:none!important}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.file-grid{grid-template-columns:1fr} .card{padding:15px}}
+</style>
+<link rel="stylesheet" href="../assets/stagio360-unified.css?v=8">
+<script src="./config.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+<header><a href="../"><img src="../assets/stagio360-logo-oficial.svg" alt="STAGIO 360"></a><strong>Módulo 2 · 2026<br>Importação protegida</strong></header>
+<nav><a href="./integracao.html">Governança e M1</a><a href="../painel.html">Visão institucional</a><span aria-current="page">Recebimento M2</span></nav>
+<main>
+<div class="muted">Governança de dados · 2026</div><h1>Receber os formulários do segundo módulo</h1>
+<p>Importação em <strong>área de conferência protegida</strong>. O sistema não sobrescreve M1, não atribui resultados a professores e não considera o M2 homologado antes de validar as fontes e os 83 blocos de perguntas.</p>
+<section id="loading" class="card auth"><h2>Conferindo acesso institucional</h2><p class="muted">Verificando a sessão e as permissões para o módulo 2.</p></section>
+<section id="signin" class="card auth" hidden>
+<h2>Entrar na governança</h2>
+<form id="login"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="username"><label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password"><p><button type="submit">Entrar</button></p><p id="login-message" class="muted" role="status"></p></form>
+</section>
+<section id="denied" class="card auth" hidden><h2>Acesso restrito</h2><p>Somente uma conta master/admin ativa pode receber os arquivos do segundo módulo.</p><button id="retry" class="alt">Trocar de conta</button></section>
+<section id="panel" hidden>
+<div class="card">
+<h2>Prontidão do banco</h2><div class="kpis">
+<div class="kpi"><span>Fontes esperadas</span><strong id="expected">7</strong></div>
+<div class="kpi"><span>Fontes recebidas</span><strong id="uploaded">0</strong></div>
+<div class="kpi"><span>Formulários preservados</span><strong id="responses">0</strong></div>
+<div class="kpi"><span>Estado do núcleo M2</span><strong id="cycle" style="font-size:16px;padding-top:9px">Não importado</strong></div>
+</div>
+<p class="muted">Referência da consolidação anterior: 171 formulários de estudantes, 10 turmas, 83 blocos docentes, 12.048 itens e 11.545 preenchidos. São valores para conciliação após receber as fontes, não uma importação já registrada.</p>
+<div id="summary" class="notice" role="status">Consultando o manifesto de arquivos…</div>
+</div>
+<div class="card"><h2>1. Inventário dos sete arquivos</h2>
+<div class="wrap"><table><thead><tr><th>Turma / grupo</th><th>Nome da fonte esperada</th><th>Estado</th><th>Registros</th></tr></thead><tbody id="inventory"></tbody></table></div>
+</div>
+<div class="card">
+<h2>2. Selecionar e revisar os arquivos locais</h2>
+<p class="muted">Selecione os sete arquivos Typeform XLSX. Os dados são lidos localmente nesta página e enviados diretamente ao Supabase protegido; não são enviados para o repositório público nem associados automaticamente a docentes. Também é possível carregar um arquivo por vez.</p>
+<div class="file-grid"><div><label for="source-files">Planilhas de origem (XLSX, XLS ou CSV)</label>
+<input id="source-files" type="file" accept=".xlsx,.xls,.csv" multiple></div>
+<div><label for="upload-notes">Observações de conferência (opcional)</label><textarea id="upload-notes" rows="2" maxlength="1000" placeholder="Ex.: exportação Typeform de novembro/2026; arquivo íntegro."></textarea></div></div>
+<p id="parse-status" class="muted" role="status">Nenhuma planilha selecionada.</p>
+<div class="wrap"><table><thead><tr><th>Arquivo</th><th>Vincular à fonte</th><th>Linhas</th><th>Colunas</th><th>Planilha</th><th>Conferência</th></tr></thead><tbody id="previews"></tbody></table></div>
+<label style="margin:12px 0"><input id="upload-confirmation" type="checkbox"> Conferi as associações dos arquivos às turmas, os cabeçalhos e as contagens. Autorizo armazenar as respostas na área privada de conferência do M2, sem alterar o M1 ou atribuir notas pessoais.</label>
+<button id="upload-button" type="button" disabled>Enviar arquivos conferidos ao Supabase protegido</button>
+<p id="upload-status" class="muted" role="status"></p>
+</div>
+<div class="card"><h2>3. Homologação dos instrumentos</h2>
+<p>Depois de receber os sete arquivos, a próxima etapa será reconciliar turmas, cabeçalhos, escalas, questões abertas, duplicações e os <strong>83 blocos docentes</strong>. Até esse processo, o M2 permanece <code>not_imported</code> no núcleo do painel.</p>
+<a href="./integracao.html">Retornar ao painel institucional</a>
+</div>
+<button id="logout" type="button" class="alt">Sair</button>
+</section>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+let api,manifest=[],parsed=[],activeUser=null,uploading=false;
+const sourceChoices=[
+ ["fii_6a","6º A"],["fii_7a","7º A"],["fii_7b","7º B"],["fii_8a","8º A"],["fii_8b","8º B"],["fii_9ano","9º ano"],["em","Ensino Médio"]
+];
+function screen(name){for(const k of ["loading","signin","denied","panel"])$(k).hidden=k!==name}
+function elem(tag,content){const x=document.createElement(tag);if(content!==undefined)x.textContent=String(content);return x}
+function cleaned(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function guess(name){
+ const t=cleaned(name);
+ for(const [code,test] of [
+  ["fii_9ano",/\b9\s*ano\b/],["fii_6a",/\b6\s*a\b/],["fii_7a",/\b7\s*a\b/],
+  ["fii_7b",/\b7\s*b\b/],["fii_8a",/\b8\s*a\b/],["fii_8b",/\b8\s*b\b/],
+  ["em",/\bem\b/]
+ ])if(test.test(t))return code;
+ return "";
+}
+function prettyState(s){return s==="staged"?"Recebido para conferência":"Aguardando arquivo"}
+function encodeHex(buffer){return [...new Uint8Array(buffer)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function cleanArray(a){return [...a].map(x=>x==null?null:String(x))}
+async function readFile(file){
+ if(!window.XLSX)throw new Error("O leitor de planilhas não carregou. Verifique a conexão e atualize a página.");
+ if(file.size>12000000)throw new Error("O arquivo excede 12 MB: "+file.name);
+ const arr=await file.arrayBuffer();
+ const hash=encodeHex(await crypto.subtle.digest("SHA-256",arr));
+ const work=XLSX.read(arr,{type:"array",cellDates:false});
+ let best=null;
+ for(const sheetName of work.SheetNames){
+  const sheet=work.Sheets[sheetName];
+  const reference=sheet?.["!ref"];
+  if(!reference)continue;
+  const grid=XLSX.utils.sheet_to_json(sheet,{header:1,defval:null,blankrows:true,raw:false});
+  const nonempty=grid.filter((row)=>row.some(v=>v!==null&&v!==undefined&&String(v).trim()!==""));
+  const candidate={sheetName,rows:grid,firstRow:XLSX.utils.decode_range(reference).s.r+1,score:nonempty.length};
+  if(!best||candidate.score>best.score)best=candidate;
+ }
+ if(!best||best.rows.length<2)throw new Error("Não há cabeçalho e respostas identificáveis no arquivo "+file.name);
+ const header=cleanArray(best.rows[0]);
+ const responses=[];
+ best.rows.slice(1).forEach((line,i)=>{
+  if(!line.some(x=>x!==null&&x!==undefined&&String(x).trim()!==""))return;
+  responses.push({source_row:best.firstRow+i+1,values:cleanArray(line)});
+ });
+ if(header.length<5||responses.length===0)throw new Error("Cabeçalho ou respostas insuficientes em "+file.name);
+ return {name:file.name,sheetName:best.sheetName,headers:header,rows:responses,hash,source:guess(file.name)};
+}
+function renderManifest(){
+ const root=$("inventory");root.replaceChildren();
+ let sum=0,received=0;
+ for(const m of manifest){
+  const tr=elem("tr");
+  for(const val of [m.cohort_label,m.expected_source_name,prettyState(m.ingest_status),m.row_count]){
+   const td=elem("td",val);tr.append(td);
+  }
+  if(m.ingest_status==="staged"){tr.cells[2].className="ok";received++}
+  sum+=m.row_count||0;root.append(tr);
+ }
+ $("uploaded").textContent=received;
+ $("responses").textContent=sum;
+ $("summary").textContent=received===7?
+  "As sete fontes estão armazenadas na área protegida, com "+sum+" linhas. Compare este total com a referência anterior de 171 formulários; o M2 ainda precisa de harmonização e homologação.":
+  received+" de 7 fontes recebidas, "+sum+" linhas em staging. Restam "+(7-received)+" arquivo(s). Nenhuma nota foi atribuída a professores.";
+}
+function renderPreviews(){
+ const tbody=$("previews");tbody.replaceChildren();
+ for(const item of parsed){
+  const tr=elem("tr");
+  tr.append(elem("td",item.name));
+  const sel=elem("select");sel.setAttribute("aria-label","Turma de "+item.name);
+  sel.add(new Option("Selecione a turma",""));
+  for(const [code,label] of sourceChoices){
+   const existing=manifest.find(m=>m.source_code===code);
+   const opt=new Option(label+(existing?.ingest_status==="staged"?" · já recebida":""),code);
+   opt.disabled=existing?.ingest_status==="staged";
+   sel.add(opt);
+  }
+  sel.value=item.source;
+  sel.addEventListener("change",()=>{item.source=sel.value;refreshButton()});
+  const cell=elem("td");cell.append(sel);tr.append(cell);
+  tr.append(elem("td",item.rows.length),elem("td",item.headers.length),elem("td",item.sheetName));
+  tr.append(elem("td",item.source?"Turma sugerida, conferir":"Turma ainda não identificada"));
+  tbody.append(tr);
+ }
+ refreshButton();
+}
+function refreshButton(){
+ const selected=parsed.map(x=>x.source);
+ const distinct=new Set(selected);
+ const valid=parsed.length>0 && selected.every(x=>x && manifest.some(y=>y.source_code===x&&y.ingest_status==="awaiting_file"))
+   && distinct.size===parsed.length && $("upload-confirmation").checked && !uploading;
+ $("upload-button").disabled=!valid;
+}
+async function refreshManifest(){
+ const [m,c]=await Promise.all([
+  api.from("stg_360_m2_intake_overview").select("source_code,cohort_label,expected_source_name,ingest_status,uploaded_filename,row_count,worksheet_name,uploaded_at").order("source_code"),
+  api.from("stg_360_cycles").select("module,data_status").eq("school_year",2026)
+ ]);
+ if(m.error||c.error)throw new Error("Falha ao consultar fontes protegidas e estado dos módulos.");
+ manifest=m.data||[];
+ const m2=c.data?.find(x=>x.module==="M2");
+ $("cycle").textContent=m2?.data_status||"indisponível";
+ renderManifest();refreshButton();
+}
+async function authorized(user){
+ const r=await api.from("stg_members").select("role,active").eq("user_id",user.id).maybeSingle();
+ if(r.error||!r.data?.active||!["admin","master"].includes(r.data.role)){screen("denied");return;}
+ activeUser=user;
+ try{await refreshManifest();screen("panel");}catch(e){$("loading").textContent=e.message;screen("loading");}
+}
+async function loadSelected(){
+ parsed=[];$("previews").replaceChildren();$("upload-confirmation").checked=false;refreshButton();
+ const files=Array.from($("source-files").files||[]);
+ if(files.length>7){$("parse-status").textContent="Selecione no máximo sete planilhas por vez.";return}
+ if(!files.length){$("parse-status").textContent="Nenhuma planilha selecionada.";return}
+ $("parse-status").textContent="Lendo os arquivos localmente e preparando a conferência…";
+ try{
+  for(const file of files)parsed.push(await readFile(file));
+  const count=parsed.reduce((n,x)=>n+x.rows.length,0);
+  $("parse-status").textContent=parsed.length+" arquivo(s) pronto(s), "+count+" linhas de respostas identificadas. Confira todas as associações antes de enviar.";
+  renderPreviews();
+ }catch(e){$("parse-status").textContent="Leitura interrompida: "+e.message;parsed=[];renderPreviews()}
+}
+$("source-files").addEventListener("change",loadSelected);
+$("upload-confirmation").addEventListener("change",refreshButton);
+$("upload-button").addEventListener("click",async()=>{
+ refreshButton();if($("upload-button").disabled)return;
+ if(!window.confirm("Confirmar envio das fontes revisadas para a área protegida do M2? O M1 homologado não será alterado. Cada arquivo será armazenado integralmente em staging, sem classificação docente."))return;
+ uploading=true;refreshButton();$("upload-status").textContent="Validando permissões e recebendo arquivos…";
+ let count=0;
+ for(const item of parsed){
+  const response=await api.rpc("stg_360_m2_stage_spreadsheet",{
+   p_source_code:item.source,p_filename:item.name,p_worksheet:item.sheetName,
+   p_file_sha256:item.hash,p_headers:item.headers,p_rows:item.rows,
+   p_source_notes:$("upload-notes").value.trim()
+  });
+  if(response.error){
+   $("upload-status").textContent=count+" arquivo(s) recebido(s). O arquivo "+item.name+" não foi aceito: "+response.error.message+
+     ". Os arquivos anteriores permanecem no staging; confira o estado antes de repetir.";
+   uploading=false;await refreshManifest();refreshButton();return;
+  }
+  count++;
+  $("upload-status").textContent=count+" de "+parsed.length+" fontes incorporadas na área protegida, sem atribuir notas.";
+ }
+ uploading=false;parsed=[];$("source-files").value="";$("upload-confirmation").checked=false;
+ $("previews").replaceChildren();
+ await refreshManifest();
+ $("upload-status").textContent="Recebimento concluído: "+count+" arquivo(s). Verifique o inventário e prossiga com a auditoria de 83 blocos docentes.";
+});
+async function boot(){
+ try{
+  const cfg=window.STAGIO_AUTH||{};
+  if(!cfg.url||!cfg.publishableKey)throw new Error("Configuração de autenticação ausente.");
+  const mod=await import("https://esm.sh/@supabase/supabase-js@2.95.0");
+  api=mod.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data}=await api.auth.getUser();
+  if(!data.user){screen("signin");return;}
+  await authorized(data.user);
+ }catch(e){screen("loading");$("loading").textContent="Falha ao iniciar a área protegida: "+e.message;}
+}
+$("login").addEventListener("submit",async e=>{
+ e.preventDefault();$("login-message").textContent="Autenticando…";
+ const {data,error}=await api.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){$("login-message").textContent="Credenciais inválidas ou acesso indisponível.";return;}
+ $("password").value="";
+ await authorized(data.user);
+});
+$("retry").addEventListener("click",async()=>{await api.auth.signOut({scope:"local"});screen("signin")});
+$("logout").addEventListener("click",async()=>{await api.auth.signOut({scope:"local"});activeUser=null;manifest=[];parsed=[];screen("signin")});
+boot();
+</script>
+</body></html>
