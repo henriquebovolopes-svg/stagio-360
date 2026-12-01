@@ -102,7 +102,7 @@ for token in ("#avaliacao > .card.kpi:nth-child(1)","#avaliacao > .card.kpi:nth-
     if token not in pastel_css:errors.append("Pastel v10 sem componente cromático: "+token)
 for token in ('#avaliacao > .card.kpi:nth-child(1)', '#avaliacao > .card.kpi:nth-child(2)', '#avaliacao > .card.kpi:nth-child(3)', '#avaliacao > .card.kpi:nth-child(4)', '.eval-path', '.stage-access', '.s360-v9-charts > .s360-v9-chart-card:nth-child(n)', '#pesquisas-agregadas,#historico,#fontes', 'background:#fff !important', 'background-color:#fff !important'):
     if token not in white_css:errors.append("Refinamento v11 incompleto: "+token)
-if "label:'Governança'" in js or "label:'Colaboradores · Privado'" not in js:
+if "label:'Governança'" in js or "label:'Colaboradores'" not in js:
     errors.append("Sidebar global não reflete Avaliação 360 / Colaboradores")
 if "label:'Avaliação 360'" not in js:errors.append("Avaliação 360 ausente da sidebar global")
 if any(t in js.lower() for t in ("service_role","sb_secret_","auth.signin","createclient(","supabase.auth")):
