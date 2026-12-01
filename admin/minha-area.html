@@ -132,10 +132,10 @@ const STAGES={
   ['Abrir a etapa','./segmento.html?etapa=infantil'],['Indicadores EI','./infantil.html'],['Planejamentos','./planejamento.html#infantil']]},
  fundamental1:{title:'Fundamental I',short:'FI',description:'Perfis docentes, pesquisas por turma, avaliações da coordenação, PDIs e planejamento.',links:[
   ['Abrir a etapa','./segmento.html?etapa=fundamental1'],['Professores e pesquisas','./index.html?tab=teachers'],['Síntese pedagógica','./sintese.html'],['PDIs','./pdi.html'],['Pré-revisão','./revisao.html'],['Planejamentos','./planejamento.html#fundamental1']]},
- fundamental2:{title:'Fundamental II',short:'FII',description:'Rubricas e planejamento disponíveis; respostas originais acessíveis à Direção nas pesquisas 2026. Vínculos nominais seguem em validação.',links:[
-  ['Abrir a etapa','./segmento.html?etapa=fundamental2'],['Rubricas da etapa','./governanca.html?etapa=fundamental2'],['Planejamentos','./planejamento.html#fundamental2']]},
- medio:{title:'Ensino Médio',short:'EM',description:'Rubricas e planejamento disponíveis; respostas originais acessíveis à Direção nas pesquisas 2026. Vínculos nominais seguem em validação.',links:[
-  ['Abrir a etapa','./segmento.html?etapa=medio'],['Rubricas da etapa','./governanca.html?etapa=medio'],['Planejamentos','./planejamento.html#medio']]}
+ fundamental2:{title:'Fundamental II',short:'FII',description:'Evolução M1 × M2 da escuta discente, rubrica de coordenação M1 e planejamento. Somente vínculos comparáveis entram na evolução.',links:[
+  ['Abrir a etapa','./segmento.html?etapa=fundamental2'],['Evolução M1 × M2','./evolucao.html?etapa=fundamental2'],['Rubrica M1','./governanca.html?etapa=fundamental2'],['Planejamentos','./planejamento.html#fundamental2']]},
+ medio:{title:'Ensino Médio',short:'EM',description:'Evolução M1 × M2 da escuta discente, rubrica de coordenação M1 e planejamento. Somente vínculos comparáveis entram na evolução.',links:[
+  ['Abrir a etapa','./segmento.html?etapa=medio'],['Evolução M1 × M2','./evolucao.html?etapa=medio'],['Rubrica M1','./governanca.html?etapa=medio'],['Planejamentos','./planejamento.html#medio']]}
 };
 const ROLE_NAMES={admin:'Administração',master:'Direção Master',coordenacao:'Coordenação'};
 let client=null;
@@ -183,7 +183,7 @@ async function display(user){
  if(privileged){
   $('institutional-cards').append(buildCard('Integração 360','Fontes, abrangência, vínculos docentes e validação institucional.',[['Abrir integração','./integracao.html']], 'GOVERNANÇA'));
   $('institutional-cards').append(buildCard('Coordenação · FII e Ensino Médio','297 registros individuais de origem: 212 notas, 85 comentários e grupo de atuação compartilhada, sem duplicação.',[['Abrir rubrica protegida','./coord-fii-em.html']], 'M1 · DIREÇÃO'));
-  $('institutional-cards').append(buildCard('Pesquisas 2026 · Fontes originais','423 formulários e 19.016 respostas preservadas. Textos originais acessíveis à Direção, sem atribuir indevidamente docentes cujos vínculos seguem em validação.',[['Abrir pesquisas 2026','./pesquisas-2026.html'],['Respostas dissertativas FI','./index.html?tab=search']], 'M1 · FONTES PRIVADAS'));
+  $('institutional-cards').append(buildCard('Pesquisas M1 · Fontes originais','Acervo original do M1: 423 formulários e 19.016 itens. Os textos são confidenciais e não implicam vínculo nominal.',[['Abrir pesquisas 2026','./pesquisas-2026.html'],['Respostas dissertativas FI','./index.html?tab=search']], 'M1 · FONTES PRIVADAS'));
   $('institutional-cards').append(buildCard('Resultados acadêmicos · Geekie e ENEM','249 registros históricos da escola em série própria, sem misturar simulados, ENEM oficial e avaliação docente.',[['Abrir histórico acadêmico','./academico.html']], 'ACERVO · DIREÇÃO'));
   $('institutional-cards').append(buildCard('Gestão dos planejamentos','Acompanhe os registros e as devolutivas de todas as etapas.',[['Abrir planejamento','./planejamento.html']], 'PLANEJAMENTO'));
   const staff=await client.from('stg_staff_survey_cycles').select('cycle_year',{count:'exact',head:true}).eq('cycle_year',2026);
