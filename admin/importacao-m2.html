@@ -59,12 +59,12 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 <div class="card">
 <h2>Prontidão do banco</h2><div class="kpis">
 <div class="kpi"><span>Fontes esperadas</span><strong id="expected">7</strong></div>
-<div class="kpi"><span>Fontes recebidas</span><strong id="uploaded">0</strong></div>
-<div class="kpi"><span>Formulários preservados</span><strong id="responses">0</strong></div>
+<div class="kpi"><span>PDFs recebidos na base protegida</span><strong id="uploaded">0</strong></div>
+<div class="kpi"><span>Envios identificados nos PDFs</span><strong id="responses">0</strong></div>
 <div class="kpi"><span>Estado do núcleo M2</span><strong id="cycle" style="font-size:16px;padding-top:9px">Não importado</strong></div>
 </div>
 <p class="muted">Referência da consolidação anterior: 171 formulários de estudantes, 10 turmas, 83 blocos docentes, 12.048 itens e 11.545 preenchidos. São valores para conciliação após receber as fontes, não uma importação já registrada.</p>
-<div id="summary" class="notice" role="status">Consultando o manifesto de arquivos…</div>
+<div id="summary" class="notice" role="status">Consultando o manifesto de arquivos…</div><p class="muted" id="m2-excel-status">Os arquivos XLSX são uma fonte independente para leitura estruturada das respostas; a recepção dos PDFs não equivale à importação validada dos formulários individuais.</p>
 </div>
 <div class="card"><h2>1. Inventário dos sete arquivos</h2>
 <div class="wrap"><table><thead><tr><th>Turma / grupo</th><th>Nome da fonte esperada</th><th>Estado</th><th>Registros</th></tr></thead><tbody id="inventory"></tbody></table></div>
@@ -137,20 +137,28 @@ async function readFile(file){
 }
 function renderManifest(){
  const root=$("inventory");root.replaceChildren();
- let sum=0,received=0;
+ let pdfRows=0,pdfFiles=0,excelRows=0,excelFiles=0;
  for(const m of manifest){
   const tr=elem("tr");
-  for(const val of [m.cohort_label,m.expected_source_name,prettyState(m.ingest_status),m.row_count]){
-   const td=elem("td",val);tr.append(td);
+  const pdfReceived=m.pdf_status==="pdf_text_partial_unverified";
+  const excelReceived=m.ingest_status==="staged";
+  if(pdfReceived){pdfFiles++;pdfRows+=Number(m.pdf_detected_submission_rows||0)}
+  if(excelReceived){excelFiles++;excelRows+=Number(m.row_count||0)}
+  const state=pdfReceived?"PDF recebido para conferência (texto parcial)":"PDF ainda não recebido";
+  const excelState=excelReceived?"; planilha estruturada recebida":"; planilha estruturada pendente";
+  for(const val of [m.cohort_label,m.expected_source_name,state+excelState,
+    "PDF: "+Number(m.pdf_detected_submission_rows||0)+" / XLSX: "+Number(m.row_count||0)]){
+   tr.append(elem("td",val));
   }
-  if(m.ingest_status==="staged"){tr.cells[2].className="ok";received++}
-  sum+=m.row_count||0;root.append(tr);
+  if(pdfReceived)tr.cells[2].className="ok";
+  root.append(tr);
  }
- $("uploaded").textContent=received;
- $("responses").textContent=sum;
- $("summary").textContent=received===7?
-  "As sete fontes estão armazenadas na área protegida, com "+sum+" linhas. Compare este total com a referência anterior de 171 formulários; o M2 ainda precisa de harmonização e homologação.":
-  received+" de 7 fontes recebidas, "+sum+" linhas em staging. Restam "+(7-received)+" arquivo(s). Nenhuma nota foi atribuída a professores.";
+ $("uploaded").textContent=pdfFiles;
+ $("responses").textContent=pdfRows;
+ $("m2-excel-status").textContent="Planilhas estruturadas recebidas: "+excelFiles+" de 7; linhas XLSX em staging: "+excelRows+". A carga dos PDFs não gera automaticamente notas nem indicadores individuais.";
+ $("summary").textContent=pdfFiles===7?
+  "Todos os sete PDFs foram recebidos e seu conteúdo textual recuperável foi preservado sob acesso institucional. "+pdfRows+" respostas identificadas por timestamps, mas as tabelas do PDF apresentam cortes e fusão de colunas. Para homologar indicadores e os blocos docentes, ainda é preciso validar as planilhas estruturadas.":
+  pdfFiles+" de 7 PDFs recebidos; "+pdfRows+" envios identificados. Não atribua indicadores individuais antes da conciliação dos arquivos originais.";
 }
 function renderPreviews(){
  const tbody=$("previews");tbody.replaceChildren();
@@ -183,11 +191,11 @@ function refreshButton(){
 }
 async function refreshManifest(){
  const [m,c]=await Promise.all([
-  api.from("stg_360_m2_intake_overview").select("source_code,cohort_label,expected_source_name,ingest_status,uploaded_filename,row_count,worksheet_name,uploaded_at").order("source_code"),
+  api.from("stg_360_m2_receipt_overview").select("source_code,cohort_label,expected_source_name,xlsx_upload_status,xlsx_rows,pdf_detected_submission_rows,pdf_status,pdf_pages").order("source_code"),
   api.from("stg_360_cycles").select("module,data_status").eq("school_year",2026)
  ]);
- if(m.error||c.error)throw new Error("Falha ao consultar fontes protegidas e estado dos módulos.");
- manifest=m.data||[];
+ if(m.error||c.error)throw new Error("Falha ao consultar recebimento protegido do M2 e estado dos módulos.");
+ manifest=(m.data||[]).map(x=>({...x,ingest_status:x.xlsx_upload_status,row_count:x.xlsx_rows}));
  const m2=c.data?.find(x=>x.module==="M2");
  $("cycle").textContent=m2?.data_status||"indisponível";
  renderManifest();refreshButton();
