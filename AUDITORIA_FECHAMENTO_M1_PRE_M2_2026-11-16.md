@@ -81,3 +81,23 @@ O ciclo permanece `2026-M1 = partial`, com `2026-M2` e `2026-M3 = not_imported`.
 A declaração de `validated` depende de verificação da execução completa e do encerramento documentado das exceções, sem expor dados privados no painel público.
 
 **Painel institucional:** https://henriquebovolopes-svg.github.io/stagio-360/admin/integracao.html
+
+## Adendo de execução e permissões — 01/12/2026
+
+A pesquisa documental adicional localizou as quatro respostas M1 com correspondência literal de identidade e etapa, mais uma equivalência de nome abreviado previamente confirmada e registrada no banco. A equivalência está protegida em `private.stg_360_autoeval_alias_approvals`, e a rotina `stg_360_integrate_autoeval` foi alterada **somente para aceitar aliases aprovados por fonte exata + identidade canônica**. Permanecem os filtros de direção autenticada, unicidade, 21 critérios válidos e verificação contra pontuações AUTO legadas.
+
+A visão `public.stg_360_m1_autoeval_preflight` (segurança `security_invoker`, escopo master/admin) foi testada em uma **sessão de leitura simulada**, resultando em:
+- **5 autoavaliações** tecnicamente elegíveis para importação com login master/admin;
+- **2 respostas** com divergência curricular entre autodeclaração Infantil e planejamento de 1º ano (bloqueadas na interface até decisão de etapa);
+- **1 resposta** cuja autoria nominal dos planejamentos permanece pendente;
+- **0 notas novas importadas** no momento da auditoria.
+
+Foi disponibilizada no painel administrativo a revisão individual dos 38 blocos e uma ação de **aprovação conjunta em transação atômica**, através de `public.stg_360_approve_survey_proposals`. A função é `SECURITY INVOKER` e exige `auth.uid()` de master/admin ativo, justificativa, contagem esperada idêntica e aprovação comprovada. Os blocos não identificáveis podem ser encerrados como exceções documentadas e **continuam sem atribuição pessoal**. A tabela original continua `source_only` por desenho e não é adulterada.
+
+O `stg_360_m1_gate` diferencia os **38 blocos preservados na origem** de `survey_blocks_identity_confirmed`, `survey_blocks_pending_identity_decision` e `survey_blocks_exception_closed`. O gate requer **zero decisões pendentes**, admitindo exceções justificadas, além de vínculos de planejamento, autoavaliações e status `validated`. Assim, ele deixa de depender da alteração indevida do estado imutável da fonte.
+
+Verificação final desta etapa: **30/32 vínculos homologados**, **2 vínculos indefinidos**, **27 propostas de bloco**, **11 blocos que exigem identificação ou exceção**, **8 autoavaliações completas ainda em staging**, **336 planejamentos intactos**, `2026-M1=partial`, `M2/M3=not_imported`.
+
+Os controles RLS foram aplicados às novas tabelas e o acesso não autenticado às propostas, aliases e rotina de aprovação em lote está negado. O relatório de segurança continua apontando observações já existentes sobre RPCs `SECURITY DEFINER` que fazem checagens internas de autorização, e configuração de proteção contra senha vazada desativada no Auth, dependente de ajuste administrativo. Índices de FK novos foram criados, inclusive sobre o usuário revisor dos blocos.
+
+**Limitação de validação:** análise SQL e verificação sintática do código administrativo foram executadas; não houve login real de direção em navegador publicado nem importação de notas sem tal sessão.
