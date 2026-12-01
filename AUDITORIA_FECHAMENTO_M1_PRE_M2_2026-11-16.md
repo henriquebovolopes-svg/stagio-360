@@ -181,3 +181,35 @@ A direção comunicou ter aceitado a homologação, mas a consulta de consistên
 **Correção aplicada na migration** `stagio360_m1_fix_m2_rls_for_update_blocking_one_shot_20261201`: manter `SELECT ... FOR UPDATE` apenas no M1 e consultar o M2 por `SELECT` simples, exclusivamente para verificar que continua `not_imported`; a função não altera o M2. As verificações de autorização institucional, escopo, identidade, critérios, auditoria e rollback permanecem. Conferido em SQL: inexistência de `module='M2' FOR UPDATE`, preservação de `module='M1' FOR UPDATE`, papel `authenticated` com SELECT e UPDATE nas colunas de M1, e ausência de autorização da função para acesso anônimo.
 
 **Status pós-correção, antes de nova execução autenticada:** M1 `partial`; M2 `not_imported`; 0 autoavaliações importadas, 0 notas novas, 0 blocos homologados, 0 termos de homologação final. A correção de SQL **não altera o resultado retroativamente**. A direção precisa acionar novamente a aprovação consolidada no painel para efetivar a homologação. Só após leitura de `M1=validated` e `gate_status=ready_for_m2` se considerará o encerramento realizado.
+
+## CERTIDÃO TÉCNICA — M1 2026 HOMOLOGADO
+
+**Estado oficial, confirmado diretamente no Supabase em 01/12/2026:** o ciclo `2026-M1` está com `data_status='validated'`, e a visão protegida `public.stg_360_m1_gate` retorna `gate_status='ready_for_m2'`. A homologação final consta em `private.stg_360_m1_closeout_audit`, com aprovador autenticado e horário de registro **2026-12-01 18:45:20.722732+00** (15h45 em Brasília). Esta seção **prevalece sobre os instantâneos históricos anteriores** deste documento, nos quais M1 ainda constava como parcial.
+
+| Verificação de encerramento | Resultado do banco |
+| --- | ---: |
+| Planejamentos originais intactos | 336 |
+| Vínculos de planejamento confirmados | 32/32 |
+| Vínculos de planejamento pendentes | 0 |
+| Exceções de planejamento | 0 |
+| Autoavaliações novas importadas | 8 |
+| Critérios AUTO novos incorporados | 168 |
+| Identidades AUTO distintas | 8 |
+| Importações AUTO na etapa analítica Infantil | 4 |
+| Importações AUTO na etapa analítica Fundamental I | 2 |
+| Importações AUTO na etapa analítica Ensino Médio | 2 |
+| Blocos de pesquisas estudantis homologados, com revisor autenticado | 27 |
+| Blocos de pesquisas estudantis fechados por exceção, sem associação pessoal | 11 |
+| Pendências de decisão nos blocos | 0 |
+| Ciclo 2026-M1 | `validated` |
+| Controle operacional M1 | `ready_for_m2` |
+| Ciclo 2026-M2 | `not_imported` |
+| Ciclo 2026-M3 | `not_imported` |
+
+A conferência das 38 decisões de bloco encontrou **27 `confirmed` com registro de revisor e 11 `unresolvable` com registro de revisor**. Em todos os 11 casos de exceção o candidato canônico permanece nulo, de modo que não há atribuição de pontuação docente sem prova de identidade.
+
+A distribuição analítica das oito autoavaliações é Infantil (4), Fundamental I (2) e Médio (2). As declarações originais de Educação Infantil das duas professoras com turmas de 1º ano continuam preservadas na origem, conforme a decisão curricular auditada em tabela privada.
+
+**Declaração de fechamento:** M1 2026 está homologado e tecnicamente liberado para iniciar a carga independente do M2. O fato de M2 continuar `not_imported` não representa falha da homologação M1. Novas respostas M2 devem ser importadas em um universo próprio e só se tornam comparáveis após harmonização de itens, etapas e chaves de coorte. Não reutilizar automaticamente decisões nominais do M1 para resolver ambiguidades novas do M2.
+
+O relatório mantém o histórico técnico anterior para rastreabilidade, mas sua conclusão atual é inequívoca: **M1 concluído, validado e pronto para M2.**
