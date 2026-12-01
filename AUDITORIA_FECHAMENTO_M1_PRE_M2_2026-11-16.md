@@ -159,3 +159,15 @@ A exceção nominal antes preparada **não foi utilizada** (zero registros) porq
 **Estado atual, distinto da conclusão da homologação de identidades:** `stg_360_m1_gate`: `links_confirmed=32`, `links_total=32`, `planning_links_pending=0`, `completed_autoevals_pending=8`, `survey_blocks_pending_identity_decision=38`, `gate_status=requires_institutional_review`. Não há notas novas integradas e o ciclo M1 continua `partial`; M2 continua `not_imported`.
 
 Para concluir M1, direção master/admin deve integrar as oito autoavaliações completas em transação assinada (168 critérios), homologar ou encerrar com exceção documentada os 38 blocos por coorte e executar `stg_360_finalize_m1_2026` após verificação final. Não antecipar `validated`.
+
+## Homologação consolidada — operação autenticada e verificação de bloqueio
+
+**Autorização expressa pelo responsável no ChatGPT em 01/12/2026:** concluir aprovações e homologar o M1. A autorização foi recebida, porém o canal técnico Supabase deste assistente usa a sessão SQL `postgres`, sem `auth.uid()` da conta master do Stagio 360. É proibido registrar esse acesso como se fosse uma assinatura de direção.
+
+Em resposta, foi implementada a RPC `public.stg_360_approve_and_finalize_m1_2026(8,27,11,text,boolean,boolean)`, `SECURITY INVOKER`, acessível somente a `authenticated`, que verifica papel `master/admin` ativo e confirmação expressa das correspondências nominais e das exceções. A execução será **atômica**: integra oito autoavaliações completas (168 itens), confirma 27 propostas de blocos docentes após revisão, encerra 11 blocos ambíguos como exceções sem atribuição pessoal e chama `stg_360_finalize_m1_2026`, com validação de integridade e criação de trilha privada de aprovação. Qualquer erro provoca `ROLLBACK` integral.
+
+A página `admin/integracao.html` disponibiliza a ação **“Integrar, aprovar e homologar M1 em uma transação”**, com justificativa editável, duas confirmações explícitas e leitura posterior de `stg_360_cycles` e `stg_360_m1_gate`. Somente a ação de uma sessão institucional real pode executar as mudanças.
+
+**Teste técnico realizado:** uma chamada à RPC sem `auth.uid()` foi rejeitada pela validação de autenticação, antes de qualquer alteração. A sessão técnica não foi convertida em uma conta master, e nenhum `reviewed_by` ou `imported_by` fictício foi atribuído.
+
+**Último estado verificado antes de um clique autenticado:** `32/32` vínculos confirmados, zero exceções de planejamento, oito autoavaliações completas em staging (168 itens), **zero autoavaliações importadas**, 27 blocos `proposed`, 11 `needs_review`, zero blocos homologados, `2026-M1=partial`, `2026-M2=not_imported`, `gate_status=requires_institutional_review`. **Não declarar homologação concluída até que o banco registre `validated` e `ready_for_m2`.**
