@@ -37,7 +37,7 @@
 
 | Verificação | Confirmado | Pendente |
 | --- | ---: | ---: |
-| Vínculos de planejamento/identidade | 26 | 6 |
+| Vínculos de planejamento/identidade | 30 | 2 |
 | Novas autoavaliações completas integradas | 0 de 8 | 8 |
 | Blocos de docente nas pesquisas FII/EM homologados com identidade canônica | 0 de 38 | 38 |
 | Reclassificação curricular derivada dos planos de 1º ano | 51 | 0 casos do 1º ano sem classificação derivada |
@@ -99,3 +99,20 @@ O responsável pelo Stagio 360 confirmou nominalmente a autoria dos planejamento
 **Saldo atualizado:** 26 de 32 vínculos confirmados; seis pendências da fonte Infantil: Aline, Amanda, Gabriela, Ilci, Letícia e Roseli. O controle protegido `stg_360_m1_gate` ainda retorna `requires_institutional_review`: oito novas autoavaliações completas aguardam integração e 38 blocos de docentes dos questionários de estudantes permanecem sem associação nominal homologada. Os 336 registros brutos de planejamento foram preservados e não houve integração de notas adicional.
 
 **Cautelas do próximo lote:** dois cadastros canônicos diferentes usam o prenome Aline; Amanda e Gabriela possuem registros canônicos de outra etapa que não devem ser duplicados sem confirmação. Ilci e Roseli possuem planos de 1º ano, cujo enquadramento curricular é Fundamental I apesar da etapa Infantil na origem. Letícia tem planos tanto de Educação Infantil como de 1º ano e carece de nome completo confirmado; não presumir identidade.
+
+## Complemento da auditoria — 01/12/2026 (quarto lote: confirmação com cadastros compartilhados)
+
+O responsável confirmou **quatro vínculos adicionais** dos planejamentos com origem no formulário da Educação Infantil. A transação gravou quatro linhas `stg_360_planning_crosswalk` como `confirmed` e quatro eventos na auditoria privada `private.stg_360_chat_homologation_audit`, preservando os campos `reviewed_by=NULL` para não atribuir um login não utilizado pelo confirmador.
+
+| Identidade homologada | Turmas da origem | Planos da origem | Política de identidade |
+| --- | --- | ---: | --- |
+| Aline da Silva Manelli | 4 e 5 anos, Integral | 21 | Reutilizado registro canônico pré-existente; **Aline Cocco dos Santos** permanece pessoa distinta |
+| Amanda Guimarães Souza | 2 e 3 anos | 29 | Reutilizado registro canônico pré-existente do Fundamental I; não duplicar pessoa nem notas de outra etapa |
+| Ilcicleia Bezerra Silva (Ilci) | 1º ano | 22 | Criada identidade canônica de planejamento; `stage='infantil'` da fonte intacto, `curricular_stage='fundamental1'` na visão derivada |
+| Roseli Finessi Silva de Souza | 1º ano | 25 | Criada identidade canônica de planejamento; `stage='infantil'` da fonte intacto, `curricular_stage='fundamental1'` na visão derivada |
+
+São **97 planejamentos originais** agora vinculados às identidades confirmadas, sem duplicar registros. O banco retornou apenas uma ocorrência por identidade nominada; Aline e Amanda conservaram o `teacher_id` legado. A verificação inicial da visão curricular em sessão técnica sem `auth.uid()` foi corretamente bloqueada pelo controle de escopo: **nenhuma permissão foi afrouxada**. A classificação foi revalidada nos dados-fonte e em uma leitura permitida da própria visão, com 22 planos de Ilci e 25 de Roseli como Fundamental I. A transação de homologação só foi concluída após satisfazer as pré-condições e garantir que os dois vínculos sem confirmação continuassem pendentes.
+
+**Saldo verificado depois do quarto lote:** `30/32` vínculos de planejamento homologados (**93,75%**); **2 pendentes: Gabriela e Letícia**, sem associação canônica definida. Gabriela pode corresponder a pelo menos dois cadastros distintos (Gabriela Alves Venzol ou Gabriella Sartori da Silva), devendo a gestão escolher a pessoa correta; Letícia carece de nome completo validado e tem planos tanto da Infantil quanto do 1º ano. Esses casos NÃO foram homologados e permanecem `pending_review`.
+
+**A conclusão do M1 ainda não está autorizada:** restam oito autoavaliações completas a conciliar/importar e 38 blocos de docentes em pesquisas estudantis cuja identidade ainda é `source_only`. Os 336 planejamentos de origem e os estados M2/M3 `not_imported` permanecem preservados. O gate administrativo só deve passar a `ready_for_m2` após satisfazer as verificações técnicas e homologações exigidas, não por simples promoção artificial do status.
