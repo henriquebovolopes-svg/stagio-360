@@ -92,7 +92,7 @@ footer{padding:20px;text-align:center;color:#7187a2;font-size:11px}
  <div class="kpi"><span>Documentação individual</span><strong id="metric-individual">—</strong><small id="metric-individual-detail">Somente dados comprovadamente disponíveis</small></div>
 </div>
 <div class="card"><h2>Indicadores da etapa</h2><p class="muted" id="indicator-note">Carregando dados institucionais autorizados…</p><div id="indicators"></div></div>
-<div class="card"><h2>Como explorar esta etapa?</h2><p class="muted">Use as abas acima para consultar pesquisas, professores e PDIs. Somente os registros validados aparecem como acessíveis; os demais são indicados como pendentes.</p></div>
+<div class="card"><h2>Como explorar esta etapa?</h2><p class="muted">Use as abas acima para consultar pesquisas, professores e PDIs. Consulte as bases disponíveis; a cobertura varia por etapa e módulo.</p></div>
 </section>
 <section id="panel-pesquisas" class="section-panel" role="tabpanel" aria-labelledby="tab-pesquisas" hidden>
 <div class="card"><h2>Pesquisas e respostas</h2><p class="muted">Consulte os resultados e os textos disponíveis para esta etapa. Respostas individuais exigem autenticação e vínculos comprovados.</p><div class="actions" id="actions-pesquisas"></div></div>
@@ -231,8 +231,8 @@ async function load(){
   const rows=result.data||[];
   notice('metric-source',rows.length+' eixos');
   notice('metric-source-detail','Rubrica de coordenação · M1/2026');
-  notice('metric-individual','Não importado');
-  notice('metric-individual-detail','Atribuições individuais ainda não homologadas');
+  notice('metric-individual','M1 × M2');
+  notice('metric-individual-detail','Evolução discente nos vínculos comparáveis');
   notice('indicator-note',rows.length?'Resultados agregados de coordenação da etapa. São médias da rubrica; não atribuem respostas a professores específicos.':'Sem dados de rubrica para esta etapa e módulo.');
   rows.forEach(x=>addBar(x.axis,x.mean_score,x.answer_count));
   addAction('pesquisas','Rubrica da coordenação','Indicadores protegidos por etapa e dimensão.','./governanca.html?etapa='+encodeURIComponent(scope),'Abrir análise da rubrica');
@@ -244,7 +244,7 @@ async function load(){
    addAction('pesquisas','Textos por professor','A comparação nominal está disponível para notas dos vínculos confirmados. Comentários não são publicados nesta análise.',null,null);
   }
   addAction('professores','Evolução por professor','Escuta discente M1 × M2, somente nos vínculos equivalentes confirmados. Não equivale à rubrica de coordenação.','./evolucao.html?etapa='+encodeURIComponent(scope),'Abrir comparação docente');
-  addAction('pdis','PDI por professor','Sem vinculação docente e PDI individual homologado para esta etapa.',null,null);
+  addAction('pdis','PDI por professor','Não há PDI individual homologado nesta base.',null,null);
   notice('availability-note',stage.label+': M1 e M2 homologados para as bases disponíveis. A evolução da escuta discente compara apenas vínculos e critérios equivalentes; a rubrica agregada de coordenação continua restrita ao M1. Comentários sem vínculo e PDIs não são convertidos em notas nominais.');
  }
  activateTab(new URLSearchParams(location.search).get('aba')||'visao');
