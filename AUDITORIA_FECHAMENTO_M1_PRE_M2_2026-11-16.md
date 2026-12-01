@@ -171,3 +171,13 @@ A página `admin/integracao.html` disponibiliza a ação **“Integrar, aprovar 
 **Teste técnico realizado:** uma chamada à RPC sem `auth.uid()` foi rejeitada pela validação de autenticação, antes de qualquer alteração. A sessão técnica não foi convertida em uma conta master, e nenhum `reviewed_by` ou `imported_by` fictício foi atribuído.
 
 **Último estado verificado antes de um clique autenticado:** `32/32` vínculos confirmados, zero exceções de planejamento, oito autoavaliações completas em staging (168 itens), **zero autoavaliações importadas**, 27 blocos `proposed`, 11 `needs_review`, zero blocos homologados, `2026-M1=partial`, `2026-M2=not_imported`, `gate_status=requires_institutional_review`. **Não declarar homologação concluída até que o banco registre `validated` e `ready_for_m2`.**
+
+## Diagnóstico de rejeição da homologação no painel — 01/12/2026
+
+A direção comunicou ter aceitado a homologação, mas a consulta de consistência ao Supabase mostrou que **não houve transação persistida**. Registros operacionais do Postgres confirmaram duas invocações reais da RPC de encerramento a partir do PostgREST autenticado, com erro `P0002: query returned no rows`, na verificação do status do M2. Não houve importação parcial porque a transação foi revertida antes de inserir notas ou aprovações.
+
+**Causa:** `stg_360_approve_and_finalize_m1_2026` lia o M2 com `SELECT ... FOR UPDATE`, embora a política de UPDATE para `stg_360_cycles` só permita modificar o M1. O filtro de RLS fez a linha M2 não aparecer em uma leitura com bloqueio, disparando `INTO STRICT`.
+
+**Correção aplicada na migration** `stagio360_m1_fix_m2_rls_for_update_blocking_one_shot_20261201`: manter `SELECT ... FOR UPDATE` apenas no M1 e consultar o M2 por `SELECT` simples, exclusivamente para verificar que continua `not_imported`; a função não altera o M2. As verificações de autorização institucional, escopo, identidade, critérios, auditoria e rollback permanecem. Conferido em SQL: inexistência de `module='M2' FOR UPDATE`, preservação de `module='M1' FOR UPDATE`, papel `authenticated` com SELECT e UPDATE nas colunas de M1, e ausência de autorização da função para acesso anônimo.
+
+**Status pós-correção, antes de nova execução autenticada:** M1 `partial`; M2 `not_imported`; 0 autoavaliações importadas, 0 notas novas, 0 blocos homologados, 0 termos de homologação final. A correção de SQL **não altera o resultado retroativamente**. A direção precisa acionar novamente a aprovação consolidada no painel para efetivar a homologação. Só após leitura de `M1=validated` e `gate_status=ready_for_m2` se considerará o encerramento realizado.
