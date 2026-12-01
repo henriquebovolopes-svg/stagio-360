@@ -118,3 +118,32 @@ Para reduzir etapas manuais foi criada a função `public.stg_360_integrate_m1_a
 Permanecem **27 propostas nominais não homologadas** e **11 blocos ainda sem identidade segura** nas pesquisas de estudantes, preservando comentários e notas brutos. A interface master oferece homologação conferida em lote e encerramento dos casos irresolúveis como exceções, sempre com justificativa e aprovação autenticada. Não há atribuição automática de professor a resposta anônima ou ao código de outra coorte.
 
 O estado do ciclo continua **M1 parcial**, M2 e M3 não importados. O fechamento integral só deverá ser declarado após resolver o vínculo nominal remanescente, integrar fontes autenticadas, revisar os 38 blocos, testar a aplicação publicada com login de direção e revisar a consistência final de status. Todos os 336 planos de origem foram preservados; nenhuma pontuação nova foi importada nessa rodada.
+
+## Fechamento definitivo condicionado — 01/12/2026
+
+A gestão solicitou o encerramento do primeiro módulo. Foi executada uma nova consulta de verificação no Supabase, **sem inserir notas nem alterar o ciclo**. A fotografia verificada é:
+
+| Condição | Estado antes das aprovações |
+| --- | --- |
+| Vínculos de planejamento homologados | 31/32 |
+| Vínculos de planejamento com exceção autenticada | 0 |
+| Autoavaliações completas aptas a importar | 8/8 |
+| Autoavaliações novas já importadas | 0/8 (0/168 notas) |
+| Blocos de pesquisa com candidato a homologar | 27 |
+| Blocos de pesquisa ainda sem identificação segura | 11 |
+| Blocos de pesquisa homologados ou com exceção aprovada | 0/38 |
+| M1 | `partial` |
+| M2 | `not_imported` |
+
+### Novo protocolo de encerramento
+
+Foram implementados controles separados para:
+
+1. **Exceção auditada de identidade incompleta:** uma docente de Música está identificada apenas por primeiro nome/área funcional nos nove planos; a direção master/admin pode encerrá-los **como fonte sem identidade canônica**, sem fabricar sobrenome, sem reaproveitar pessoa errada e sem atribuir avaliações. A exceção é auditada em `private.stg_360_planning_exception_approvals` e refletida no gate; permanece distinta dos 31 vínculos de fato confirmados.
+2. **Integração das oito autoavaliações:** a rotina existente `stg_360_integrate_m1_autoevals_batch` incorpora, em uma única transação autenticada, oito respostas de 21 critérios cada, incluindo as duas decisões individuais de enquadramento curricular do primeiro ano, mantendo a autodeclaração original.
+3. **Decisão dos blocos de questionário:** `stg_360_approve_survey_proposals` e `stg_360_close_unidentifiable_survey_blocks` exigem direção autenticada e justificativa. A identidade dos blocos é por coorte e posição original; uma exceção não gera pontuação pessoal.
+4. **Homologação final do ciclo:** `stg_360_finalize_m1_2026` foi adicionada como função `SECURITY INVOKER`, executável somente por sessão autenticada master/admin autorizada. Antes de mudar o estado para `validated`, verifica 32 vínculos com confirmação ou exceção, 336 planos, oito fontes AUTO importadas, 168 notas únicas, 38 blocos docentes decididos com revisor real, 423 formulários e 19.016 respostas da fonte, enquadramento curricular das duas professoras de primeiro ano, e o isolamento do M2. Qualquer falha reverte a operação. Após a validação exige que `stg_360_m1_gate.gate_status='ready_for_m2'` e registra `private.stg_360_m1_closeout_audit` com o aprovador real.
+
+A página administrativa foi atualizada para apresentar um fluxo visível de exceção nominal, revisões de fontes e botão final condicionado. A SQL, as permissões RLS e a leitura do gate foram verificadas. As novas RPCs não possuem permissão de execução para `anon`; o histórico de decisões só pode ser assinado por pessoa autenticada.
+
+**Estado real:** a infraestrutura está preparada, porém **o encerramento ainda não foi executado**, pois não houve sessão master real para assinar aprovações e integrar dados. Não atribuir status `validated` antecipadamente. As planilhas do M2 serão tratadas em etapa independente, sem sobrescrever M1.
