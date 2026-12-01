@@ -59,7 +59,7 @@ p{margin:8px 0 13px}
 footer{color:#7489a5;font-size:11px;padding:12px 0}
 @media(max-width:950px){.shell{grid-template-columns:1fr}aside{height:auto;position:static;padding:13px 20px;flex-direction:row;justify-content:space-between;align-items:center}.brand{border:0;padding:0}.brand img{height:52px;width:150px}aside nav{display:flex;margin:0}.side-note{display:none}}
 @media(max-width:650px){main{padding:20px 14px 55px}.cards{grid-template-columns:1fr}.panel{padding:18px}.hero{padding:26px 18px}aside{align-items:flex-start;flex-wrap:wrap;gap:6px}aside nav a{padding:8px 9px;font-size:12px}}
-</style>
+.profile-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}.profile-kpi{background:#e0edff;border:1px solid #bdd6f3;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:5px}.profile-kpi:nth-child(2n){background:#e0f4e8}.profile-kpi:nth-child(3n){background:#fff0e2}.profile-kpi:nth-child(4n){background:#ebe6ff}.profile-kpi strong{font-size:clamp(22px,3vw,32px);color:#164d91}.profile-kpi span{font-weight:750}.profile-kpi small{color:#526881}.profile-detail{margin-top:15px}.profile-bar-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 48px;gap:10px;align-items:center;margin:9px 0}.profile-track{height:11px;border-radius:7px;background:#e6edf7;overflow:hidden}.profile-fill{height:100%;background:#2f73d9;border-radius:7px}.profile-bar-row strong{text-align:right}.linkline button[aria-pressed=true]{background:#dbeafe;color:#164d91;border-color:#729fd5}#profile-nav{overflow-y:auto}@media(max-width:650px){.profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-bar-row{grid-template-columns:minmax(130px,1fr) 80px 44px;gap:5px}#profile-nav{flex-wrap:wrap}}</style>
 <link rel="stylesheet" href="../assets/stagio360-unified.css?v=8"><link rel="stylesheet" href="../assets/stagio360-visual-v9.css?v=9">
 <link rel="stylesheet" href="../assets/stagio360-pastel-v10.css?v=10">
 <link rel="stylesheet" href="../assets/stagio360-white-panels-v11.css?v=11">
@@ -69,7 +69,7 @@ footer{color:#7489a5;font-size:11px;padding:12px 0}
 <div class="shell">
 <aside>
 <a class="brand" href="../painel.html" aria-label="Stagio Academy · Visão institucional"><img src="../assets/stagio-academy-logo.svg" alt="Stagio Academy"></a>
-<nav aria-label="Navegação">
+<nav aria-label="Navegação" id="profile-nav">
 <a href="../painel.html#segmentos">Avaliação 360</a>
 <a href="./planejamento.html">Planejamento docente</a>
 <a href="./funcionarios.html">Colaboradores · Privado</a>
@@ -109,6 +109,8 @@ footer{color:#7489a5;font-size:11px;padding:12px 0}
 <div><span class="chip" id="profile-role">—</span> <button id="logout" class="secondary" type="button">Sair</button></div>
 </div>
 </div>
+<section class="panel" id="profile-overview" aria-labelledby="overview-title"><div class="eyebrow">VISÃO PEDAGÓGICA · 2026</div><h2 id="overview-title">Seus indicadores</h2><p class="muted" id="overview-status" role="status">Consultando indicadores autorizados…</p><div id="profile-selectors" class="linkline"></div><div class="profile-kpis" id="profile-kpis"></div><div class="profile-detail" id="profile-detail"></div></section>
+<section class="panel" id="evidence-inventory" aria-labelledby="evidence-heading"><div class="eyebrow">ESCUTA E EVIDÊNCIAS</div><h2 id="evidence-heading">O que temos para investigar</h2><p class="muted">Inventário de fontes conferidas em 01/12/2026. Os volumes são registros por fonte, não pessoas distintas. A categorização temática e a publicação de novos textos às coordenações ainda exigem validação.</p><div id="evidence-cards" class="cards"></div></section>
 <section class="panel" aria-labelledby="stages-heading">
 <div class="eyebrow">ETAPAS AUTORIZADAS</div><h2 id="stages-heading">Sua navegação pedagógica</h2>
 <p class="muted" id="stage-summary">Os links abaixo correspondem exclusivamente às etapas autorizadas para esta conta.</p>
@@ -128,7 +130,7 @@ footer{color:#7489a5;font-size:11px;padding:12px 0}
 const $=id=>document.getElementById(id);
 const cfg=window.STAGIO_AUTH||{};
 const STAGES={
- infantil:{title:'Educação Infantil',short:'EI',description:'Indicadores e planejamento disponíveis; ainda não existe vínculo nominal validado para avaliações docentes individuais.',links:[
+ infantil:{title:'Educação Infantil',short:'EI',description:'Escuta das famílias, dez indicadores de satisfação e planejamento. Avaliações individuais somente quando o vínculo estiver confirmado.',links:[
   ['Abrir a etapa','./segmento.html?etapa=infantil'],['Indicadores EI','./infantil.html'],['Planejamentos','./planejamento.html#infantil']]},
  fundamental1:{title:'Fundamental I',short:'FI',description:'Perfis docentes, pesquisas por turma, avaliações da coordenação, PDIs e planejamento.',links:[
   ['Abrir a etapa','./segmento.html?etapa=fundamental1'],['Professores e pesquisas','./index.html?tab=teachers'],['Síntese pedagógica','./sintese.html'],['PDIs','./pdi.html'],['Pré-revisão','./revisao.html'],['Planejamentos','./planejamento.html#fundamental1']]},
@@ -137,8 +139,19 @@ const STAGES={
  medio:{title:'Ensino Médio',short:'EM',description:'Evolução M1 × M2 da escuta discente, rubrica de coordenação M1 e planejamento. Somente vínculos comparáveis entram na evolução.',links:[
   ['Abrir a etapa','./segmento.html?etapa=medio'],['Evolução M1 × M2','./evolucao.html?etapa=medio'],['Rubrica M1','./governanca.html?etapa=medio'],['Planejamentos','./planejamento.html#medio']]}
 };
+const EVIDENCE={infantil:[['Famílias','10 critérios · 42 respostas por critério','Consultar indicadores','./infantil.html'],['Planejamento','Intenção, habilidades, evidências e reflexão','Consultar planejamento','./planejamento.html#infantil']],fundamental1:[['Escuta discente M1','477 registros textuais · 159 formulários','Consultar pesquisas','./index.html?tab=search'],['Coordenação M1','68 evidências vinculadas a docentes','Consultar professores','./index.html?tab=teachers'],['Desenvolvimento docente','Autoavaliações e PDI quando disponíveis','Consultar síntese','./sintese.html']],fundamental2:[['Escuta discente M1','1.545 registros textuais','Consultar indicadores comparáveis','./evolucao.html?etapa=fundamental2'],['Escuta discente M2','1.569 comentários · 1.070 com vínculo confirmado','Consultar evolução quantitativa','./evolucao.html?etapa=fundamental2'],['Coordenação M1','46 registros qualitativos exclusivos do FII','Consultar rubrica agregada','./governanca.html?etapa=fundamental2']],medio:[['Escuta discente M1','504 registros textuais','Consultar indicadores comparáveis','./evolucao.html?etapa=medio'],['Escuta discente M2','360 comentários · 180 com vínculo confirmado','Consultar evolução quantitativa','./evolucao.html?etapa=medio'],['Coordenação M1','14 registros qualitativos exclusivos do EM','Consultar rubrica agregada','./governanca.html?etapa=medio']]};
 const ROLE_NAMES={admin:'Administração',master:'Direção Master',coordenacao:'Coordenação'};
-let client=null;
+let client=null,profileEpoch=0;
+const numberFormat=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:2});
+function safeNode(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=String(value);if(cls)el.className=cls;return el}
+function metric(label,value,context){const el=safeNode("div",undefined,"profile-kpi");el.append(safeNode("span",label),safeNode("strong",value==null?"Indisponível":numberFormat.format(value)),safeNode("small",context));$("profile-kpis").append(el)}
+function showEvidence(stage,privileged,allowed){const t=$("evidence-cards");t.replaceChildren();const sourceStages=stage==="institutional"?allowed:[stage];for(const st of sourceStages)for(const [title,desc,label,href] of EVIDENCE[st]||[])t.append(buildCard(title,desc,[[label,href]],STAGES[st].short));if(stage==="institutional"&&privileged){t.append(buildCard("Famílias · fonte geral M1","1.176 registros textuais da fonte geral; 635 evidências na base derivada. Não somar.",[["Consultar acervo","./pesquisas-2026.html"]],"DIREÇÃO"),buildCard("Autoavaliação M1","220 evidências textuais na base de origem.",[["Consultar perfis e fontes","./integracao.html"]],"DIREÇÃO"),buildCard("Coordenação FII/EM","25 registros qualitativos compartilhados, além dos exclusivos.",[["Consultar registros","./coord-fii-em.html"]],"DIREÇÃO"),buildCard("Colaboradores","149 respostas dissertativas · acesso confidencial.",[["Consultar escuta interna","./funcionarios.html"]],"DIREÇÃO"))}}
+async function renderOverview(stage,privileged,allowed){const epoch=++profileEpoch;const q=$("profile-kpis");q.replaceChildren();$("profile-detail").replaceChildren();setText("overview-title",stage==="institutional"?"Visão institucional":STAGES[stage].title);setText("overview-status","Consultando indicadores autorizados…");showEvidence(stage,privileged,allowed);try{const nps=await client.from("stg_360_nps").select("audience,nps,respondents,population_scope").eq("school_year",2026).eq("stage",stage);if(epoch!==profileEpoch)return;if(nps.error)throw Error("NPS indisponível");for(const r of nps.data||[]){const label=r.audience==="familias"?"NPS famílias · M1":r.audience==="misto"?"NPS combinado · M1":r.population_scope==="fii_6a8"?"NPS alunos 6º–8º · M1":r.population_scope==="nono_ano"?"NPS alunos 9º · M1":"NPS alunos · M1";metric(label,r.nps,numberFormat.format(r.respondents)+" respostas · escala −100 a +100")}
+if(stage==="infantil"){const z=await client.from("stg_infantil_indicators").select("label,mean_score,response_count,scale_min,scale_max").eq("cycle_year",2026).order("mean_score",{ascending:true});if(epoch!==profileEpoch)return;if(!z.error&&z.data?.length){metric("Indicadores de famílias",z.data.length,"Escala de 1 a 4");const d=$("profile-detail");d.append(safeNode("h3","Percepção das famílias · menor para maior média"));for(const r of z.data){const row=safeNode("div",undefined,"profile-bar-row");const track=safeNode("div",undefined,"profile-track");const fill=safeNode("div",undefined,"profile-fill");fill.style.width=(Math.max(0,Math.min(1,(Number(r.mean_score)-Number(r.scale_min))/(Number(r.scale_max)-Number(r.scale_min))))*100)+"%";track.append(fill);row.append(safeNode("span",r.label),track,safeNode("strong",numberFormat.format(r.mean_score)));d.append(row)}d.append(safeNode("p","As médias usam 42 respostas por critério; a amostra NPS é diferente.","muted"))}}
+if(["institutional","fundamental2","medio"].includes(stage)){let c=client.from("stg_360_source_coverage").select("stage,records_count").eq("school_year",2026).eq("module","M2");if(stage!=="institutional")c=c.eq("stage",stage);const z=await c;if(epoch!==profileEpoch)return;if(!z.error&&z.data?.length)metric("Formulários discentes M2",z.data.reduce((sum,r)=>sum+Number(r.records_count),0),"Somente FII e EM · fontes homologadas")}
+if(stage==="fundamental1"){const z=await client.from("stg_360_source_coverage").select("source_kind,records_count").eq("school_year",2026).eq("module","M1").eq("stage",stage);if(epoch!==profileEpoch)return;if(!z.error)for(const r of z.data||[])if(["alunos","coordenacao"].includes(r.source_kind))metric(r.source_kind==="alunos"?"Formulários de alunos M1":"Itens da coordenação M1",r.records_count,r.source_kind==="alunos"?"Escuta por turma":"Avaliação docente")}
+if(epoch!==profileEpoch)return;setText("overview-status","Indicadores M1 e M2 disponíveis conforme o recorte. As escalas e amostras permanecem separadas.");if(!q.children.length)q.append(safeNode("p","Nenhum indicador disponível neste recorte.","muted"));}catch(e){if(epoch===profileEpoch)setText("overview-status","Não foi possível consultar todos os indicadores. Os acessos autorizados permanecem disponíveis.")}}
+function profileNav(privileged,stages){const nav=$("profile-nav");nav.replaceChildren();const add=(label,href)=>nav.append(linkNode(label,href));add("Minha área","./minha-area.html");add("Indicadores públicos","../painel.html#segmentos");for(const st of stages)add(STAGES[st].title,"./segmento.html?etapa="+st);if(stages.some(x=>["fundamental2","medio"].includes(x)))add("Evolução M1 × M2","./evolucao.html?etapa="+stages.find(x=>["fundamental2","medio"].includes(x)));if(stages.includes("fundamental1")){add("Professores e PDI","./index.html?tab=teachers");add("PDI do Fundamental I","./pdi.html")}add("Planejamento docente","./planejamento.html#"+stages[0]);if(privileged){add("Escuta M1 · fontes","./pesquisas-2026.html");add("Resultados acadêmicos","./academico.html");add("Painel Administrativo","./integracao.html")}}
 function screen(name){for(const id of ['loading','signin','denied','dashboard'])$(id).hidden=id!==name}
 function setText(id,value){$(id).textContent=String(value)}
 function linkNode(label,href){const node=document.createElement('a');node.href=href;node.textContent=label;return node}
@@ -191,7 +204,9 @@ async function display(user){
    $('institutional-cards').append(buildCard('Escuta dos funcionários','Pesquisa institucional confidencial. Acesso validado por autorização específica, além do perfil de direção.',[['Abrir pesquisa interna','./funcionarios.html']], 'ESCUTA RESTRITA'));
   }
  }
- screen('dashboard');
+ profileNav(privileged,stages);
+ const choices=privileged?['institutional',...stages]:stages;const choicesEl=$('profile-selectors');choicesEl.replaceChildren();for(const st of choices){const b=safeNode('button',st==='institutional'?'Visão geral':STAGES[st].title,'secondary');b.type='button';b.setAttribute('aria-pressed',String(st===choices[0]));b.addEventListener('click',()=>{for(const other of choicesEl.children)other.setAttribute('aria-pressed',String(other===b));renderOverview(st,privileged,stages)});choicesEl.append(b)}
+ screen('dashboard');await renderOverview(choices[0],privileged,stages);
 }
 async function init(){
  if(!cfg.url||!cfg.publishableKey){deny('A configuração de autenticação ainda não está disponível.');return}
@@ -215,7 +230,7 @@ $('login-form').addEventListener('submit',async event=>{
  }catch(err){setText('login-status','Não foi possível autenticar ou autorizar esta conta. Confira suas credenciais.')}
  finally{button.disabled=false}
 });
-async function logout(){if(client)await client.auth.signOut({scope:'local'});$('stage-cards').replaceChildren();$('institutional-cards').replaceChildren();screen('signin')}
+async function logout(){++profileEpoch; $('profile-kpis').replaceChildren();$('profile-detail').replaceChildren();$('profile-selectors').replaceChildren();$('evidence-cards').replaceChildren();$('profile-nav').replaceChildren(linkNode('Indicadores públicos','../painel.html'));if(client)await client.auth.signOut({scope:'local'});$('stage-cards').replaceChildren();$('institutional-cards').replaceChildren();screen('signin')}
 $('logout').addEventListener('click',logout);
 $('switch-account').addEventListener('click',logout);
 init();
