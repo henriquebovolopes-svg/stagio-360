@@ -37,7 +37,7 @@
 
 | Verificação | Confirmado | Pendente |
 | --- | ---: | ---: |
-| Vínculos de planejamento/identidade | 16 | 16 |
+| Vínculos de planejamento/identidade | 19 | 13 |
 | Novas autoavaliações completas integradas | 0 de 8 | 8 |
 | Blocos de docente nas pesquisas FII/EM homologados com identidade canônica | 0 de 38 | 38 |
 | Reclassificação curricular derivada dos planos de 1º ano | 51 | 0 casos do 1º ano sem classificação derivada |
@@ -58,3 +58,13 @@ As oito novas autoavaliações completas não devem ser transferidas para indica
 ## Limites de homologação
 
 O portal não pode afirmar que toda resposta de aluno/família pertence a determinado professor quando a fonte não guarda essa associação de forma verificável. A disponibilidade de uma resposta confidencial para a direção **não exige** que ela possua correspondência nominal validada. O fechamento do M1 exige decisões institucionais sobre casos ambíguos; a auditoria técnica não substitui essa decisão.
+
+## Complemento da auditoria — 01/12/2026
+
+Após confirmação expressa do responsável pela plataforma nesta conversa, foi homologado **o primeiro lote com três identidades** do Ensino Médio: Alessandro Gonçalves (1 planejamento), Renata Daniela Silva Miranda (5 planejamentos) e Samantha Rita Guides Sagioro Martin (3 planejamentos). As três identidades canônicas foram criadas, os respectivos cruzamentos vinculados e os registros de verificação arquivados. Os nove planejamentos já existiam e não foram duplicados.
+
+Rastreabilidade e segurança: cada decisão consta em `private.stg_360_chat_homologation_audit`, com data, nome validado, referências documentais, identidade canônica e origem de confirmação (`confirmacao_explicita_no_chat_pelo_responsavel`). O campo `reviewed_by` foi mantido nulo, pois não houve login institucional do revisor no painel; não se imputou assinatura eletrônica. Migração da tabela privada: `stagio360_private_institutional_chat_confirmation_audit_20261201`.
+
+**Saldo atualizado:** 19/32 vínculos de planejamento confirmados e 13 pendentes (10 da etapa Infantil no formulário de origem e 3 no Ensino Médio). O vínculo curricular derivado do 1º ano continua separado da etapa declarada na fonte. Permanecem pendentes a incorporação de 8 autoavaliações completas e a homologação de 38 blocos das pesquisas de alunos. Nenhuma dessas notas ou respostas foi importada ou reatribuída por esta confirmação.
+
+**Próximo lote (decisão institucional ainda pendente):** Karina (plano Física × ficha funcional Matemática), Rozy (identificação abreviada × nome funcional Rozanny Maria Lima de Sena) e Juan (plano Filosofia × ficha funcional História). É necessária confirmação individual antes da alteração de vínculo.
