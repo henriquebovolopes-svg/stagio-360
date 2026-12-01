@@ -96,3 +96,26 @@ A auditoria SQL encontrou **11.545 itens efetivamente respondidos**, 503 posiç�
 **Situação final deste checkpoint:** **importação técnica do M2 concluída em staging, 7/7 fontes, 171/171 respostas e 83/83 blocos, sem ambiguidades estruturais.** O ciclo `2026-M1` continua `validated`; `2026-M2` permanece `not_imported` no núcleo analítico porque faltam a conciliação docente, a validação de equivalência de escalas e a promoção/autorização institucional. Isso é uma separação deliberada de governança, não falha no upload.
 
 **Não criar médias atribuídas a professores, nem homologar M2, apenas porque a carga técnica está completa.** O próximo checkpoint trata de comparar os instrumentos M1/M2, subcoortes e identidade dos 83 blocos antes de promover as respostas ao núcleo analítico.
+
+## Checkpoint final do recebimento documental e tabular — 01/12/2026
+
+Nova leitura de consistência da fonte estruturada registrada no Supabase mostrou que, além dos sete PDFs recebidos e seus textos parciais, **as sete fontes tabulares XLSX já estavam presentes no manifesto técnico M2**, tendo sido recebidas por processo de ingestão administrativa via chat e com as respostas guardadas em `public.stg_360_m2_raw_responses`. As planilhas foram catalogadas pelo nome, aba e SHA-256 em `public.stg_360_m2_upload_manifest`, e as observações de origem indicam preservação dos XLSX em Drive privado. Essa proveniência externa é referida pelo manifesto e ainda deve ser confrontada com os arquivos originais na homologação; não é assinatura master.
+
+| Fonte | Registros estruturados XLSX | Campos por registro | Registros PDF individuais recuperados |
+| --- | ---: | ---: | ---: |
+| 6º A | 18 | 97 | 18 |
+| 7º A | 21 | 115 | 21 |
+| 7º B | 21 | 78 | 21 |
+| 8º A | 16 | 92 | 16 |
+| 8º B | 24 | 85 | 24 |
+| 9º ano | 41 | 88 | 41 |
+| Ensino Médio | 30 | 97 | 30 |
+| **Total** | **171** | **78–115** | **171** |
+
+**QC SQL:** 171 linhas distintas em `stg_360_m2_raw_responses` e sete fontes sem divergência entre número de linhas recebido, manifesto e tamanho dos vetores de valores/cabeçalhos; sete impressões SHA-256 distintas. Os sete PDFs foram recebidos em fonte própria de evidência, e a recuperação espacial criou 171 linhas em `private.stg_360_m2_pdf_recovered_rows` com **7.150 fragmentos textuais**, timestamps de submissão e posição aproximada no PDF. Essa estrutura é **expressamente não homologada para pontuação** e não substitui os dados estruturados XLSX.
+
+Os documentos JSONL da reconstrução espacial foram depositados na **Biblioteca privada do usuário**, na pasta `/Stagio Lab/Stagio 360/M2 2026/PDF recuperado`, para resiliência e conferência. Nenhum desses conteúdos foi publicado no GitHub.
+
+**Governança:** ambas as bases foram gravadas como carga técnica autorizada na conversa, sem simular login de direção; `uploaded_by`/aprovador institucional permanece nulo e é necessária aprovação autenticada da classificação, identidade e integridade antes de notas por professor ou indicadores. As tabelas de dados estudantis estão com RLS e sem SELECT anônimo. O M1 segue `validated` e o M2 ainda `not_imported` no núcleo, pois a integração analítica não foi homologada.
+
+**Conclusão deste checkpoint:** **carga inicial de M2 concluída em staging, tanto estruturada quanto documental; homologação e publicação de indicadores M2 continuam pendentes.** Os 83 blocos docentes históricos requerem vinculação específica por coorte/ordem e revisão de equivalência de instrumento M1×M2.
