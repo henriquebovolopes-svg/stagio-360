@@ -45,9 +45,9 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 </head>
 <body class="s360-harmonized s360-v9 s360-chrome">
 <header><a href="../"><img src="../assets/stagio360-logo-oficial.svg" alt="STAGIO 360"></a><strong>Módulo 2 · 2026<br>Importação protegida</strong></header>
-<nav class="s360-quick-nav"><a href="./integracao.html">Governança e M1</a><a href="../painel.html">Visão institucional</a><span aria-current="page">Recebimento M2</span></nav>
+<nav class="s360-quick-nav"><a href="./integracao.html">Painel Administrativo</a><a href="../painel.html">Visão institucional</a><span aria-current="page">Recebimento M2</span></nav>
 <main>
-<div class="muted">Governança de dados · 2026</div><h1>Receber os formulários do segundo módulo</h1>
+<div class="muted">Governança de dados · 2026</div><h1>Fontes e recebimento · M2</h1>
 <p>Importação em <strong>área de conferência protegida</strong>. O sistema não sobrescreve M1, não atribui resultados a professores e não considera o M2 homologado antes de validar as fontes e os 83 blocos de perguntas.</p>
 <section id="loading" class="card auth"><h2>Conferindo acesso institucional</h2><p class="muted">Verificando a sessão e as permissões para o módulo 2.</p></section>
 <section id="signin" class="card auth" hidden>
@@ -63,13 +63,13 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 <div class="kpi"><span>Envios identificados nos PDFs</span><strong id="responses">0</strong></div>
 <div class="kpi"><span>Estado do núcleo M2</span><strong id="cycle" style="font-size:16px;padding-top:9px">Não importado</strong></div>
 </div>
-<p class="muted">Referência da consolidação anterior: 171 formulários de estudantes, 10 turmas, 83 blocos docentes, 12.048 itens e 11.545 preenchidos. São valores para conciliação após receber as fontes, não uma importação já registrada.</p>
+<p class="muted">Referência homologada: 171 formulários de estudantes, 10 turmas/séries, 83 blocos docentes, 12.048 posições de questões fechadas e 11.545 respostas válidas.</p>
 <div id="summary" class="notice" role="status">Consultando o manifesto de arquivos…</div><p class="muted" id="m2-excel-status">Os arquivos XLSX são uma fonte independente para leitura estruturada das respostas; a recepção dos PDFs não equivale à importação validada dos formulários individuais.</p>
 </div>
 <div class="card"><h2>1. Inventário dos sete arquivos</h2>
 <div class="wrap"><table><thead><tr><th>Turma / grupo</th><th>Nome da fonte esperada</th><th>Estado</th><th>Registros</th></tr></thead><tbody id="inventory"></tbody></table></div>
 </div>
-<div class="card">
+<div class="card" id="upload-card">
 <h2>2. Selecionar e revisar os arquivos locais</h2>
 <p class="muted">Selecione os sete arquivos Typeform XLSX. Os dados são lidos localmente nesta página e enviados diretamente ao Supabase protegido; não são enviados para o repositório público nem associados automaticamente a docentes. Também é possível carregar um arquivo por vez.</p>
 <div class="file-grid"><div><label for="source-files">Planilhas de origem (XLSX, XLS ou CSV)</label>
@@ -82,7 +82,7 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 <p id="upload-status" class="muted" role="status"></p>
 </div>
 <div class="card"><h2>3. Homologação dos instrumentos</h2>
-<p>Depois de receber os sete arquivos, a próxima etapa será reconciliar turmas, cabeçalhos, escalas, questões abertas, duplicações e os <strong>83 blocos docentes</strong>. Até esse processo, o M2 permanece <code>not_imported</code> no núcleo do painel.</p>
+<p id="receipt-next">Consulte a situação atual do módulo no Painel Administrativo.</p>
 <a href="./integracao.html">Retornar ao painel institucional</a>
 </div>
 <button id="logout" type="button" class="alt">Sair</button>
@@ -197,7 +197,7 @@ async function refreshManifest(){
  if(m.error||c.error)throw new Error("Falha ao consultar recebimento protegido do M2 e estado dos módulos.");
  manifest=(m.data||[]).map(x=>({...x,ingest_status:x.xlsx_upload_status,row_count:x.xlsx_rows}));
  const m2=c.data?.find(x=>x.module==="M2");
- $("cycle").textContent=m2?.data_status||"indisponível";
+ const status=m2?.data_status; $("cycle").textContent=({validated:"Homologado",partial:"Parcial",not_imported:"Não importado",imported:"Importado"})[status]||"Indisponível"; $("upload-card").hidden=status==="validated"; $("receipt-next").textContent=status==="validated"?"M2 homologado. As fontes originais permanecem preservadas; não é necessário reenviar arquivos.":"Conclua a conferência das fontes antes da homologação.";
  renderManifest();refreshButton();
 }
 async function authorized(user){
