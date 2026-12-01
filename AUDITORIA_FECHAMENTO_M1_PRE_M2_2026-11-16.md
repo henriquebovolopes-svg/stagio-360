@@ -36,11 +36,12 @@ O controle usa **32 combinações de docente e etapa**. A sequência de decisõe
 | Lote de validação 1 | 19 | 13 |
 | Lote de validação 2 | 22 | 10 |
 | Lote de validação 3 | 26 | 6 |
-| Lote de validação 4 | **30** | **2** |
+| Lote de validação 4 | 30 | 2 |
+| Confirmação adicional de autoria | **31** | **1** |
 
 O primeiro e segundo lotes concluíram todos os sete vínculos de planejamento do Ensino Médio, sem duplicar identidades canônicas. Nos lotes posteriores foram confirmados oito vínculos da origem Educação Infantil; quando havia cadastro canônico anterior, ele foi reutilizado.
 
-**Restam exatamente dois vínculos de planejamento sem confirmação nominal.** Um contém múltiplas identidades plausíveis com prenomes semelhantes e outro carece de nome completo verificado. Os registros seguem com `link_status='pending_review'`. Não é permitido inferir identidade pelo prenome, pelo número da turma ou pelo código de questionário.
+**Resta exatamente um vínculo de planejamento sem nome completo formal confirmado.** A indicação institucional recebida identifica a docente pela área de atuação (Música) e pelo primeiro nome, mas não comprova um sobrenome; o caso permanece em `pending_review`, com nota documental preservada e sem identidade fictícia. O caso anterior de homonímia foi resolvido por decisão explícita e reuso do cadastro canônico correto. Não se infere identidade por prenome ou pelo código do questionário.
 
 ### Tratamento do 1º ano
 
@@ -52,7 +53,7 @@ Há 36 submissões originais em 2026-M1: 22 coincidem exatamente com o legado; o
 
 A rotina protegida `public.stg_360_integrate_autoeval` exige sessão autenticada de administração ou direção, identidade canônica, compatibilidade de etapa, justificativa individual, 21 critérios sem duplicação e ausência de AUTO M1 anterior. Ela grava o aprovador real em `imported_by`. Não se devem efetuar inserções diretas para simular autorização ou reutilizar artificialmente a identidade de outro usuário.
 
-A auditoria documental encontrou quatro respostas cujo nome completo, fonte e etapa são compatíveis com a rotina atual; duas autoavaliações apresentam conflito entre etapa declarada na resposta e planejamento curricular de 1º ano, uma requer equivalência de nome abreviado por fluxo autorizado, e outra depende de identificação inequívoca dos planejamentos. A integração autenticada continua necessária.
+**Oito das oito respostas completas passaram na pré-verificação técnica após as decisões institucionais.** Uma identidade antes ambígua foi homologada, a equivalência de nome abreviado foi registrada em tabela privada e as duas respostas de professoras do 1º ano receberam decisão analítica específica de Fundamental I, preservando a autodeclaração Educação Infantil. A função de importação foi ajustada para aplicar essa distinção com checagem por fonte e identidade. Nenhuma nota foi incorporada nesta etapa.
 
 ## Blocos docentes das pesquisas de estudantes
 
@@ -82,7 +83,7 @@ A declaração de `validated` depende de verificação da execução completa e 
 
 **Painel institucional:** https://henriquebovolopes-svg.github.io/stagio-360/admin/integracao.html
 
-## Adendo de execução e permissões — 01/12/2026
+## Adendo histórico anterior às últimas decisões — 01/12/2026
 
 A pesquisa documental adicional localizou as quatro respostas M1 com correspondência literal de identidade e etapa, mais uma equivalência de nome abreviado previamente confirmada e registrada no banco. A equivalência está protegida em `private.stg_360_autoeval_alias_approvals`, e a rotina `stg_360_integrate_autoeval` foi alterada **somente para aceitar aliases aprovados por fonte exata + identidade canônica**. Permanecem os filtros de direção autenticada, unicidade, 21 critérios válidos e verificação contra pontuações AUTO legadas.
 
@@ -96,8 +97,24 @@ Foi disponibilizada no painel administrativo a revisão individual dos 38 blocos
 
 O `stg_360_m1_gate` diferencia os **38 blocos preservados na origem** de `survey_blocks_identity_confirmed`, `survey_blocks_pending_identity_decision` e `survey_blocks_exception_closed`. O gate requer **zero decisões pendentes**, admitindo exceções justificadas, além de vínculos de planejamento, autoavaliações e status `validated`. Assim, ele deixa de depender da alteração indevida do estado imutável da fonte.
 
-Verificação final desta etapa: **30/32 vínculos homologados**, **2 vínculos indefinidos**, **27 propostas de bloco**, **11 blocos que exigem identificação ou exceção**, **8 autoavaliações completas ainda em staging**, **336 planejamentos intactos**, `2026-M1=partial`, `M2/M3=not_imported`.
+Fotografia anterior à confirmação adicional: **30/32 vínculos homologados**, **2 vínculos indefinidos**, **27 propostas de bloco**, **11 blocos que exigem identificação ou exceção**, **8 autoavaliações completas ainda em staging**, **336 planejamentos intactos**, `2026-M1=partial`, `M2/M3=not_imported`.
 
 Os controles RLS foram aplicados às novas tabelas e o acesso não autenticado às propostas, aliases e rotina de aprovação em lote está negado. O relatório de segurança continua apontando observações já existentes sobre RPCs `SECURITY DEFINER` que fazem checagens internas de autorização, e configuração de proteção contra senha vazada desativada no Auth, dependente de ajuste administrativo. Índices de FK novos foram criados, inclusive sobre o usuário revisor dos blocos.
 
 **Limitação de validação:** análise SQL e verificação sintática do código administrativo foram executadas; não houve login real de direção em navegador publicado nem importação de notas sem tal sessão.
+
+## Atualização mais recente — 01/12/2026 (autoria adicional, decisão curricular, fechamento técnico)
+
+Uma associação adicional de planejamento foi homologada por confirmação expressa da direção, reutilizando a identidade canônica preexistente da pessoa correta. O outro cadastro homônimo permaneceu separado, e a trilha de auditoria da decisão foi inserida no esquema privado. O único vínculo remanescente carece de sobrenome documentado; foi registrada a indicação funcional fornecida pela direção, mas ela **não foi promovida a nome civil**. Resultado: **31 vínculos confirmados de 32 (96,875%)**, um pendente.
+
+As duas professoras com planejamentos exclusivamente de 1º ano receberam decisões privadas para uso analítico em **Fundamental I**. A origem da pesquisa de autoavaliação continua **Educação Infantil** e o formulário de planejamento mantém a etapa original. As decisões ficam em `private.stg_360_autoeval_curricular_decisions`, protegidas por RLS, com chave composta da resposta e referência exata à identidade canônica. Foram verificados 22 e 25 planejamentos do primeiro ano respectivamente; a normalização derivada do acervo permanece em 51, incluindo 4 registros de docente cuja identificação formal ainda está pendente.
+
+A RPC `stg_360_integrate_autoeval` passa a **impedir** importação de docente com planejamentos exclusivos de 1º ano como Educação Infantil sem decisão específica e confrontação da quantidade de planejamentos originais. Diante da decisão válida, a etapa armazenada nos itens importados será `fundamental1`, sem editar a etapa declarada no questionário original.
+
+A visão protegida `stg_360_m1_autoeval_preflight` foi testada em modo somente leitura com perfil master simulado. Resultado atual: **8/8 respostas completas `eligible_for_authenticated_master_import`**, com distribuição analítica **4 Infantil, 2 Fundamental I, 2 Médio**. São **168 itens** preparados, mas **zero inseridos** até autenticação e aceite da direção.
+
+Para reduzir etapas manuais foi criada a função `public.stg_360_integrate_m1_autoevals_batch`, `SECURITY INVOKER`, que exige sessão master/admin ativa, confirmação individual de elegibilidade, justificativa institucional, contagem esperada e chamada à RPC original por fonte; tudo em **uma única transação com reversão integral diante de divergências**. A página administrativa apresenta botão de importação conjunta, mas não executa operação sem autenticação e aprovação expressa.
+
+Permanecem **27 propostas nominais não homologadas** e **11 blocos ainda sem identidade segura** nas pesquisas de estudantes, preservando comentários e notas brutos. A interface master oferece homologação conferida em lote e encerramento dos casos irresolúveis como exceções, sempre com justificativa e aprovação autenticada. Não há atribuição automática de professor a resposta anônima ou ao código de outra coorte.
+
+O estado do ciclo continua **M1 parcial**, M2 e M3 não importados. O fechamento integral só deverá ser declarado após resolver o vínculo nominal remanescente, integrar fontes autenticadas, revisar os 38 blocos, testar a aplicação publicada com login de direção e revisar a consistência final de status. Todos os 336 planos de origem foram preservados; nenhuma pontuação nova foi importada nessa rodada.
