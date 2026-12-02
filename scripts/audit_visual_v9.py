@@ -31,12 +31,12 @@ for route in PAGES:
     css=f'<link rel="stylesheet" href="{prefix}stagio360-visual-v9.css?v=9">'
     pastel=f'<link rel="stylesheet" href="{prefix}stagio360-pastel-v10.css?v=10">'
     white=f'<link rel="stylesheet" href="{prefix}stagio360-white-panels-v11.css?v=11">' 
-    versions=[f'<script defer src="{prefix}stagio360-visual-v10.js?v={v}"></script>' for v in (10,12)]
+    versions=[f'<script defer src="{prefix}stagio360-visual-v10.js?v={v}"></script>' for v in (15,)]
     js=next((v for v in versions if v in html),versions[0])
     if html.count(css)!=1:errors.append(f"{route}: CSS v9 ausente ou duplicado")
     if html.count(pastel)!=1:errors.append(f"{route}: preenchimento pastel v10 ausente ou duplicado")
     if html.count(white)!=1:errors.append(f"{route}: refinamento branco v11 ausente ou duplicado")
-    if sum(html.count(v) for v in versions)!=1:errors.append(f"{route}: visual JavaScript v10 ausente ou duplicado")
+    if sum(html.count(v) for v in versions)!=1 or len(re.findall(r"<script\b[^>]*\bsrc=[\x22\x27][^\x22\x27]*stagio360-visual-v10\.js(?:\?[^\x22\x27]*)?[\x22\x27]",html,re.I))!=1:errors.append(f"{route}: script visual R15 ausente, desatualizado ou duplicado")
     if css in html and pastel in html and html.index(css)>html.index(pastel):
         errors.append(f"{route}: a camada pastel deve ser carregada depois do design system")
     if pastel in html and white in html and html.index(pastel)>html.index(white):
@@ -93,7 +93,7 @@ for token in (
 ):
     if token not in css:errors.append("Componente visual não estilizado: "+token)
 for token in (
- "buildSidebar()","paletteBars()","buildInsights()",
+ "buildSidebar()","mobileNavigation()","s360-mobile-shade","s360-mobile-drawer","paletteBars()","buildInsights()",
  "conic-gradient(","createElementNS(","stageBars(groups)","lineHistory(",
  "'2026'","'M1'","getRoot()"
 ):
