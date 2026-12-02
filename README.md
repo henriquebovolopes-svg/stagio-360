@@ -4,6 +4,22 @@ Portal do Colégio Stagio com navegação para direção, coordenações e aprof
 
 **Acesso ao portal:** https://henriquebovolopes-svg.github.io/stagio-360/
 
+## R15 — navegação móvel e calendário das pesquisas (02/12/2026)
+
+**Referência atual para apresentação dos módulos de 2026** (as seções históricas abaixo descrevem o estado na data em que foram escritas).
+
+| Módulo | Período dos envios datados | Estado |
+| --- | --- | --- |
+| M1 | 24/04 a 21/06/2026 | Homologado |
+| M2 | 03/11 a 18/11/2026 | Homologado · escuta discente FII/EM |
+| M3 | — | Não realizado |
+
+- M1: fonte `stg_360_survey_forms`, 409 de 423 formulários com data válida de 2026 (famílias: 236 de 248, 28/04–10/05; FII: 137 de 137, 24/04–21/06; EM: 36 de 38, 24/04–04/05). Desconsideradas datas sentinela/sem validade. Intervalo institucional observado, não necessariamente a janela formal de aplicação de todos os instrumentos. Autoavaliações conciliadas: 30 de 36 com data registrada válida, 30/04–15/05.
+- M2: fonte `stg_360_m2_raw_responses`, 171 registros com datas de 03/11 a 18/11 nos sete formulários. M3 não realizado segundo decisão institucional de 02/12; o rótulo de interface não altera o estado técnico de importação.
+- Navegação móvel: faixa de menu consistente, gaveta fechada por padrão, fundo escurecido ao abrir, fechamento por escolha de item, toque fora ou Escape. Menu existente e respectivas permissões mantidos. A página Minha área preserva sua navegação contextual definida pelo perfil.
+- O script compartilhado permanece em `assets/stagio360-visual-v10.js` com versão de cache R15. Todas as rotas conhecidas que carregavam o script receberam a versão atual. Sem alterações a credenciais, RLS, notas, fontes ou cálculos.
+- Validação: conferência dos agregados de datas no banco, verificação sintática do script compartilhado e inspeção do código. A publicação pelo GitHub Pages e o teste funcional em dispositivo móvel real devem ser confirmados separadamente.
+
 ## Fechamento de dados M1 / preparação M2 — 16/11/2026
 
 - [Auditoria técnica de fechamento do M1, fontes, correções, pendências e protocolo M2](AUDITORIA_FECHAMENTO_M1_PRE_M2_2026-11-16.md).
