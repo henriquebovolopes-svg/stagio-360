@@ -477,6 +477,22 @@ def check_2026_reconciliation(path):
         WARNINGS.append("Ensino Médio: NPS de famílias com amostra pequena (n<30); manter ressalva")
     print("Reconciliação institucional 2026: famílias + alunos, etapas e classes verificadas")
 
+def check_personalized_workspace():
+    code = (ROOT / "admin/minha-area.html").read_text(encoding="utf-8")
+    for section in ("master-strategy", "coord-strategy", "teacher-workspace", "qualitative-center", "action-workspace"):
+        if not re.search(r'id="' + re.escape(section) + r'"\s+hidden\b', code):
+            ERRORS.append("Área protegida não inicia oculta: " + section)
+    for token in ("stg_360_qualitative_summary_2026", "stg_360_teacher_workspace_2026",
+                  "stg_360_action_workspace", "stg_360_longitudinal_2026", "stg_scope_access",
+                  "client.auth.getUser()", "teacherClear()", "qualClear()", "actionClear()",
+                  "classificação preliminar", "PDIs legados do FI", "p.teacher_consulted",
+                  "actionBusy=true", "profileEpoch"):
+        if token not in code:
+            ERRORS.append("Contrato da área personalizada ausente: " + token)
+    if re.search(r'\b(innerHTML|insertAdjacentHTML)\b', code):
+        ERRORS.append("Área personalizada usa renderização HTML não permitida para dados protegidos")
+    print("Área personalizada: rotas, proteção inicial, estados e integração verificados")
+
 for page in PAGES:
     verify_html(page)
 for path in (ROOT/"assets/stagio360-historico.json", ROOT/"assets/stagio360-2026-agregados.json"):
@@ -490,6 +506,7 @@ check_stage_access_step4()
 check_navigation_step5()
 check_permissions_step6()
 check_contextual_step7()
+check_personalized_workspace()
 check_visual_step8()
 check_coord_fiiem_granular()
 check_2026_survey_reconciliation()

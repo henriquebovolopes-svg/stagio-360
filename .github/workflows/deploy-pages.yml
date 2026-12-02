@@ -96,6 +96,10 @@ jobs:
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/minha-area.html" -o /tmp/stagio360-minha-area.html
           grep -q 'id="stage-cards"' /tmp/stagio360-minha-area.html
           grep -q "stg_scope_access" /tmp/stagio360-minha-area.html
+          grep -q 'stg_360_qualitative_summary_2026' /tmp/stagio360-minha-area.html
+          grep -q 'stg_360_teacher_workspace_2026' /tmp/stagio360-minha-area.html
+          grep -q 'stg_360_action_workspace' /tmp/stagio360-minha-area.html
+          grep -q 'PDIs legados do FI' /tmp/stagio360-minha-area.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/governanca.html" -o /tmp/stagio360-governanca.html
           grep -qi "Gestão por etapa" /tmp/stagio360-governanca.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/segmento.html?etapa=fundamental1&aba=pesquisas" -o /tmp/stagio360-segmento.html
@@ -135,7 +139,7 @@ jobs:
           grep -q "label:'Colaboradores'" /tmp/stagio360-visual-v10.js
           grep -q 'id="nps-institucional"' /tmp/stagio360-home.html
           grep -q 'id="nps-institucional"' /tmp/stagio360-painel.html
-          # Passo 9: conferência HTTP da totalidade das 19 páginas publicadas,
+          # Passo 9: conferência HTTP da totalidade das 21 páginas publicadas,
           # não apenas dos pontos de entrada. Não requer nem expõe credenciais.
           for route in \
             index.html painel.html fundamental-1/ \
