@@ -82,9 +82,19 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -e
+          trap 'echo "Falha na verificação HTTP, linha $LINENO: $BASH_COMMAND" >&2' ERR
           BASE="${SITE_URL%/}"
-          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/" -o /tmp/stagio360-home.html
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -H 'Cache-Control: no-cache' "${BASE}/?release=${GITHUB_SHA}&attempt=${attempt}" -o /tmp/stagio360-home.html && grep -Fq 'Revisão 02/12/2026 · R15' /tmp/stagio360-home.html; then
+              break
+            fi
+            sleep 5
+          done
           grep -qi "STAGIO 360" /tmp/stagio360-home.html
+          grep -Fq 'Revisão 02/12/2026 · R15' /tmp/stagio360-home.html
+          grep -Fq '24/04 a 21/06/2026' /tmp/stagio360-home.html
+          grep -Fq '03/11 a 18/11/2026' /tmp/stagio360-home.html
+          grep -Fq 'M3 · Não realizado' /tmp/stagio360-home.html
           grep -q 'M2 · Homologado' /tmp/stagio360-home.html
           ! grep -q 'ainda não foi importado e homologado' /tmp/stagio360-home.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/evolucao.html" -o /tmp/stagio360-evolucao.html
@@ -93,7 +103,7 @@ jobs:
           grep -q "Indicadores gerais da escola" /tmp/stagio360-painel.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-nps-publico-2023-2026.json" -o /tmp/stagio360-publico-nps.json
           python3 -c 'import json; d=json.load(open("/tmp/stagio360-publico-nps.json")); assert len(d["rows"])>=25; assert all("respondent_code" not in r and "email" not in r for r in d["rows"])'
-          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/minha-area.html" -o /tmp/stagio360-minha-area.html
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/minha-area.html?release=${GITHUB_SHA}" -o /tmp/stagio360-minha-area.html
           grep -q 'id="stage-cards"' /tmp/stagio360-minha-area.html
           grep -q "stg_scope_access" /tmp/stagio360-minha-area.html
           grep -q 'stg_360_qualitative_summary_2026' /tmp/stagio360-minha-area.html
@@ -129,14 +139,15 @@ jobs:
           grep -q 'id="s360-v9-insights"' /tmp/stagio360-painel.html
           grep -q 'stagio360-visual-v9.css?v=9' /tmp/stagio360-home.html
           grep -q 'stagio360-pastel-v10.css?v=10' /tmp/stagio360-home.html
-          grep -q 'stagio360-visual-v10.js?v=10' /tmp/stagio360-minha-area.html
+          grep -Fq 'stagio360-visual-v10.js?v=15' /tmp/stagio360-minha-area.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-pastel-v10.css" -o /tmp/stagio360-pastel-v10.css
-          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-visual-v10.js" -o /tmp/stagio360-visual-v10.js
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-visual-v10.js?v=15&release=${GITHUB_SHA}" -o /tmp/stagio360-visual-v10.js
           grep -q -- "--s360-pastel-blue" /tmp/stagio360-pastel-v10.css
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-white-panels-v11.css" -o /tmp/stagio360-white-panels-v11.css
           grep -q -- "--s360-v11-panel" /tmp/stagio360-white-panels-v11.css
           grep -q -- "#avaliacao > .card.kpi:nth-child(4)" /tmp/stagio360-white-panels-v11.css
           grep -q "label:'Colaboradores'" /tmp/stagio360-visual-v10.js
+          grep -Fq 'function mobileNavigation()' /tmp/stagio360-visual-v10.js
           grep -q 'id="nps-institucional"' /tmp/stagio360-home.html
           grep -q 'id="nps-institucional"' /tmp/stagio360-painel.html
           # Passo 9: conferência HTTP da totalidade das 21 páginas publicadas,
@@ -147,14 +158,14 @@ jobs:
             admin/infantil.html admin/planejamento.html admin/governanca.html \
             admin/integracao.html admin/coord-fii-em.html admin/pesquisas-2026.html admin/academico.html admin/funcionarios.html admin/sintese.html \
             admin/pdi.html admin/revisao.html admin/import.html admin/reset.html admin/evolucao.html admin/importacao-m2.html; do
-            curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "${BASE}/${route}" -o /tmp/stagio360-checked-route.html
+            curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "${BASE}/${route}?release=${GITHUB_SHA}" -o /tmp/stagio360-checked-route.html
             grep -qi "STAGIO 360" /tmp/stagio360-checked-route.html
             grep -q 's360-harmonized' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-unified.css?v=8' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-visual-v9.css?v=9' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-pastel-v10.css?v=10' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-white-panels-v11.css?v=11' /tmp/stagio360-checked-route.html
-            grep -Eq 'stagio360-visual-v10\.js\?v=(10|12)' /tmp/stagio360-checked-route.html
+            grep -Fq 'stagio360-visual-v10.js?v=15' /tmp/stagio360-checked-route.html
             grep -q 's360-v9' /tmp/stagio360-checked-route.html
             echo "Rota validada: ${route}"
           done
