@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>STAGIO 360 | Escuta dos Funcionários</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>STAGIO 360 | Avaliação dos Colaboradores</title>
 <style>
 :root{--navy:#062550;--blue:#086ce4;--ink:#112d54;--pale:#f1f6ff;--line:#d5e3f6;--muted:#617b9e;--green:#14765b}
 *{box-sizing:border-box}body{font:14px/1.52 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#edf3fc;color:var(--ink);margin:0}a,button,input,select{font:inherit}a{color:#1260b4}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #14bce8;outline-offset:3px}
@@ -13,19 +13,19 @@ h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.04em;margin:5px 0 8px}h2{font
 @media(max-width:850px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){header img{width:195px}.kpis{grid-template-columns:1fr 1fr}.card{padding:16px}.metric{padding:12px}.score{grid-template-columns:130px minmax(70px,1fr) 40px}}
 .comments-list{display:grid;gap:12px}.open-question{border:1px solid #d5e3f6;border-radius:12px;background:#f8fbff;overflow:hidden}.open-question summary{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;padding:16px 17px;list-style:none}.open-question summary::-webkit-details-marker{display:none}.open-question summary::after{content:"⌄";font-size:20px;color:#0a66cf;flex:none}.open-question[open] summary::after{transform:rotate(180deg)}.open-question summary strong{font-weight:780;font-size:13px}.open-question summary small{color:#617b9e;font-size:11px;white-space:nowrap}.open-question[open] summary{border-bottom:1px solid #d9e6f7;background:#edf5ff}.response-list{display:grid;gap:9px;padding:15px}.response{background:white;border:1px solid #e0eaf6;border-radius:10px;padding:13px 15px}.response .response-tag{font-size:11px;color:#53719b;font-weight:800;margin-bottom:5px}.response p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:13px;line-height:1.58}.private-note{font-size:12px;color:#5d7594;margin:12px 0}
-</style><link rel="stylesheet" href="../assets/stagio360-unified.css?v=8"><link rel="stylesheet" href="../assets/stagio360-visual-v9.css?v=9">
+.staff-tabs{display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap}.staff-tabs button{min-height:44px}.staff-search{display:flex;gap:8px;margin:8px 0 16px}.staff-search input{min-width:0;flex:1;border:1px solid #b7cae3;border-radius:9px;padding:10px 12px;font-size:16px}.metric:nth-child(1){background:#e0edff}.metric:nth-child(2){background:#e0f4e8}.metric:nth-child(3){background:#fff0e2}.metric:nth-child(4){background:#ebe6ff}.staff-tabs button[aria-pressed=true]{background:#086cde;color:white}.response p{overflow-wrap:anywhere;white-space:pre-wrap}@media(max-width:500px){.staff-tabs{display:grid;grid-template-columns:1fr 1fr}.staff-tabs button{font-size:13px;padding:9px}.staff-search input,.field input{font-size:16px}.staff-search{flex-wrap:wrap}.score{grid-template-columns:minmax(0,1fr) 70px 42px;gap:6px}.metric{padding:12px}.toolbar select{max-width:100%;font-size:16px}}</style><link rel="stylesheet" href="../assets/stagio360-unified.css?v=8"><link rel="stylesheet" href="../assets/stagio360-visual-v9.css?v=9">
 <link rel="stylesheet" href="../assets/stagio360-pastel-v10.css?v=10">
 <link rel="stylesheet" href="../assets/stagio360-white-panels-v11.css?v=11">
 <script defer src="../assets/stagio360-visual-v10.js?v=10"></script>
 </head>
-<body class="s360-harmonized s360-v9 s360-chrome"><header><a href="../" aria-label="Voltar ao STAGIO 360"><img src="../assets/stagio360-logo-oficial.svg" alt="STAGIO 360"></a><div><p>Escuta dos Funcionários</p><p>Restrito · Henrique, Giovanna e Márcia</p></div></header><nav class="s360-quick-nav" aria-label="Navegação contextual"><a href="./minha-area.html">Minha área</a><a href="../painel.html">Visão institucional</a><span aria-current="page">Escuta dos funcionários</span></nav>
-<main><div class="breadcrumb"><a href="../">Governança</a> / Área confidencial / Funcionários</div><div class="eyebrow">Pesquisa institucional · módulo privado</div><h1>Avaliação da experiência dos funcionários</h1><p class="muted">Leitura de processos, cultura e funcionamento institucional. Esta pesquisa não avalia individualmente o desempenho de funcionários.</p>
+<body class="s360-harmonized s360-v9 s360-chrome"><header><a href="../" aria-label="Voltar ao STAGIO 360"><img src="../assets/stagio360-logo-oficial.svg" alt="STAGIO 360"></a><div><p>Avaliação dos Colaboradores</p><p>Área de acesso restrito</p></div></header><nav class="s360-quick-nav" aria-label="Navegação contextual"><a href="./minha-area.html#inicio">Voltar ao início</a><a href="../painel.html">Indicadores gerais</a><span aria-current="page">Avaliação dos colaboradores</span></nav>
+<main><div class="breadcrumb"><a href="./minha-area.html#inicio">Minha área</a> / Colaboradores</div><div class="eyebrow">Pesquisa institucional · módulo privado</div><h1>Avaliação dos Colaboradores</h1><p class="muted">Pesquisa sobre processos, comunicação e ambiente de trabalho. Não é uma avaliação individual de desempenho.</p>
 <section id="loading" class="card auth"><h2>Verificando acesso</h2><p class="muted">Sua identidade está sendo validada pelo STAGIO 360.</p></section>
-<section id="signin" class="card auth" hidden><h2>Entrar na área confidencial</h2><p class="muted">Somente as contas expressamente autorizadas de Henrique, Giovanna e Márcia podem consultar esta avaliação.</p><form id="login"><div class="field"><label for="email">E-mail da conta</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar</button><p class="deny" id="auth-error" role="status"></p></form><p class="muted"><a href="./reset.html">Esqueci minha senha</a></p></section>
-<section id="denied" class="card auth" hidden><h2>Acesso não autorizado</h2><p class="muted">Esta conta não possui autorização para visualizar a Escuta dos Funcionários. Acesso reservado exclusivamente a Henrique, Giovanna e Márcia.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn outline" id="change-account">Trocar de conta</button><a class="btn outline" href="../" style="text-decoration:none">Voltar ao portal</a></div></section>
+<section id="signin" class="card auth" hidden><h2>Entrar na área confidencial</h2><p class="muted">Use sua conta institucional autorizada.</p><form id="login"><div class="field"><label for="email">E-mail da conta</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar</button><p class="deny" id="auth-error" role="status"></p></form><p class="muted"><a href="./reset.html">Esqueci minha senha</a></p></section>
+<section id="denied" class="card auth" hidden><h2>Acesso não autorizado</h2><p class="muted">Esta conta não possui autorização para visualizar a Avaliação dos Colaboradores. Acesso reservado à direção e administração autorizadas.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn outline" id="change-account">Trocar de conta</button><a class="btn outline" href="../" style="text-decoration:none">Voltar ao portal</a></div></section>
 <section id="panel" hidden>
 <div class="toolbar"><div><span class="chip">Pesquisa 2026 · dados agregados</span><p class="muted" id="source-label">Origem: Typeform ADM</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="muted" for="axis">Dimensão</label><select id="axis"><option value="all">Todas as dimensões</option></select><button id="logout" class="btn outline">Sair</button></div></div>
-<div class="kpis">
+<div class="staff-tabs" role="group" aria-label="Tipo de consulta"><button id="staff-results" type="button" class="btn" aria-pressed="true">Resultados</button><button id="staff-written" type="button" class="btn outline" aria-pressed="false">Respostas abertas</button></div><div id="staff-quant"><div class="kpis">
 <div class="metric"><span>Respondentes</span><strong id="total-people">—</strong><small>Funcionários que responderam</small></div>
 <div class="metric"><span>Questões objetivas</span><strong id="total-questions">—</strong><small>Respostas na escala 1 a 5</small></div>
 <div class="metric"><span>Índice de percepções favoráveis</span><strong id="avg">—</strong><small>Média ponderada, 1 a 5, com itens reversos</small></div>
@@ -36,7 +36,7 @@ h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.04em;margin:5px 0 8px}h2{font
 <div class="card"><h2>Como interpretar os resultados</h2><p class="muted">Os resultados dizem respeito à percepção dos funcionários sobre seu ambiente de trabalho, e não a uma classificação de pessoas.</p><div class="note"><strong>Diretrizes de análise</strong><p>Identifique fragilidades nos processos e na comunicação; acompanhe pontos fortes da cultura institucional; conecte a escuta a ações verificáveis e a devolutivas à equipe.</p></div><p class="muted">Amostra: 17 participantes. Não divulgar respostas abertas, segmentos muito pequenos ou informações que permitam identificar participantes.</p><p class="muted">Itens com resposta invertida: demandas sem contexto, mudanças de orientação que atrapalham e dependência de pessoas específicas.</p></div>
 </div>
 <div class="card"><h2>Questões por dimensão</h2><p class="muted">O valor exposto é a média de percepção favorável (1 a 5); as perguntas invertidas são identificadas. O número de respostas varia por questão.</p><div id="questions" class="details"></div></div>
-<div class="card" id="written-section"><h2>Respostas dissertativas</h2><p class="muted">Clique sobre uma pergunta para expandir as respostas completas da equipe. Os textos foram mantidos como enviados. Não há exibição de e-mail ou identificação direta do participante.</p><div class="note"><strong>Conteúdo confidencial.</strong> Algumas respostas podem conter referências que permitam reconhecer pessoas ou situações. Destinado somente à leitura de Henrique, Giovanna e Márcia, sem compartilhamento externo.</div><div class="comments-list" id="open-questions"></div><p class="private-note" id="comments-count"></p></div>
+</div><div class="card" id="written-section" hidden><h2>Respostas dissertativas</h2><p class="muted">Clique sobre uma pergunta para expandir as respostas completas da equipe. Os textos foram mantidos como enviados. Não há exibição de e-mail ou identificação direta do participante.</p><div class="note"><strong>Conteúdo confidencial.</strong> Algumas respostas podem conter referências que permitam reconhecer pessoas ou situações. Destinado somente à leitura pelos perfis autorizados, sem compartilhamento externo.</div><label for="staff-search">Buscar nos comentários</label><div class="staff-search"><input id="staff-search" type="search" placeholder="Ex.: comunicação" maxlength="120"><button id="staff-clear" type="button" class="btn outline">Limpar</button></div><div class="comments-list" id="open-questions"></div><p class="private-note" id="comments-count"></p></div>
 </section></main>
 <script src="./config.js"></script><script type="module">
 const $=x=>document.getElementById(x);const cfg=window.STAGIO_AUTH||{};let api=null,items=[],cycle=null,comments=[];
@@ -59,9 +59,9 @@ for(const item of rows){const entry=document.createElement('div');entry.classNam
 function renderComments(){
 const root=$('open-questions');root.replaceChildren();
 const map=new Map();
-for(const x of comments){if(!map.has(x.question_order))map.set(x.question_order,{question:x.question,answers:[]});map.get(x.question_order).answers.push(x)}
+const term=$('staff-search').value.trim().toLocaleLowerCase('pt-BR');const filtered=comments.filter(x=>!term||x.response_text.toLocaleLowerCase('pt-BR').includes(term)||x.question.toLocaleLowerCase('pt-BR').includes(term));for(const x of filtered){if(!map.has(x.question_order))map.set(x.question_order,{question:x.question,answers:[]});map.get(x.question_order).answers.push(x)}
 for(const [order,group] of [...map.entries()].sort((a,b)=>a[0]-b[0])){
-const section=document.createElement('details');section.className='open-question';
+const section=document.createElement('details');section.className='open-question';section.open=Boolean(term);
 const heading=document.createElement('summary');
 const question=document.createElement('strong');question.textContent=group.question;
 const count=document.createElement('small');count.textContent=group.answers.length+' respostas';
@@ -75,7 +75,7 @@ article.append(tag,body);responses.append(article)
 }
 section.append(responses);root.append(section)
 }
-$('comments-count').textContent=comments.length+' respostas escritas em '+map.size+' perguntas abertas · Pesquisa 2026';
+$('comments-count').textContent=filtered.length+' de '+comments.length+' respostas · '+map.size+' perguntas · Pesquisa 2026';if(!filtered.length)root.append(Object.assign(document.createElement('p'),{textContent:'Nenhum comentário encontrado.'}));
 }
 async function authorize(){
 const [c,i,t]=await Promise.all([api.from('stg_staff_survey_cycles').select('cycle_year,source_title,respondents,survey_type,assessment_note').eq('cycle_year',2026).maybeSingle(),api.from('stg_staff_survey_items').select('id,axis,question,response_count,favorable_mean,raw_mean,reverse_coded').eq('cycle_year',2026).order('id'),api.from('stg_staff_survey_comments').select('question_order,question,response_order,response_text').eq('cycle_year',2026).order('question_order').order('response_order')]);
@@ -83,7 +83,7 @@ if(c.error||i.error||t.error||!c.data||!i.data?.length){show('denied');return}
 cycle=c.data;items=i.data;comments=t.data||[];
 $('source-label').textContent=cycle.source_title+' · '+cycle.survey_type;
 const selector=$('axis');selector.replaceChildren();selector.add(new Option('Todas as dimensões','all'));for(const a of axesOrder){if(items.some(x=>x.axis===a))selector.add(new Option(a,a))}
-render();renderComments();show('panel')
+$('staff-search').value='';staffMode(false);render();renderComments();show('panel')
 }
 async function boot(){
 if(!cfg.url||!cfg.publishableKey){$('loading').textContent='Configuração da autenticação indisponível.';return}
@@ -91,9 +91,11 @@ try{const module=await import('https://esm.sh/@supabase/supabase-js@2.95.0');api
 const {data,error}=await api.auth.getUser();if(error||!data.user){show('signin');return}await authorize()}
 catch(e){$('loading').textContent='Não foi possível conectar ao servidor de autenticação. Tente novamente mais tarde.'}
 }
-$('axis').addEventListener('change',render);
+function staffMode(written){$('staff-quant').hidden=written;$('written-section').hidden=!written;for(const [id,active] of [['staff-results',!written],['staff-written',written]]){$(id).setAttribute('aria-pressed',String(active));$(id).classList.toggle('outline',!active)}}
+$('staff-results').addEventListener('click',()=>staffMode(false));$('staff-written').addEventListener('click',()=>staffMode(true));$('staff-search').addEventListener('input',renderComments);$('staff-clear').addEventListener('click',()=>{$('staff-search').value='';renderComments()});$('axis').addEventListener('change',render);
 $('login').addEventListener('submit',async e=>{e.preventDefault();$('auth-error').textContent='Validando…';const {data,error}=await api.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('auth-error').textContent='Credenciais inválidas ou acesso indisponível.';return}$('password').value='';$('auth-error').textContent='';await authorize()});
-$('logout').addEventListener('click',async()=>{await api.auth.signOut({scope:'local'});items=[];comments=[];cycle=null;$('open-questions').replaceChildren();show('signin')});
-$('change-account').addEventListener('click',async()=>{if(api)await api.auth.signOut({scope:'local'});items=[];cycle=null;show('signin')});
+$('logout').addEventListener('click',async()=>{await api.auth.signOut({scope:'local'});clearStaff();show('signin')});
+$('change-account').addEventListener('click',async()=>{if(api)await api.auth.signOut({scope:'local'});clearStaff();show('signin')});
+function clearStaff(){items=[];comments=[];cycle=null;for(const id of ['open-questions','questions','axes-chart'])$(id).replaceChildren();for(const id of ['total-people','total-questions','avg','axis-count','comments-count'])$(id).textContent='—';$('staff-search').value='';staffMode(false)}
 boot();
 </script></body></html>
