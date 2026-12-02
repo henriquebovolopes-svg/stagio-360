@@ -65,6 +65,13 @@ jobs:
           test -s _site/assets/stagio360-pastel-v10.css
           test -s _site/assets/stagio360-white-panels-v11.css
           test -s _site/assets/stagio360-visual-v10.js
+      - name: Testar layout móvel no navegador real
+        run: |
+          python -m pip install playwright==1.55.0
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+          python scripts/audit_mobile_layout.py
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
       - name: Publicar arquivos estáticos
@@ -85,13 +92,13 @@ jobs:
           trap 'echo "Falha na verificação HTTP, linha $LINENO: $BASH_COMMAND" >&2' ERR
           BASE="${SITE_URL%/}"
           for attempt in $(seq 1 12); do
-            if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -H 'Cache-Control: no-cache' "${BASE}/?release=${GITHUB_SHA}&attempt=${attempt}" -o /tmp/stagio360-home.html && grep -Fq 'Revisão 02/12/2026 · R15' /tmp/stagio360-home.html; then
+            if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -H 'Cache-Control: no-cache' "${BASE}/?release=${GITHUB_SHA}&attempt=${attempt}" -o /tmp/stagio360-home.html && grep -Fq 'Revisão 02/12/2026 · R16' /tmp/stagio360-home.html; then
               break
             fi
             sleep 5
           done
           grep -qi "STAGIO 360" /tmp/stagio360-home.html
-          grep -Fq 'Revisão 02/12/2026 · R15' /tmp/stagio360-home.html
+          grep -Fq 'Revisão 02/12/2026 · R16' /tmp/stagio360-home.html
           grep -Fq '24/04 a 21/06/2026' /tmp/stagio360-home.html
           grep -Fq '03/11 a 18/11/2026' /tmp/stagio360-home.html
           grep -Fq 'M3 · Não realizado' /tmp/stagio360-home.html
@@ -139,9 +146,9 @@ jobs:
           grep -q 'id="s360-v9-insights"' /tmp/stagio360-painel.html
           grep -q 'stagio360-visual-v9.css?v=9' /tmp/stagio360-home.html
           grep -q 'stagio360-pastel-v10.css?v=10' /tmp/stagio360-home.html
-          grep -Fq 'stagio360-visual-v10.js?v=15' /tmp/stagio360-minha-area.html
+          grep -Fq 'stagio360-visual-v10.js?v=16' /tmp/stagio360-minha-area.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-pastel-v10.css" -o /tmp/stagio360-pastel-v10.css
-          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-visual-v10.js?v=15&release=${GITHUB_SHA}" -o /tmp/stagio360-visual-v10.js
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-visual-v10.js?v=16&release=${GITHUB_SHA}" -o /tmp/stagio360-visual-v10.js
           grep -q -- "--s360-pastel-blue" /tmp/stagio360-pastel-v10.css
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-white-panels-v11.css" -o /tmp/stagio360-white-panels-v11.css
           grep -q -- "--s360-v11-panel" /tmp/stagio360-white-panels-v11.css
@@ -165,7 +172,7 @@ jobs:
             grep -q 'stagio360-visual-v9.css?v=9' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-pastel-v10.css?v=10' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-white-panels-v11.css?v=11' /tmp/stagio360-checked-route.html
-            grep -Fq 'stagio360-visual-v10.js?v=15' /tmp/stagio360-checked-route.html
+            grep -Fq 'stagio360-visual-v10.js?v=16' /tmp/stagio360-checked-route.html
             grep -q 's360-v9' /tmp/stagio360-checked-route.html
             echo "Rota validada: ${route}"
           done

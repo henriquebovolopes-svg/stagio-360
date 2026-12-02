@@ -4,6 +4,10 @@ Portal do Colégio Stagio com navegação para direção, coordenações e aprof
 
 **Acesso ao portal:** https://henriquebovolopes-svg.github.io/stagio-360/
 
+## R16 — correção de layout móvel (02/12/2026)
+
+A gaveta móvel fechada usa `display:none`, sem altura nem espaço residual; a estrutura de página passa a bloco no breakpoint móvel, e a gaveta aberta usa posicionamento fixo de maior especificidade. O desktop mantém a navegação anterior. Cache dos 21 HTMLs atualizado para v16. Teste de geometria em navegador real adicionado ao fluxo de publicação (390, 820 e 1280 px; seis rotas representativas). Datas, permissões e indicadores da R15 permanecem intactos.
+
 ## R15 — navegação móvel e calendário das pesquisas (02/12/2026)
 
 **Referência atual para apresentação dos módulos de 2026** (as seções históricas abaixo descrevem o estado na data em que foram escritas).
