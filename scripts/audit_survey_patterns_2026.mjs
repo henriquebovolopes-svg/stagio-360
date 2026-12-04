@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../admin/minha-area.html',import.meta.url),'utf8');
+const fragment=html.match(/const STUDENT_CRITERIA=[\s\S]*?(?=function surveyStageLabel)/)?.[0];
+assert.ok(fragment,'Missing question grouping implementation');
+const {surveyGroups,criteria}=new Function(fragment+'\nreturn {surveyGroups,criteria:STUDENT_CRITERIA};')();
+const row=(module,stage,question,origin,answer,records)=>({module,stage,question,origin,answer,records});
+const confirmed='Estudantes · vínculo confirmado · 6º–8º ano',unresolved='Estudantes · sem atribuição docente confirmada · 9º ano';
+for(const stage of ['fundamental2','medio'])for(const module of ['M1','M2']){
+ const rows=criteria.flatMap(([q])=>[row(module,stage,q,confirmed,'Acontece sempre',4),row(module,stage,q,unresolved,'4',2),row(module,stage,q,confirmed,'0',1)]);
+ const groups=surveyGroups(rows,'estudantes');
+ assert.equal(groups.length,6);
+ assert.ok(groups.every(g=>g.equivalent&&g.values.length===5&&g.total===7&&g.values[4].records===6&&g.origins.size===2));
+ assert.ok(surveyGroups(rows,'estudantes','confirmed').every(g=>g.total===5));
+ assert.ok(surveyGroups(rows,'estudantes','unresolved').every(g=>g.total===2));
+ assert.equal(surveyGroups(rows,'familias').length,12);
+}
+const q=criteria[0][0];const mixed=[row('M1','fundamental2',q,confirmed,'Acontece sempre',3),row('M1','medio',q,confirmed,'4',2),row('M2','medio',q,confirmed,'4',1)];
+assert.equal(surveyGroups(mixed,'estudantes').length,3,'Never combine stages or modules');
+const unknown=[row('M1','fundamental2',q,confirmed,'Escala desconhecida',1),row('M1','fundamental2',q,unresolved,'4',1)];
+assert.equal(surveyGroups(unknown,'estudantes').length,2,'Unknown scale stays separate');
+assert.equal(surveyGroups(unknown,'estudantes').reduce((n,g)=>n+g.total,0),2);
+const general='Hoje, a escola está mais próxima de qual modelo?';
+const distinctInstruments=[row('M1','fundamental2',general,'Estudantes · percepção geral · 9º ano','Equilibrada',8),row('M1','fundamental2',general,'Estudantes · percepção geral · 6º–8º ano','Equilibrada',3)];
+assert.equal(surveyGroups(distinctInstruments,'estudantes').length,2);
+assert.ok(html.includes("p_question:mode==='resultados'?'':question"));
+assert.ok(!html.includes("$('response-question').value=d.questions[0]"),'No automatic first question');
+assert.ok(html.includes("browserChange(browserMode!=='resultados')"),'Preserve selected question on module switch');
+assert.ok(html.includes('question_distribution'));
+for(const section of ['Percepção institucional','Avaliação pedagógica','NPS dos estudantes','Avaliação por professor','Análise qualitativa','Comentários na íntegra'])assert.ok(html.includes(section));
+console.log('PASS: question groups, module parity, scale safety, attribution filters, preserved question, independent populations.');
