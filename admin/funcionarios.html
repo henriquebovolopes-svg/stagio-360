@@ -25,7 +25,7 @@ h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.04em;margin:5px 0 8px}h2{font
 <section id="denied" class="card auth" hidden><h2>Acesso não autorizado</h2><p class="muted">Esta conta não possui autorização para visualizar a Avaliação dos Colaboradores. Acesso reservado à direção e administração autorizadas.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn outline" id="change-account">Trocar de conta</button><a class="btn outline" href="../" style="text-decoration:none">Voltar ao portal</a></div></section>
 <section id="panel" hidden>
 <div class="toolbar"><div><span class="chip">Pesquisa 2026 · dados agregados</span><p class="muted" id="source-label">Origem: Typeform ADM</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="muted" for="axis">Dimensão</label><select id="axis"><option value="all">Todas as dimensões</option></select><button id="logout" class="btn outline">Sair</button></div></div>
-<div class="staff-tabs" role="group" aria-label="Tipo de consulta"><button id="staff-results" type="button" class="btn" aria-pressed="true">Resultados</button><button id="staff-written" type="button" class="btn outline" aria-pressed="false">Respostas abertas</button></div><div id="staff-quant"><div class="kpis">
+<div class="staff-tabs" role="group" aria-label="Tipo de consulta"><button id="staff-results" type="button" class="btn" aria-pressed="true">Resultados</button><button id="staff-written" type="button" class="btn outline" aria-pressed="false">Comentários na íntegra</button></div><div id="staff-quant"><div class="kpis">
 <div class="metric"><span>Respondentes</span><strong id="total-people">—</strong><small>Funcionários que responderam</small></div>
 <div class="metric"><span>Questões objetivas</span><strong id="total-questions">—</strong><small>Respostas na escala 1 a 5</small></div>
 <div class="metric"><span>Índice de percepções favoráveis</span><strong id="avg">—</strong><small>Média ponderada, 1 a 5, com itens reversos</small></div>
@@ -36,7 +36,7 @@ h1{font-size:clamp(24px,3vw,35px);letter-spacing:-.04em;margin:5px 0 8px}h2{font
 <div class="card"><h2>Como interpretar os resultados</h2><p class="muted">Os resultados dizem respeito à percepção dos funcionários sobre seu ambiente de trabalho, e não a uma classificação de pessoas.</p><div class="note"><strong>Diretrizes de análise</strong><p>Identifique fragilidades nos processos e na comunicação; acompanhe pontos fortes da cultura institucional; conecte a escuta a ações verificáveis e a devolutivas à equipe.</p></div><p class="muted">Amostra: 17 participantes. Não divulgar respostas abertas, segmentos muito pequenos ou informações que permitam identificar participantes.</p><p class="muted">Itens com resposta invertida: demandas sem contexto, mudanças de orientação que atrapalham e dependência de pessoas específicas.</p></div>
 </div>
 <div class="card"><h2>Questões por dimensão</h2><p class="muted">O valor exposto é a média de percepção favorável (1 a 5); as perguntas invertidas são identificadas. O número de respostas varia por questão.</p><div id="questions" class="details"></div></div>
-</div><div class="card" id="written-section" hidden><h2>Respostas dissertativas</h2><p class="muted">Clique sobre uma pergunta para expandir as respostas completas da equipe. Os textos foram mantidos como enviados. Não há exibição de e-mail ou identificação direta do participante.</p><div class="note"><strong>Conteúdo confidencial.</strong> Algumas respostas podem conter referências que permitam reconhecer pessoas ou situações. Destinado somente à leitura pelos perfis autorizados, sem compartilhamento externo.</div><label for="staff-search">Buscar nos comentários</label><div class="staff-search"><input id="staff-search" type="search" placeholder="Ex.: comunicação" maxlength="120"><button id="staff-clear" type="button" class="btn outline">Limpar</button></div><div class="comments-list" id="open-questions"></div><p class="private-note" id="comments-count"></p></div>
+</div><div class="card" id="written-section" hidden><h2>Comentários na íntegra</h2><p class="muted">Clique sobre uma pergunta para expandir as respostas completas da equipe. Os textos foram mantidos como enviados. Não há exibição de e-mail ou identificação direta do participante.</p><div class="note"><strong>Conteúdo confidencial.</strong> Algumas respostas podem conter referências que permitam reconhecer pessoas ou situações. Destinado somente à leitura pelos perfis autorizados, sem compartilhamento externo.</div><label for="staff-question">Pergunta</label><select id="staff-question"><option value="">Todas as perguntas</option></select><div class="staff-search"><button id="staff-expand" type="button" class="btn outline">Expandir todos</button><button id="staff-collapse" type="button" class="btn outline">Recolher todos</button></div><label for="staff-search">Buscar nos comentários</label><div class="staff-search"><input id="staff-search" type="search" placeholder="Ex.: comunicação" maxlength="120"><button id="staff-clear" type="button" class="btn outline">Limpar</button></div><div class="comments-list" id="open-questions"></div><p class="private-note" id="comments-count"></p></div>
 </section></main>
 <script src="./config.js"></script><script type="module">
 const $=x=>document.getElementById(x);const cfg=window.STAGIO_AUTH||{};let api=null,items=[],cycle=null,comments=[];
@@ -59,9 +59,9 @@ for(const item of rows){const entry=document.createElement('div');entry.classNam
 function renderComments(){
 const root=$('open-questions');root.replaceChildren();
 const map=new Map();
-const term=$('staff-search').value.trim().toLocaleLowerCase('pt-BR');const filtered=comments.filter(x=>!term||x.response_text.toLocaleLowerCase('pt-BR').includes(term)||x.question.toLocaleLowerCase('pt-BR').includes(term));for(const x of filtered){if(!map.has(x.question_order))map.set(x.question_order,{question:x.question,answers:[]});map.get(x.question_order).answers.push(x)}
+const term=$('staff-search').value.trim().toLocaleLowerCase('pt-BR');const selected=$('staff-question').value;const filtered=comments.filter(x=>(!selected||String(x.question_order)===selected)&&(!term||x.response_text.toLocaleLowerCase('pt-BR').includes(term)||x.question.toLocaleLowerCase('pt-BR').includes(term)));for(const x of filtered){if(!map.has(x.question_order))map.set(x.question_order,{question:x.question,answers:[]});map.get(x.question_order).answers.push(x)}
 for(const [order,group] of [...map.entries()].sort((a,b)=>a[0]-b[0])){
-const section=document.createElement('details');section.className='open-question';section.open=Boolean(term);
+const section=document.createElement('details');section.className='open-question';section.open=Boolean(term||selected);
 const heading=document.createElement('summary');
 const question=document.createElement('strong');question.textContent=group.question;
 const count=document.createElement('small');count.textContent=group.answers.length+' respostas';
@@ -70,7 +70,7 @@ const responses=document.createElement('div');responses.className='response-list
 for(const [i,x] of group.answers.sort((a,b)=>a.response_order-b.response_order).entries()){
 const article=document.createElement('article');article.className='response';
 const tag=document.createElement('div');tag.className='response-tag';tag.textContent='Resposta '+(i+1);
-const body=document.createElement('p');body.textContent=x.response_text;
+const body=document.createElement('p');body.textContent=x.response_text;body.style.whiteSpace='pre-wrap';body.style.overflowWrap='anywhere';
 article.append(tag,body);responses.append(article)
 }
 section.append(responses);root.append(section)
@@ -83,7 +83,7 @@ if(c.error||i.error||t.error||!c.data||!i.data?.length){show('denied');return}
 cycle=c.data;items=i.data;comments=t.data||[];
 $('source-label').textContent=cycle.source_title+' · '+cycle.survey_type;
 const selector=$('axis');selector.replaceChildren();selector.add(new Option('Todas as dimensões','all'));for(const a of axesOrder){if(items.some(x=>x.axis===a))selector.add(new Option(a,a))}
-$('staff-search').value='';staffMode(false);render();renderComments();show('panel')
+$('staff-search').value='';const qs=$('staff-question');qs.replaceChildren(new Option('Todas as perguntas',''));for(const [id,q] of new Map(comments.map(x=>[x.question_order,x.question])))qs.append(new Option(q,String(id)));staffMode(location.hash==='#comentarios');render();renderComments();show('panel')
 }
 async function boot(){
 if(!cfg.url||!cfg.publishableKey){$('loading').textContent='Configuração da autenticação indisponível.';return}
@@ -91,11 +91,11 @@ try{const module=await import('https://esm.sh/@supabase/supabase-js@2.95.0');api
 const {data,error}=await api.auth.getUser();if(error||!data.user){show('signin');return}await authorize()}
 catch(e){$('loading').textContent='Não foi possível conectar ao servidor de autenticação. Tente novamente mais tarde.'}
 }
-function staffMode(written){$('staff-quant').hidden=written;$('written-section').hidden=!written;for(const [id,active] of [['staff-results',!written],['staff-written',written]]){$(id).setAttribute('aria-pressed',String(active));$(id).classList.toggle('outline',!active)}}
-$('staff-results').addEventListener('click',()=>staffMode(false));$('staff-written').addEventListener('click',()=>staffMode(true));$('staff-search').addEventListener('input',renderComments);$('staff-clear').addEventListener('click',()=>{$('staff-search').value='';renderComments()});$('axis').addEventListener('change',render);
+function staffMode(written){$('axis').disabled=written;$('staff-quant').hidden=written;$('written-section').hidden=!written;for(const [id,active] of [['staff-results',!written],['staff-written',written]]){$(id).setAttribute('aria-pressed',String(active));$(id).classList.toggle('outline',!active)}}
+$('staff-results').addEventListener('click',()=>staffMode(false));$('staff-written').addEventListener('click',()=>staffMode(true));$('staff-search').addEventListener('input',renderComments);$('staff-clear').addEventListener('click',()=>{$('staff-search').value='';$('staff-question').value='';renderComments()});$('staff-question').addEventListener('change',renderComments);$('staff-expand').addEventListener('click',()=>{for(const d of $('open-questions').querySelectorAll('details'))d.open=true});$('staff-collapse').addEventListener('click',()=>{for(const d of $('open-questions').querySelectorAll('details'))d.open=false});$('axis').addEventListener('change',render);
 $('login').addEventListener('submit',async e=>{e.preventDefault();$('auth-error').textContent='Validando…';const {data,error}=await api.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('auth-error').textContent='Credenciais inválidas ou acesso indisponível.';return}$('password').value='';$('auth-error').textContent='';await authorize()});
 $('logout').addEventListener('click',async()=>{await api.auth.signOut({scope:'local'});clearStaff();show('signin')});
 $('change-account').addEventListener('click',async()=>{if(api)await api.auth.signOut({scope:'local'});clearStaff();show('signin')});
-function clearStaff(){items=[];comments=[];cycle=null;for(const id of ['open-questions','questions','axes-chart'])$(id).replaceChildren();for(const id of ['total-people','total-questions','avg','axis-count','comments-count'])$(id).textContent='—';$('staff-search').value='';staffMode(false)}
+function clearStaff(){items=[];comments=[];cycle=null;for(const id of ['open-questions','questions','axes-chart'])$(id).replaceChildren();for(const id of ['total-people','total-questions','avg','axis-count','comments-count'])$(id).textContent='—';$('staff-search').value='';$('staff-question').replaceChildren(new Option('Todas as perguntas',''));staffMode(false)}
 boot();
 </script></body></html>
