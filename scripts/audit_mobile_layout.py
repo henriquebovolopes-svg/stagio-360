@@ -53,6 +53,11 @@ try:
                     assert page.evaluate(geometry)["drawer"] == "none", (route,width,"overlay did not close")
                 else:
                     assert closed["bar"] == "none" and closed["drawer"] != "none", (route,width,closed)
+                if route == "admin/minha-area.html":
+                    assert page.locator("#simple-mobile-nav").count() == 0, "Duplicate navigation returned"
+                    assert page.locator("#simple-home-cards").count() == 1
+                    assert page.locator("#profile-nav").count() == 1
+                    assert page.locator("#simple-back-home").count() == 1
                 print(f"OK {route} {width}px: {closed}", flush=True)
                 ctx.close()
         browser.close()
