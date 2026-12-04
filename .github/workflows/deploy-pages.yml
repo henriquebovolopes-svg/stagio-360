@@ -125,6 +125,10 @@ jobs:
           grep -Fq 'Todos os módulos realizados' /tmp/stagio360-minha-area.html
           grep -Fq 'response-reset-filters' /tmp/stagio360-minha-area.html
           grep -Fq 'Pesquisas padronizadas' /tmp/stagio360-minha-area.html
+          grep -Fq 'Navegação simplificada' /tmp/stagio360-minha-area.html
+          grep -Fq 'id="simple-home-cards"' /tmp/stagio360-minha-area.html
+          grep -Fq 'id="simple-back-home"' /tmp/stagio360-minha-area.html
+          if grep -Fq 'id="simple-mobile-nav"' /tmp/stagio360-minha-area.html; then exit 1; fi
           grep -Fq 'question_distribution' /tmp/stagio360-minha-area.html
           grep -Fq 'response-link-status' /tmp/stagio360-minha-area.html
           curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/admin/governanca.html" -o /tmp/stagio360-governanca.html
