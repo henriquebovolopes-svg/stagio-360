@@ -59,6 +59,7 @@ jobs:
           test -s _site/admin/config.js
           test -s _site/fundamental-1/index.html
           test -s _site/assets/stagio360-logo-oficial.svg
+          test -s _site/assets/stagio360-favicon.svg
           test -s _site/assets/stagio360-unified.css
           test -s _site/assets/stagio360-visual-v9.css
           test -s _site/assets/stagio360-visual-v9.js
@@ -161,6 +162,8 @@ jobs:
           grep -Fq 'function mobileNavigation()' /tmp/stagio360-visual-v10.js
           grep -q 'id="nps-institucional"' /tmp/stagio360-home.html
           grep -q 'id="nps-institucional"' /tmp/stagio360-painel.html
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors "${BASE}/assets/stagio360-favicon.svg?v=1" -o /tmp/stagio360-favicon.svg
+          grep -Fq 'viewBox="532 -6 310 310"' /tmp/stagio360-favicon.svg
           # Passo 9: conferência HTTP da totalidade das 21 páginas publicadas,
           # não apenas dos pontos de entrada. Não requer nem expõe credenciais.
           for route in \
@@ -172,6 +175,7 @@ jobs:
             curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "${BASE}/${route}?release=${GITHUB_SHA}" -o /tmp/stagio360-checked-route.html
             grep -qi "STAGIO 360" /tmp/stagio360-checked-route.html
             grep -q 's360-harmonized' /tmp/stagio360-checked-route.html
+            grep -Fq 'stagio360-favicon.svg?v=1' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-unified.css?v=8' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-visual-v9.css?v=9' /tmp/stagio360-checked-route.html
             grep -q 'stagio360-pastel-v10.css?v=10' /tmp/stagio360-checked-route.html
