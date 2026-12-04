@@ -189,7 +189,7 @@ async function requireStage(user){
 async function load(){
  for(const tab of ['pesquisas','professores','pdis'])$('actions-'+tab).replaceChildren();
  $('indicators').replaceChildren();
- const stage=stages[scope];
+ const stage=stages[scope];const comments='./minha-area.html?etapa='+encodeURIComponent(scope);addAction('pesquisas','Comentários na íntegra','Leia os textos originais da pesquisa de famílias, estudantes, autoavaliação e coordenação, conforme a fonte disponível e as permissões.',comments+'#comentarios','Ler comentários na íntegra');addAction('pesquisas','Análise qualitativa','Consulte os temas e volte aos comentários originais para validar as interpretações.',comments+'#analise','Consultar análise qualitativa');
  if(stage.kind==='fi'){
   const [teachers,pdis]=await Promise.all([
    client.from('stg_teachers').select('id',{count:'exact',head:true}),
@@ -203,7 +203,7 @@ async function load(){
   notice('indicator-note','O acervo do Fundamental I oferece perfis docentes, avaliações, comentários das pesquisas e relatórios por turma, mediante login.');
   notice('indicators','As leituras detalhadas estão organizadas nos módulos abaixo. Use o painel docente para consultar os resultados por profissional.');
   addAction('professores','Professores e avaliações','Perfis docentes, autoavaliação e avaliação da coordenação, com as evidências vinculadas.','./index.html?tab=teachers','Abrir perfis docentes');
-  addAction('pesquisas','Respostas escritas na íntegra','Busca de textos disponíveis de professores, alunos e famílias, conforme os vínculos comprovados.','./index.html?tab=search','Consultar respostas abertas');
+  addAction('pesquisas','Comentários de estudantes','Respostas completas por turma e pergunta.',comments+'&fonte=estudantes#comentarios','Ler comentários de estudantes');
   addAction('pesquisas','Alunos e famílias','Leituras por turma, comparações e respostas individuais disponíveis no acervo.','./index.html?tab=students','Abrir pesquisas por turma');
   if(institutionalView)addAction('pesquisas','Pesquisas 2026 · Fontes originais','Consulta confidencial dos formulários de alunos do Fundamental II, Ensino Médio e famílias, inclusive respostas escritas preservadas.','./pesquisas-2026.html','Consultar fontes originais');
   addAction('pdis','PDI e acompanhamento','Planos individuais do módulo M1, incluindo documentos em rascunho, sem tratá-los como concluídos.','./pdi.html','Consultar PDIs');
@@ -222,7 +222,7 @@ async function load(){
   if(institutionalView)addAction('pesquisas','Pesquisa de famílias · Fonte original','Consulte os formulários de famílias de 2026, incluindo registros multietapa. Isso não equivale a avaliação nominal docente da Educação Infantil.','./pesquisas-2026.html','Consultar respostas originais');
   addAction('professores','Planejamento pedagógico','Acompanhamento do planejamento docente da Educação Infantil, conforme permissão.','./planejamento.html#infantil','Consultar planejamento');
   addAction('professores','Avaliação individual docente','Ainda não há avaliação nominal docente vinculada e homologada para a Educação Infantil.',null,null);
-  addAction('pesquisas','Pesquisas individuais','Ainda não existe conjunto de registros individuais vinculados à etapa e homologados para exibição.',null,null);
+  addAction('pesquisas','Comentários de famílias','Consulte os textos originais, com filtros por pergunta, série e palavra-chave.',comments+'&fonte=familias#comentarios','Ler comentários de famílias');
   addAction('pdis','PDIs docentes','Não há PDI individual validado para esta etapa na base atual.',null,null);
   notice('availability-note','Educação Infantil: os indicadores internos e o planejamento estão disponíveis. Não apresentar como nominal o que foi coletado de forma agregada ou anônima.');
  }else{
@@ -241,8 +241,9 @@ async function load(){
    addAction('pesquisas','Respostas escritas · Fonte original','Consulte as respostas de alunos e famílias preservadas na fonte de 2026. O código do professor na origem não equivale a vínculo nominal homologado.','./pesquisas-2026.html','Abrir respostas originais');
    addAction('pesquisas','Comentários da coordenação · FII e Médio','Acesse os registros qualitativos da coordenação, incluindo a categoria de atuação compartilhada sem duplicar respostas.','./coord-fii-em.html','Consultar comentários');
   }else{
-   addAction('pesquisas','Textos por professor','A comparação nominal está disponível para notas dos vínculos confirmados. Comentários não são publicados nesta análise.',null,null);
+   addAction('pesquisas','Comentários dos estudantes','Leia os textos originais de M1 e M2; o filtro docente exige vínculo confirmado.',comments+'&fonte=estudantes#comentarios','Ler comentários dos estudantes');
   }
+  if(institutionalView)addAction('pesquisas','Comentários dos estudantes · M1 e M2','Textos originais por turma, professor e pergunta.',comments+'&fonte=estudantes#comentarios','Ler comentários dos estudantes');
   addAction('professores','Evolução por professor','Escuta discente M1 × M2, somente nos vínculos equivalentes confirmados. Não equivale à rubrica de coordenação.','./evolucao.html?etapa='+encodeURIComponent(scope),'Abrir comparação docente');
   addAction('pdis','PDI por professor','Não há PDI individual homologado nesta base.',null,null);
   notice('availability-note',stage.label+': M1 e M2 homologados para as bases disponíveis. A evolução da escuta discente compara apenas vínculos e critérios equivalentes; a rubrica agregada de coordenação continua restrita ao M1. Comentários sem vínculo e PDIs não são convertidos em notas nominais.');
