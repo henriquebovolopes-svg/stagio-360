@@ -226,13 +226,14 @@ async function start(){
   if(memError||!member||member.length!==1||!member[0].active||!['admin','master','coordenacao'].includes(member[0].role)){
     setAccessError('Esta conta não possui autorização ativa para visualizar dados do STAGIO 360.');return
   }
+  if(member[0].role==='coordenacao'){const access=await sup.from('stg_scope_access').select('stage').eq('user_id',user.id).eq('stage','fundamental1');if(access.error||!access.data?.length){setAccessError('Esta síntese é exclusiva da coordenação do 2º ao 5º ano e da gestão. Consulte Minha área para o seu segmento.');return}}
   const [te,sc]=await Promise.all([
     sup.from('stg_teachers').select('id,name,classes,scope,role_label').order('name').limit(100),
     sup.from('stg_teacher_scores').select('teacher_id,source,axis,criterion,score,scale_max').limit(1000)
   ]);
   if(te.error)throw te.error;if(sc.error)throw sc.error;
   teachers=te.data||[];scores=sc.data||[];
-  if(teachers.length<25||scores.length<629){
+  if((member[0].role!=='coordenacao'&&(teachers.length<25||scores.length<629))||(member[0].role==='coordenacao'&&!teachers.length)){
     const n=$('gate');n.className='card';setAccessError('Leitura parcial da base detectada ('+teachers.length+' profissionais, '+scores.length+' notas). Não serão exibidos indicadores incompletos. Contate a administração.');return
   }
   $('gate').hidden=true;$('app').hidden=false;renderScope();
