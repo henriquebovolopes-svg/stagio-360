@@ -91,11 +91,11 @@ A sua conta não possui permissão para consultar essa etapa.</p>
 <div class="s360-intro"><div class="s360-eyebrow">Painel da coordenação · M1/2026</div><h2>Panorama de avaliação e evidências</h2><p>Indicadores protegidos e leituras individuais das quatro fontes do Fundamental I.</p></div>
 <div class="topbar card"><div><span class="pill">Sessão autorizada · M1/2026</span><h2 style="margin-top:8px">Avaliações e desenvolvimento docente</h2><p class="muted small">Perfis, critérios, notas e escuta qualitativa em área protegida</p></div><div class="small"><strong id="signedname"></strong><br/><span id="signedrole" class="muted"></span></div></div>
 <div class="kpis s360-admin-kpis" aria-label="Acervo de avaliações da primeira janela de 2026">
-<div class="card kpi"><span>Profissionais cadastrados</span><strong>25</strong><span>7 regentes homologadas</span></div>
-<div class="card kpi"><span>Avaliações docentes</span><strong>629</strong><span>Registros por critério</span></div>
-<div class="card kpi"><span>Alunos respondentes</span><strong>159</strong><span>8 turmas do Fundamental I</span></div>
-<div class="card kpi"><span>Famílias respondentes</span><strong>127</strong><span>88 FI + 39 multissegmento</span></div>
-<div class="card kpi"><span>Evidências qualitativas</span><strong>1.400</strong><span>Trechos nas quatro fontes</span></div>
+<div class="card kpi"><span>Profissionais autorizados</span><strong id="scope-teachers">—</strong><span>Acervo disponível ao perfil</span></div>
+<div class="card kpi"><span>Avaliações docentes</span><strong id="scope-scores">—</strong><span>Registros por critério</span></div>
+<div class="card kpi"><span>Alunos respondentes</span><strong id="scope-students">—</strong><span>8 turmas do Fundamental I</span></div>
+<div class="card kpi"><span>Famílias respondentes</span><strong id="scope-families">—</strong><span id="scope-family-note">Recorte autorizado</span></div>
+<div class="card kpi"><span>Evidências qualitativas</span><strong id="scope-evidence">—</strong><span>Trechos nas quatro fontes</span></div>
 </div>
 <div class="card" style="padding:13px 18px;background:#eef8f6"><strong>Explorar a avaliação</strong><p class="small" style="margin-top:4px">Selecione os perfis individuais abaixo ou abra a <a href="./sintese.html" class="subtle-link">síntese pedagógica por eixos</a>.</p></div>
 
@@ -147,13 +147,14 @@ async function authorize(user){const data=await safe(sup.from('stg_members').sel
  }
  if(!permitted){show('denied');return}
  $('signedname').textContent=data[0].display_name;
- $('signedrole').textContent=(data[0].role==='admin'?'Administração Geral':data[0].role==='master'?'Direção Master':'Coordenação')+' · '+user.email;
- show('app');$('logout').hidden=false;$('utilities').hidden=false;$('maintenance-import').hidden=data[0].role!=='admin';await loadTeachers();const chosen=new URLSearchParams(location.search).get('tab');if(['teachers','erica','students','families','search'].includes(chosen))tab(chosen);}
+ $('signedrole').textContent=(data[0].role==='admin'?'Administrador master':data[0].role==='master'?'Direção · consulta':'Coordenação · 2º ao 5º ano')+' · '+user.email;
+ show('app');$('logout').hidden=false;$('utilities').hidden=false;$('maintenance-import').hidden=data[0].role!=='admin';await loadTeachers();await loadScopeCounts(role);const chosen=new URLSearchParams(location.search).get('tab');if(['teachers','erica','students','families','search'].includes(chosen))tab(chosen);}
 $('switch-account').addEventListener('click',async()=>{await sup.auth.signOut({scope:'local'});show('signin');$('auth-error').textContent='';});
 $('login-form').addEventListener('submit',async e=>{e.preventDefault();if(!sup)return;const btn=$('login-btn');btn.disabled=true;$('auth-error').textContent='Verificando credenciais…';try{const {data,error}=await sup.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});if(error)throw error;$('pw').value='';await authorize(data.user);$('auth-error').textContent=''}catch(e){$('auth-error').textContent='Não foi possível autenticar: '+e.message}finally{btn.disabled=false}});
 $('logout').addEventListener('click',async()=>{if(sup)await sup.auth.signOut({scope:'local'});teacherList=[];studentList=[];familyList=[];allEvidenceCache=null;studentAliases.clear();familyAliases.clear();clear('theme-result');$('utilities').hidden=true;show('signin');$('logout').hidden=true;err('')});
 function tab(id){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));['teachers','erica','students','families','search'].forEach(t=>$(t).hidden=t!==id);err('');if(id==='students'&&!studentList.length)loadStudents().catch(x=>err(x.message));if(id==='families'&&!familyList.length)loadFamilies().catch(x=>err(x.message))}
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+async function loadScopeCounts(role){const pairs=[['scope-teachers','stg_teachers'],['scope-scores','stg_teacher_scores'],['scope-students','stg_students'],['scope-families','stg_families'],['scope-evidence','stg_evidence']];$('scope-family-note').textContent=role==='coordenacao'?'Famílias de séries 2º–5º autorizadas':'Acervo original disponível à gestão';await Promise.all(pairs.map(async ([id,t])=>{try{const r=await sup.from(t).select('*',{count:'exact',head:true});$(id).textContent=r.error||r.count==null?'—':Number(r.count).toLocaleString('pt-BR')}catch(e){$(id).textContent='—'}}))}
 async function loadTeachers(){
  try{
   teacherList=await safe(sup.from('stg_teachers').select('id,name,classes,scope,role_label').order('name').limit(100));
