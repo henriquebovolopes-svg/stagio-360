@@ -55,7 +55,7 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 <form id="login"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="username"><label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password"><p><button type="submit">Entrar</button></p><p id="login-message" class="muted" role="status"></p></form>
 </section>
 <section id="denied" class="card auth" hidden><h2>Acesso restrito</h2><p>Somente uma conta master/admin ativa pode receber os arquivos do segundo módulo.</p><button id="retry" class="alt">Trocar de conta</button></section>
-<section id="panel" hidden>
+<section id="panel" hidden><p id="permission-mode" class="muted" role="status"></p>
 <div class="card">
 <h2>Prontidão do banco</h2><div class="kpis">
 <div class="kpi"><span>Fontes esperadas</span><strong id="expected">7</strong></div>
@@ -90,7 +90,7 @@ select{min-width:160px}td select{font-size:12px;min-width:0;padding:6px}
 </main>
 <script type="module">
 const $=id=>document.getElementById(id);
-let api,manifest=[],parsed=[],activeUser=null,uploading=false;
+let api,manifest=[],parsed=[],activeUser=null,uploading=false,canImport=false;
 const sourceChoices=[
  ["fii_6a","6º A"],["fii_7a","7º A"],["fii_7b","7º B"],["fii_8a","8º A"],["fii_8b","8º B"],["fii_9ano","9º ano"],["em","Ensino Médio"]
 ];
@@ -197,17 +197,17 @@ async function refreshManifest(){
  if(m.error||c.error)throw new Error("Falha ao consultar recebimento protegido do M2 e estado dos módulos.");
  manifest=(m.data||[]).map(x=>({...x,ingest_status:x.xlsx_upload_status,row_count:x.xlsx_rows}));
  const m2=c.data?.find(x=>x.module==="M2");
- const status=m2?.data_status; $("cycle").textContent=({validated:"Homologado",partial:"Parcial",not_imported:"Não importado",imported:"Importado"})[status]||"Indisponível"; $("upload-card").hidden=status==="validated"; $("receipt-next").textContent=status==="validated"?"M2 homologado. As fontes originais permanecem preservadas; não é necessário reenviar arquivos.":"Conclua a conferência das fontes antes da homologação.";
+ const status=m2?.data_status; $("cycle").textContent=({validated:"Homologado",partial:"Parcial",not_imported:"Não importado",imported:"Importado"})[status]||"Indisponível"; $("upload-card").hidden=!canImport||status==="validated"; $("receipt-next").textContent=status==="validated"?"M2 homologado. As fontes originais permanecem preservadas; não é necessário reenviar arquivos.":"Conclua a conferência das fontes antes da homologação.";
  renderManifest();refreshButton();
 }
 async function authorized(user){
  const r=await api.from("stg_members").select("role,active").eq("user_id",user.id).maybeSingle();
  if(r.error||!r.data?.active||!["admin","master"].includes(r.data.role)){screen("denied");return;}
- activeUser=user;
+ activeUser=user;canImport=r.data.role==='admin';$('permission-mode').textContent=canImport?'Administrador master · importação autorizada':'Direção · consulta do acervo, sem importação';
  try{await refreshManifest();screen("panel");}catch(e){$("loading").textContent=e.message;screen("loading");}
 }
 async function loadSelected(){
- parsed=[];$("previews").replaceChildren();$("upload-confirmation").checked=false;refreshButton();
+ if(!canImport)return;parsed=[];$("previews").replaceChildren();$("upload-confirmation").checked=false;refreshButton();
  const files=Array.from($("source-files").files||[]);
  if(files.length>7){$("parse-status").textContent="Selecione no máximo sete planilhas por vez.";return}
  if(!files.length){$("parse-status").textContent="Nenhuma planilha selecionada.";return}
@@ -222,7 +222,7 @@ async function loadSelected(){
 $("source-files").addEventListener("change",loadSelected);
 $("upload-confirmation").addEventListener("change",refreshButton);
 $("upload-button").addEventListener("click",async()=>{
- refreshButton();if($("upload-button").disabled)return;
+ if(!canImport)return;refreshButton();if($("upload-button").disabled)return;
  if(!window.confirm("Confirmar envio das fontes revisadas para a área protegida do M2? O M1 homologado não será alterado. Cada arquivo será armazenado integralmente em staging, sem classificação docente."))return;
  uploading=true;refreshButton();$("upload-status").textContent="Validando permissões e recebendo arquivos…";
  let count=0;
