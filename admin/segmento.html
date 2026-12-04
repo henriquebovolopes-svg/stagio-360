@@ -172,7 +172,7 @@ async function requireStage(user){
  const m=await client.from('stg_members').select('display_name,role,active').eq('user_id',user.id).maybeSingle();
  if(m.error)throw new Error('Falha ao consultar o perfil autorizado.');
  if(!m.data?.active){notice('denied-reason','Sua conta não possui vínculo ativo no Stagio 360.');show('denied');return}
- institutionalView=['admin','master'].includes(m.data.role);
+ institutionalView=['admin','master'].includes(m.data.role);stages.infantil.label=institutionalView?'Educação Infantil':'Educação Infantil + 1º ano';stages.fundamental1.label=institutionalView?'Fundamental I':'Fundamental I · 2º ao 5º ano';
  if(!institutionalView){
   const access=await client.from('stg_scope_access').select('stage').eq('user_id',user.id);
   if(access.error)throw new Error('Falha ao consultar as permissões por etapa.');
@@ -181,9 +181,9 @@ async function requireStage(user){
    show('denied');return
   }
  }
- notice('logged-as',m.data.display_name+' · '+(m.data.role==='coordenacao'?'Coordenação':m.data.role==='admin'?'Administração':'Direção'));
+ notice('logged-as',m.data.display_name+' · '+(m.data.role==='coordenacao'?'Coordenação':m.data.role==='admin'?'Administrador master':'Direção · consulta'));
  notice('metric-stage',stages[scope].abbr);
- notice('permission-info','Acesso validado: '+stages[scope].label+'. Registros de outros segmentos não são apresentados.');
+ notice('permission-info','Acesso validado: '+stages[scope].label+'. Registros de outros segmentos não são apresentados. Consulte Minha área para os resultados por série e as respostas das famílias.');
  await load();
 }
 async function load(){
