@@ -163,7 +163,7 @@ function renderPlan(){
   profile('Data de acompanhamento',plan.next_review||'A definir')
  );
  $('edit-link').href='./pdi.html?teacher='+encodeURIComponent(plan.teacher_id);
- $('form-card').hidden=plan.status==='pactuacao_registrada';
+ $('form-card').hidden=member?.role==='master'||plan.status==='pactuacao_registrada';
 }
 function renderSummary(){
  const box=$('summary');box.replaceChildren();
@@ -182,7 +182,7 @@ function renderHistory(){
   const row=E('div',undefined,'history-entry');
   const head=E('div',undefined,'history-heading');
   head.append(E('strong',labels[r.area]||r.area),E('span',statuses[r.feasibility]||r.feasibility,'badge'));
-  row.append(head,E('div',(r.reviewer_display_name||'Conta autorizada')+' · '+(r.reviewer_role==='admin'?'Administração':r.reviewer_role==='master'?'Direção Master':'Coordenação')+' · '+dateText(r.created_at),'tiny muted'));
+  row.append(head,E('div',(r.reviewer_display_name||'Conta autorizada')+' · '+(r.reviewer_role==='admin'?'Administração':r.reviewer_role==='master'?'Direção · consulta':'Coordenação')+' · '+dateText(r.created_at),'tiny muted'));
   row.append(profile('Análise registrada',r.observations));
   if(r.proposed_adjustment)row.append(profile('Ajuste sugerido, não aprovado',r.proposed_adjustment));
   if(r.potential_owner)row.append(profile('Responsável sugerido, ainda não designado',r.potential_owner));
@@ -212,7 +212,7 @@ async function boot(){
   user=result.data.user;
   const {data:members,error:membershipError}=await sup.from('stg_members').select('role,display_name,active').eq('user_id',user.id).limit(1);
   if(membershipError||!members?.[0]?.active||!['admin','master','coordenacao'].includes(members[0].role))throw new Error('Conta não autorizada para a pré-revisão.');
-  member=members[0];$('member').textContent=member.display_name+' · '+(member.role==='admin'?'Administração':member.role==='master'?'Direção Master':'Coordenação');
+  member=members[0];$('member').textContent=member.display_name+' · '+(member.role==='admin'?'Administração':member.role==='master'?'Direção · consulta':'Coordenação');
   const [teachersResponse,plansResponse]=await Promise.all([
    sup.from('stg_teachers').select('id,name,scope').eq('scope','REGENTE CONFIRMADA').limit(20),
    sup.from('stg_pdi_plans').select('id,teacher_id,focus_source,focus_axis,context_notes,objective,actions,support_needed,evidence_indicator,responsible,next_review,status,module').eq('module','M1').limit(30)
@@ -236,6 +236,7 @@ $('plan').addEventListener('change',()=>selectPlan($('plan').value));
 $('area').addEventListener('change',()=>$('area-guidance').textContent=texts[$('area').value]);
 $('review-form').addEventListener('submit',async ev=>{
  ev.preventDefault();
+ if(member?.role==='master'){msg('Perfil de direção: somente consulta.',true);return;}
  if(!plan){msg('Selecione um plano existente.',true);return}
  if(plan.status==='pactuacao_registrada'){msg('Esta ficha já foi pactuada e não aceita nova pré-revisão.',true);return}
  const values={

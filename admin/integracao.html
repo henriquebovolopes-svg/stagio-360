@@ -3,12 +3,12 @@
 <link rel="stylesheet" href="../assets/stagio360-pastel-v10.css?v=10">
 <link rel="stylesheet" href="../assets/stagio360-white-panels-v11.css?v=11">
 <script defer src="../assets/stagio360-visual-v10.js?v=16"></script>
-</head><body class="s360-harmonized s360-v9 s360-chrome">
+<style>.consultive-only #panel button:not(#logout){display:none!important}.consultive-only #panel :is(input,textarea):disabled{opacity:.85;cursor:default}</style></head><body class="s360-harmonized s360-v9 s360-chrome">
 <header><a href="../"><img src="../assets/stagio360-logo-oficial.svg" alt="STAGIO 360"></a><strong>Integração de dados<br>Acesso institucional</strong></header><nav class="s360-quick-nav" aria-label="Navegação contextual"><a href="./minha-area.html">Minha área</a><a href="../painel.html">Visão institucional</a><span aria-current="page">Integração institucional</span></nav><main><div class="eyebrow">Governança de dados · 2026</div><h1>Mapa de integração 360</h1><p class="muted">Uma visão verificável da cobertura real por etapa, ciclo, fonte e vínculo. Este painel não soma universos diferentes nem interpreta ausência de coleta como nota zero.</p>
 <section id="loading" class="card auth"><h2>Validando acesso</h2><p class="muted">Conferindo permissões por etapa no Supabase.</p></section>
 <section id="signin" class="card auth" hidden><h2>Entrar na governança</h2><form id="login"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required><p><button type="submit" class="btn">Entrar</button></p><p id="error" class="muted" role="status"></p></form><a href="./reset.html">Recuperar senha</a></section>
 <section id="denied" class="card auth" hidden><h2>Sem permissão</h2><p>Esta conta não está habilitada para os recortes apresentados.</p><button id="change" class="btn alt">Trocar de conta</button></section>
-<section id="panel" hidden>
+<section id="panel" hidden><p id="permission-mode" class="muted" role="status"></p>
 <div class="card"><h2>Histórico acadêmico · Geekie e ENEM</h2><p class="muted">249 linhas históricas conciliadas, incluindo 172 resultados de simulados Geekie e 77 resultados do ENEM oficial. Esses resultados permanecem separados da Avaliação 360 e do NPS.</p><a class="btn" href="./academico.html" style="display:inline-block;text-decoration:none">Consultar resultados acadêmicos</a></div>
 <div class="card"><h2>Inteligência pedagógica · Evolução M1 × M2</h2><p class="muted">Análise protegida por segmento, turma, critério e docente comparável; com cobertura, amostras e prioridades pedagógicas.</p><a class="btn" href="./evolucao.html" style="display:inline-block;text-decoration:none">Abrir painel de evolução</a></div>
 <div class="card"><h2>M2 2026 · Fontes homologadas</h2><p class="muted">M1 (24/04 a 21/06/2026) e M2 (03/11 a 18/11/2026) estão homologados para as bases disponíveis. Os intervalos são dos envios datados das pesquisas, não dos demais instrumentos. A área de importação do segundo módulo preserva as fontes das turmas 6º A, 7º A/B, 8º A/B, 9º ano e Ensino Médio sem sobrescrever M1 nem associar os 83 blocos docentes por suposição. Consulte o inventário das fontes originais preservadas.</p><a class="btn" href="./importacao-m2.html" style="display:inline-block;text-decoration:none">Consultar fontes do M2</a></div>
@@ -580,10 +580,11 @@ for(const x of rows){
 }
 $('nps-empty').textContent=rows.length?'':'Não há dados de NPS disponíveis para essa combinação de público e etapa.';
 }
+let consultive=false;const consultiveFilterIds=new Set(['stage','module','cross-stage-filter','cross-audience-filter','nps-audience','nps-stage']);function applyConsultiveControls(){if(!consultive)return;for(const e of $('panel').querySelectorAll('input,textarea,select'))if(!consultiveFilterIds.has(e.id))e.disabled=true;for(const e of $('panel').querySelectorAll('button'))if(e.id!=='logout'){e.disabled=true;e.hidden=true}}new MutationObserver(applyConsultiveControls).observe($('panel'),{childList:true,subtree:true});
 async function authorized(user){
 const a=await api.from('stg_members').select('role,active').eq('user_id',user.id).maybeSingle();
 if(a.error||!a.data?.active){screen('denied');return}
-const privileged=['master','admin'].includes(a.data.role);
+const privileged=['master','admin'].includes(a.data.role);if(!privileged){screen('denied');return}consultive=a.data.role==='master';document.body.classList.toggle('consultive-only',consultive);$('permission-mode').textContent=consultive?'Direção · consulta integral das fontes e homologações. Alterações são exclusivas da administração master.':'Administrador master · consulta, integração e homologação de dados.';
 const r=await api.from('stg_360_source_coverage').select('stage,module,source_kind,records_count,coverage_status,linked_to_teacher,interpretation').eq('school_year',2026).order('stage').order('module');
 if(r.error||!r.data?.length){screen('denied');return}
 coverage=r.data;
@@ -609,7 +610,7 @@ const confirmed=mapping.filter(x=>x.link_status==='confirmed').length;
 $('mapping-stats').textContent=confirmed+' de '+mapping.length+' vínculos de planejamento homologados; '+(mapping.length-confirmed)+' pendentes ou sem confirmação.';drawReviewQueue();
 }
 $('m2-closeout-box').hidden=true;if(privileged)await m2ReadCloseout();
-draw();drawNPS();screen('panel')
+draw();drawNPS();applyConsultiveControls();screen('panel')
 }
 
 let m2Ready=false,m2Submitting=false;
@@ -631,7 +632,7 @@ async function m2ReadCloseout(){
  $('m2-closeout-summary').textContent=(v.status==='validated'&&v.ratified?'M2 HOMOLOGADO':'M2 · fechamento institucional pendente')+' · '+v.forms+' envios · '+v.blocks+' blocos · '+v.confirmed+' confirmados · '+v.exceptions+' exceções · '+v.scores+' notas · '+v.comments+' comentários.';
  const names={fii_6a:'6º A',fii_7a:'7º A',fii_7b:'7º B',fii_8a:'8º A',fii_8b:'8º B',fii_9ano:'9º ano',em:'Ensino Médio'};
  for(const c of v.cohorts||[]){const tr=document.createElement('tr');for(const t of [names[c.source_code]||c.source_code,c.forms,c.blocks,c.scores,c.missing,c.mean_0_to_4==null?'—':Number(c.mean_0_to_4).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})]){const td=document.createElement('td');td.textContent=String(t);tr.append(td)}$('m2-closeout-cohorts').append(tr)}
- m2Ready=v.status==='partial'&&Number(v.forms)===171&&Number(v.blocks)===83&&Number(v.confirmed)===50&&Number(v.exceptions)===33&&Number(v.scores)===11545&&Number(v.comments)===1929;
+ m2Ready=!consultive&&v.status==='partial'&&Number(v.forms)===171&&Number(v.blocks)===83&&Number(v.confirmed)===50&&Number(v.exceptions)===33&&Number(v.scores)===11545&&Number(v.comments)===1929;
  $('m2-closeout-controls').hidden=!m2Ready;m2UpdateButton();
 }
 
@@ -660,6 +661,6 @@ $('m2-closeout-submit').addEventListener('click',async(event)=>{
 async function boot(){try{if(!cfg.url||!cfg.publishableKey){$('loading').textContent='Configuração de autenticação ausente.';return}const mod=await import('https://esm.sh/@supabase/supabase-js@2.95.0');api=mod.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});const {data}=await api.auth.getUser();if(!data.user){screen('signin');return}await authorized(data.user)}catch(e){$('loading').textContent='Não foi possível iniciar a governança. Verifique sua conexão.'}}
 $('login').addEventListener('submit',async e=>{e.preventDefault();$('error').textContent='Autenticando…';const {data,error}=await api.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('error').textContent='Credenciais inválidas ou acesso indisponível.';return}$('password').value='';await authorized(data.user)});
 $('cross-stage-filter').addEventListener('change',drawCrossAudience);$('cross-audience-filter').addEventListener('change',drawCrossAudience);$('stage').addEventListener('change',draw);$('module').addEventListener('change',draw);$('nps-audience').addEventListener('change',drawNPS);$('nps-stage').addEventListener('change',drawNPS);
-async function logout(){m2Ready=false;$('m2-closeout-box').hidden=true;$('m2-closeout-cohorts').replaceChildren();$('m2-scale-confirm').checked=false;$('m2-exceptions-confirm').checked=false;$('m2-closeout-message').textContent='';await api.auth.signOut({scope:'local'});coverage=[];mapping=[];cycles=[];nps=[];identities=[];profiles=[];candidates=[];planningClasses=[];missingStaff=[];promotions=[];nameEvidence=[];autoevalRows=[];autoevalImports=[];autoevalPreflight=[];pendingScoresCount=0;readiness=null;surveyBlockReview=[];audienceCoverage=[];fiClassContext=[];fiGradeContext=[];sessionUserId=null;screen('signin')}
+async function logout(){consultive=false;document.body.classList.remove('consultive-only');m2Ready=false;$('m2-closeout-box').hidden=true;$('m2-closeout-cohorts').replaceChildren();$('m2-scale-confirm').checked=false;$('m2-exceptions-confirm').checked=false;$('m2-closeout-message').textContent='';await api.auth.signOut({scope:'local'});coverage=[];mapping=[];cycles=[];nps=[];identities=[];profiles=[];candidates=[];planningClasses=[];missingStaff=[];promotions=[];nameEvidence=[];autoevalRows=[];autoevalImports=[];autoevalPreflight=[];pendingScoresCount=0;readiness=null;surveyBlockReview=[];audienceCoverage=[];fiClassContext=[];fiGradeContext=[];sessionUserId=null;screen('signin');location.reload()}
 $('change').addEventListener('click',logout);$('logout').addEventListener('click',logout);boot();
 </script></body></html>

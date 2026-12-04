@@ -62,13 +62,13 @@ render()}function render(){const stage=$('stage').value,teacher=$('teacher').val
  const statusCell=el('td',link?.link_status==='confirmed'?'Identidade homologada':'Pendente');
  statusCell.style.cssText='font-size:12px;font-weight:700;color:'+(link?.link_status==='confirmed'?'#14794f':'#8a6b24');
  tr.append(statusCell);
- const cell=el('td');const details=document.createElement('details');const summary=el('summary','Registrar acompanhamento');details.append(summary);
+ const cell=el('td');const details=document.createElement('details');const summary=el('summary',member?.role==='master'?'Consultar acompanhamento':'Registrar acompanhamento');details.append(summary);
  const status=document.createElement('select');status.setAttribute('aria-label','Status de '+x.teacher);for(const [k,v] of Object.entries(reviewStates))status.add(new Option(v,k));
  const previous=reviews.get(x.stage+'|'+x.teacher);status.value=previous?.status||'nao_analisado';
  const note=document.createElement('textarea');note.rows=3;note.maxLength=3000;note.placeholder='Síntese da devolutiva pedagógica (opcional)';note.setAttribute('aria-label','Devolutiva para '+x.teacher);note.value=previous?.feedback||'';note.style.cssText='width:100%;display:block;min-width:190px;margin:8px 0;padding:8px;border:1px solid #bdd4eb;border-radius:8px';
- const save=el('button','Salvar acompanhamento','btn');save.type='button';
+ const save=el('button','Salvar acompanhamento','btn');save.type='button';if(member?.role==='master'){status.disabled=true;note.readOnly=true;save.hidden=true;}
  save.addEventListener('click',async()=>{
-   save.disabled=true;$('save-state').textContent='Salvando acompanhamento de '+x.teacher+'…';
+   if(!member||member.role==='master')return;save.disabled=true;$('save-state').textContent='Salvando acompanhamento de '+x.teacher+'…';
    const data={stage:x.stage,teacher:x.teacher,cycle_year:2026,status:status.value,feedback:note.value.trim(),reviewed_by:sessionUserId,reviewed_at:new Date().toISOString()};
    const {error}=await client.from('stg_planning_reviews').upsert(data,{onConflict:'stage,teacher,cycle_year'});
    save.disabled=false;
@@ -95,7 +95,7 @@ render()}function render(){const stage=$('stage').value,teacher=$('teacher').val
   item.append(summary);
   const info=el('p','Enviado em '+(plan.submitted_at||'data não informada').slice(0,10),'muted');item.append(info);
   if(plan.data_quality==='date_requires_review')item.append(el('p','Atenção: data da aula incompatível com o ano de 2026; confirmar na origem.','muted'));
-  if(plan.data_quality==='first_year_scope_pending')item.append(el('p','Recorte de origem: 1º ano enviado no formulário da Educação Infantil. A atribuição institucional da etapa ainda precisa de homologação.','muted'));
+  if(plan.data_quality==='first_year_scope_pending')item.append(el('p','Recorte de origem: 1º ano enviado no formulário da Educação Infantil. Curricularmente Fundamental I; acompanhamento sob responsabilidade da coordenação Infantil + 1º ano. O registro de origem permanece preservado.','muted'));
   for(const [heading,content] of [['Intencionalidade',plan.intention],['Habilidade / campo de experiência',plan.skill],['Evidências de aprendizagem',plan.evidence],['Reflexão do professor',plan.reflection]]){
     const title=el('h3',heading);title.style.cssText='padding:0 13px;margin:12px 0 4px';
     const paragraph=el('p',content||'Não informado');paragraph.style.whiteSpace='pre-wrap';paragraph.style.overflowWrap='anywhere';
@@ -106,7 +106,7 @@ render()}function render(){const stage=$('stage').value,teacher=$('teacher').val
  $('plans-status').textContent=plans.length+' registros encontrados. Fonte: formulário institucional 2026. Os textos são visualizados apenas após autenticação.';
 }
 async function authorized(user){const {data:memberData,error:me}=await client.from('stg_members').select('role,active').eq('user_id',user.id).maybeSingle();if(me||!memberData?.active){view('denied');return}const {data,error}=await client.from('stg_planning_teacher_summary').select('stage,teacher,classrooms,submitted_count,last_submitted,intention_filled,skill_filled,evidence_filled').eq('cycle_year',2026);if(error||!data?.length){view('denied');return}
-sessionUserId=user.id;rows=data;
+sessionUserId=user.id;member=memberData;stages.infantil=member.role==='coordenacao'?'Infantil + 1º ano':'Educação Infantil';stages.fundamental1=member.role==='coordenacao'?'Fundamental I · 2º ao 5º ano':'Fundamental I';rows=data;
 const [saved,linked]=await Promise.all([client.from('stg_planning_reviews').select('stage,teacher,status,feedback').eq('cycle_year',2026),client.from('stg_360_planning_crosswalk').select('stage,teacher,link_status').eq('school_year',2026)]);
 if(saved.error||linked.error){$('loading').textContent='Não foi possível verificar o acompanhamento e a identidade institucional.';return}
 reviews=new Map((saved.data||[]).map(x=>[x.stage+'|'+x.teacher,x]));
